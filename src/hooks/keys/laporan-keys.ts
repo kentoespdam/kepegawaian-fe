@@ -3,9 +3,16 @@ export interface LaporanSoParams {
 	format?: "flat" | "tree";
 }
 
+export interface LaporanStatistikParams {
+	tahun?: number;
+	bulan?: number;
+}
+
 export const laporanKeys = {
 	all: ["laporan"] as const,
 	duk: () => [...laporanKeys.all, "duk"] as const,
 	dnp: () => [...laporanKeys.all, "dnp"] as const,
 	so: (params?: LaporanSoParams) => [...laporanKeys.all, "so", params] as const,
+	statistik: (option: string, params?: LaporanStatistikParams) =>
+		[...laporanKeys.all, "statistik", option, params ?? null] as const,
 };
