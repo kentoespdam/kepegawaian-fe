@@ -1,7 +1,7 @@
 "use client";
 
 import { FileDown } from "lucide-react";
-import { useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { type LtaFilter, useLaporanLta } from "@/hooks/laporan/useLaporanLta";
 import type { LtaResponse } from "@/types/laporan/kepegawaian";
@@ -12,11 +12,15 @@ const FILTERS: { value: LtaFilter; label: string; monthOffset: number }[] = [
 	{ value: "GTE_2", label: "2 bulan lagi", monthOffset: 2 },
 ];
 
+function isLtaFilter(value: string | null): value is LtaFilter {
+	return FILTERS.some((item) => item.value === value);
+}
+
 function reportMonth(offset: number) {
 	const date = new Date();
 	date.setDate(1);
 	date.setMonth(date.getMonth() + offset);
-	return new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" }).format(date).toLocaleUpperCase("id-ID");
+	return new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric" }).format(date);
 }
 
 function formatDate(value?: string) {
@@ -31,8 +35,8 @@ function LtaRows({ rows }: { rows: LtaResponse[] }) {
 	if (rows.length === 0) {
 		return (
 			<tr>
-				<td colSpan={9} className="border-b border-border px-3 py-3 text-sm">
-					Tidak ada data
+				<td colSpan={9} className="px-4 py-8 text-center text-sm text-muted-foreground">
+					Tidak ada anak yang akan lepas tanggungan pada periode ini.
 				</td>
 			</tr>
 		);
@@ -57,54 +61,63 @@ function LtaRows({ rows }: { rows: LtaResponse[] }) {
 }
 
 export function LepasTanggunganAnakPageClient() {
-	const [selectedFilter, setSelectedFilter] = useState<LtaFilter>("BULAN_INI");
-	const [filter, setFilter] = useState<LtaFilter>("BULAN_INI");
+	const router = useRouter();
+	const pathname = usePathname();
+	const searchParams = useSearchParams();
+	const rawFilter = searchParams.get("filter");
+	const filter: LtaFilter = isLtaFilter(rawFilter) ? rawFilter : "BULAN_INI";
 	const query = useLaporanLta(filter);
 	const activePeriod = FILTERS.find((item) => item.value === filter) ?? FILTERS[0];
 	const excelParams = new URLSearchParams({ filter });
 
+	function changeFilter(value: LtaFilter) {
+		const params = new URLSearchParams(searchParams.toString());
+		params.set("filter", value);
+		router.replace(`${pathname}?${params.toString()}`, { scroll: false });
+	}
+
 	return (
-		<div className="min-w-0 space-y-4 p-4 md:p-6">
-			<header className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-border bg-card px-4 py-3">
-				<h1 className="text-lg font-semibold text-foreground">Daftar Anak Lepas Tanggungan</h1>
-				<div className="flex flex-wrap items-center gap-3">
-					<label htmlFor="periode-lta" className="text-sm font-medium">
-						Periode
-					</label>
-					<select
-						id="periode-lta"
-						value={selectedFilter}
-						onChange={(event) => setSelectedFilter(event.target.value as LtaFilter)}
-						className="h-11 min-w-40 rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-					>
-						{FILTERS.map((item) => (
-							<option key={item.value} value={item.value}>
-								{item.label}
-							</option>
-						))}
-					</select>
-					<Button type="button" variant="outline" onClick={() => setFilter(selectedFilter)} className="h-11">
-						Tampilkan
-					</Button>
-					<a
-						href={`/api/proxy/laporan/kepegawaian/lepas_tanggungan_anak/excel?${excelParams}`}
-						className={buttonVariants({ variant: "outline", className: "h-11 gap-2" })}
-					>
-						<FileDown aria-hidden="true" className="size-4" />
-						Simpan ke Excel
-					</a>
-				</div>
+		<div className="min-w-0 space-y-5 p-4 md:p-6">
+			<header className="space-y-1">
+				<h1 className="text-2xl font-semibold text-foreground">Daftar Anak Lepas Tanggungan</h1>
+				<p className="text-sm text-muted-foreground">Pantau data anak pegawai berdasarkan periode.</p>
 			</header>
 
 			<section
 				aria-label="Daftar anak yang akan lepas tanggungan"
 				className="min-w-0 overflow-hidden rounded-md border border-border bg-card"
 			>
-				<h2 className="px-3 pt-3 text-center text-base font-semibold uppercase">
-					Daftar Anak yang Akan Lepas Tanggungan
-					<span className="mt-1 block">Bulan: {reportMonth(activePeriod.monthOffset)}</span>
-				</h2>
-				<div className="max-h-[min(68vh,48rem)] overflow-auto p-3">
+				<div className="flex flex-col justify-between gap-4 border-b border-border bg-muted/50 px-4 py-4 sm:flex-row sm:items-center">
+					<div className="space-y-1">
+						<h2 className="text-lg font-semibold">Anak yang Akan Lepas Tanggungan</h2>
+						<p className="text-sm text-muted-foreground">Periode laporan: {reportMonth(activePeriod.monthOffset)}</p>
+					</div>
+					<div className="flex flex-wrap items-end gap-3">
+						<label htmlFor="periode-lta" className="flex min-w-40 flex-col gap-1 text-sm font-medium">
+							Periode
+							<select
+								id="periode-lta"
+								value={filter}
+								onChange={(event) => changeFilter(event.target.value as LtaFilter)}
+								className="h-11 w-full rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+							>
+								{FILTERS.map((item) => (
+									<option key={item.value} value={item.value}>
+										{item.label}
+									</option>
+								))}
+							</select>
+						</label>
+						<a
+							href={`/api/proxy/laporan/kepegawaian/lepas_tanggungan_anak/excel?${excelParams}`}
+							className={buttonVariants({ variant: "default", className: "h-11 gap-2" })}
+						>
+							<FileDown aria-hidden="true" className="size-4" />
+							Simpan ke Excel
+						</a>
+					</div>
+				</div>
+				<div className="max-h-[min(68vh,48rem)] overflow-auto">
 					<table className="w-full min-w-[68rem] border-collapse text-left">
 						<thead className="sticky top-0 z-10 bg-muted text-foreground shadow-[0_1px_0_var(--border)]">
 							<tr>
@@ -122,7 +135,7 @@ export function LepasTanggunganAnakPageClient() {
 									<th
 										key={heading}
 										scope="col"
-										className="border border-border px-3 py-2 text-sm font-semibold whitespace-nowrap"
+										className="border-b border-border px-3 py-3 text-sm font-semibold whitespace-nowrap"
 									>
 										{heading}
 									</th>
@@ -133,7 +146,7 @@ export function LepasTanggunganAnakPageClient() {
 									<th
 										key={number}
 										scope="col"
-										className="border border-border px-3 py-1 text-center text-sm font-medium"
+										className="border-b border-border px-3 py-1 text-center text-sm font-medium text-muted-foreground"
 									>
 										{number}
 									</th>
@@ -143,14 +156,14 @@ export function LepasTanggunganAnakPageClient() {
 						<tbody aria-busy={query.isPending || query.isFetching}>
 							{query.isPending ? (
 								<tr>
-									<td colSpan={9} className="border border-border px-3 py-3 text-sm">
-										<output>Memuat laporan...</output>
+									<td colSpan={9} className="px-4 py-8 text-center text-sm text-muted-foreground">
+										<output>Memuat laporan anak lepas tanggungan...</output>
 									</td>
 								</tr>
 							) : query.isError ? (
 								<tr>
-									<td colSpan={9} className="border border-border px-3 py-3 text-sm text-destructive" role="alert">
-										Laporan gagal dimuat.
+									<td colSpan={9} className="px-4 py-8 text-center text-sm text-destructive" role="alert">
+										Laporan gagal dimuat. Coba muat ulang data.
 									</td>
 								</tr>
 							) : (
@@ -160,7 +173,7 @@ export function LepasTanggunganAnakPageClient() {
 					</table>
 				</div>
 				{query.isError ? (
-					<div className="px-3 pb-3">
+					<div className="border-t border-border px-4 py-3">
 						<Button type="button" variant="outline" onClick={() => query.refetch()} className="h-11">
 							Coba lagi
 						</Button>

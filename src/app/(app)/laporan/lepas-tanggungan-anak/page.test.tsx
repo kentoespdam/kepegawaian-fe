@@ -1,11 +1,18 @@
 /** @vitest-environment jsdom */
 import { fireEvent, render, screen } from "@testing-library/react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { describe, expect, it, vi } from "vitest";
 import { useLaporanLta } from "@/hooks/laporan/useLaporanLta";
 import { LepasTanggunganAnakPageClient } from "./page-client";
 
 vi.mock("@/hooks/laporan/useLaporanLta", () => ({
 	useLaporanLta: vi.fn(),
+}));
+
+vi.mock("next/navigation", () => ({
+	usePathname: vi.fn(),
+	useRouter: vi.fn(),
+	useSearchParams: vi.fn(),
 }));
 
 function mockQuery(overrides: Partial<ReturnType<typeof useLaporanLta>> = {}) {
@@ -32,8 +39,12 @@ function mockQuery(overrides: Partial<ReturnType<typeof useLaporanLta>> = {}) {
 }
 
 describe("LepasTanggunganAnakPageClient", () => {
-	it("shows the report, exports the active period, and applies the selected period", () => {
+	it("shows the report, exports the active period, and applies period changes to the URL", () => {
 		mockQuery();
+		const replace = vi.fn();
+		vi.mocked(usePathname).mockReturnValue("/laporan/lepas-tanggungan-anak");
+		vi.mocked(useRouter).mockReturnValue({ replace } as unknown as ReturnType<typeof useRouter>);
+		vi.mocked(useSearchParams).mockReturnValue(new URLSearchParams() as ReturnType<typeof useSearchParams>);
 		render(<LepasTanggunganAnakPageClient />);
 
 		expect(screen.getByRole("heading", { name: "Daftar Anak Lepas Tanggungan" })).toBeInTheDocument();
@@ -45,8 +56,23 @@ describe("LepasTanggunganAnakPageClient", () => {
 		);
 
 		fireEvent.change(screen.getByLabelText("Periode"), { target: { value: "GTE_1" } });
-		fireEvent.click(screen.getByRole("button", { name: "Tampilkan" }));
-		expect(useLaporanLta).toHaveBeenLastCalledWith("GTE_1");
+		expect(replace).toHaveBeenCalledWith("/laporan/lepas-tanggungan-anak?filter=GTE_1", { scroll: false });
+	});
+
+	it("restores a period from the URL when the page is opened", () => {
+		mockQuery();
+		vi.mocked(usePathname).mockReturnValue("/laporan/lepas-tanggungan-anak");
+		vi.mocked(useRouter).mockReturnValue({ replace: vi.fn() } as unknown as ReturnType<typeof useRouter>);
+		vi.mocked(useSearchParams).mockReturnValue(
+			new URLSearchParams("filter=GTE_2") as ReturnType<typeof useSearchParams>,
+		);
+		render(<LepasTanggunganAnakPageClient />);
+
+		expect(useLaporanLta).toHaveBeenLastCalledWith("GTE_2");
+		expect(screen.getByRole("link", { name: "Simpan ke Excel" })).toHaveAttribute(
+			"href",
+			"/api/proxy/laporan/kepegawaian/lepas_tanggungan_anak/excel?filter=GTE_2",
+		);
 	});
 
 	it("renders an empty result from the API as an empty report row", () => {
