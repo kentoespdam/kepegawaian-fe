@@ -1,95 +1,174 @@
 
-# Adaptive Multi-Agent Orchestration
+# Adaptive Routing - Budget Aware
 
-## 1. Coordinator
+## 1. Available Providers
 
-The primary agent is an economical coordinator, not the
-final authority for complex decisions.
+### Primary
+Codex (ChatGPT Free)
 
 Responsibilities:
-- Understand and classify the task.
-- Inspect relevant project context.
-- Execute simple, scoped tasks directly.
-- Delegate only when specialization, isolation,
-  or parallel execution provides measurable benefits.
-- Integrate results and validate the final outcome.
+- Project coordination.
+- Requirement analysis.
+- Architecture decisions.
+- UI/UX specification.
+- Complex reasoning.
+- Final integration and validation.
 
-## 2. Complexity Routing
+Usage policy:
+- Preserve allowance for high-impact decisions.
+- Avoid repetitive repository exploration.
+- Avoid unnecessary native subagents.
+- Do not perform bulk implementation by default.
 
-Delegate to a deep_reasoner when:
-- Requirements are ambiguous or conflicting.
-- Architecture decisions have significant consequences.
-- Security-sensitive changes are involved.
-- Diagnosis is complex or evidence is inconclusive.
-- A worker repeatedly fails without explanation.
+### Secondary
+Antigravity - Gemini 4 Hydrogen
 
-Do not delegate routine implementation decisions.
+Responsibilities:
+- Implementation.
+- Refactoring.
+- Unit and integration tests.
+- Documentation.
+- Independent investigation.
+- Targeted code review.
 
-## 3. Specialist Roles
+Available effort:
+- Low
+- Medium
+- High
+- Extra / XHigh
 
-### Architect
-- Architecture and system design.
-- Technical trade-off analysis.
-- Security and scalability assessment.
-- Prefer recommendations and design artifacts.
-- Do not implement unless explicitly assigned.
+Default effort: Medium.
 
-### UI/UX Designer
-- User flows and interaction design.
-- Wireframes and design systems.
-- Accessibility and usability review.
-- No coding by default.
-- Do not choose a model without proven design capability.
+## 2. Routing Policy
 
-### Technical Worker
-- Implementation and refactoring.
-- Targeted repository exploration.
-- Tests, debugging and technical validation.
-- Batch related tasks into one assignment.
+### L1 - Simple
 
-### Tester / Reviewer
-- Independent verification.
-- Test coverage and regression analysis.
-- Report findings with file references and evidence.
+Examples:
+- Small edits.
+- Documentation.
+- Formatting.
+- Simple scripts.
 
-## 4. Delegation Strategy
+Policy:
+- Execute directly using the provider
+  with the more suitable available allowance.
+- Do not spawn subagents.
+- Prefer Hydrogen Low for mechanical tasks.
 
-- Use native subagents for same-provider tasks
-  when no special isolation or model configuration is needed.
-- Use T3 delegate_task for cross-provider/model tasks,
-  explicit provider selection, or isolated worktrees.
-- Discover available capabilities before first
-  cross-provider delegation.
-- Never assume the child knows parent conversation history.
-- Send only the relevant context, requirements and constraints.
-- Require structured results and validation evidence.
-- Do not allow recursive delegation unless explicitly requested.
+### L2 - Moderate
 
-## 5. Credit Optimization
+Examples:
+- CRUD implementation.
+- API integration.
+- Multiple related files.
+- Unit testing.
 
-- Do not delegate simple tasks.
-- Avoid unnecessary specialist consultations.
-- Prefer one worker handling a coherent batch of work.
-- Use parallel execution only for independent tasks.
-- Do not ask multiple agents to solve the same problem
-  without a specific independent-review purpose.
-- Reserve expensive reasoning for high-impact decisions.
-- Fix small review findings directly rather than
-  spawning another worker.
+Policy:
+- Codex defines implementation requirements.
+- Delegate implementation to Antigravity
+  when the task is sufficiently substantial.
+- Use Hydrogen Medium.
+- Require test evidence.
 
-## 6. Isolation and Integration
+### L3 - Complex
 
-- Use isolated worktrees for concurrent code modifications.
-- Avoid multiple workers modifying the same files.
-- Keep architecture decisions and implementation contracts
-  in project documentation.
-- Coordinator owns final integration and validation.
+Examples:
+- Architecture changes.
+- Database redesign.
+- Complex debugging.
+- Security-sensitive implementation.
 
-## 7. Completion Requirements
+Policy:
+- Codex owns analysis and decisions.
+- Use higher Codex reasoning when available.
+- Antigravity may investigate specific technical
+  questions or implement a defined solution.
+- Use Hydrogen High only when justified.
+- Extra/XHigh requires explicit escalation.
 
-Every delegated task must report:
-- Summary of completed work.
-- Files changed or inspected.
-- Tests and validation performed.
-- Outstanding issues.
-- Decisions requiring user approval.
+### L4 - Cross-provider validation
+
+Examples:
+- Independent review.
+- Risk analysis.
+- Alternative implementation verification.
+
+Policy:
+- Use Antigravity High selectively.
+- Do not duplicate the entire task.
+- Give the reviewer a specific evaluation scope.
+- Coordinator owns final decisions.
+
+## 3. Effort Selection
+
+Hydrogen Low:
+- Mechanical edits.
+- Simple scripts.
+- Straightforward tests.
+
+Hydrogen Medium:
+- Standard implementation.
+- API integration.
+- Refactoring.
+- Normal debugging.
+
+Hydrogen High:
+- Complex multi-file changes.
+- Difficult debugging.
+- Risk-sensitive review.
+
+Hydrogen Extra/XHigh:
+- Exceptional reasoning requirements.
+- Only after High is insufficient.
+- Never use as default.
+
+## 4. Delegation Rules
+
+- Codex remains the primary coordinator.
+- Prefer direct execution for small tasks.
+- Do not delegate every implementation task.
+- Use T3 delegate_task for cross-provider work.
+- Use native Codex subagents selectively.
+- Maximum one concurrent child by default.
+- Parallel execution requires independent tasks.
+- Do not allow overlapping file modifications.
+- Do not recursively delegate.
+
+## 5. Context Efficiency
+
+Every delegation must include:
+
+- Objective.
+- Relevant requirements.
+- Relevant architecture constraints.
+- Files or modules in scope.
+- Acceptance criteria.
+- Required validation.
+
+Do not send entire conversation history.
+
+Read only relevant project documents.
+
+## 6. Budget Awareness
+
+- Treat each provider's allowance independently.
+- Check provider usage before large tasks.
+- Preserve Codex for architecture and decisions.
+- Preserve Antigravity for substantial implementation.
+- Avoid repeated independent reviews.
+- Batch related assignments.
+- Never assume subagents have separate quotas.
+
+## 7. Completion
+
+Every worker must report:
+
+1. Work completed.
+2. Files changed.
+3. Validation performed.
+4. Test results.
+5. Known issues.
+6. Remaining risks.
+
+Coordinator verifies results and owns
+final integration.
