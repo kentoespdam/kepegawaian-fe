@@ -1,51 +1,95 @@
-<!--
-  File ini adalah STUB — semua konteks project ada di `knowledge.md`.
-  @AGENTS.md di prompt akan load konten dari knowledge.md via @knowledge.md.
-  Untuk Antigravity, aturan orchestrator & model routing ada di `GEMINI.md` dan `.agents/rules/`.
-  GitNexus info sudah termuat di knowledge.md §14 — jangan duplikasi di sini.
--->
-@knowledge.md
 
-<!-- gitnexus:start -->
-# GitNexus — Code Intelligence
+# Adaptive Multi-Agent Orchestration
 
-This project is indexed by GitNexus as **kepegawaian-fe** (6727 symbols, 12052 relationships, 300 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
+## 1. Coordinator
 
-> If any GitNexus tool warns the index is stale, run `npx gitnexus analyze` in terminal first.
+The primary agent is an economical coordinator, not the
+final authority for complex decisions.
 
-## Always Do
+Responsibilities:
+- Understand and classify the task.
+- Inspect relevant project context.
+- Execute simple, scoped tasks directly.
+- Delegate only when specialization, isolation,
+  or parallel execution provides measurable benefits.
+- Integrate results and validate the final outcome.
 
-- **MUST run impact analysis before editing any symbol.** Before modifying a function, class, or method, run `gitnexus_impact({target: "symbolName", direction: "upstream"})` and report the blast radius (direct callers, affected processes, risk level) to the user.
-- **MUST run `gitnexus_detect_changes()` before committing** to verify your changes only affect expected symbols and execution flows.
-- **MUST warn the user** if impact analysis returns HIGH or CRITICAL risk before proceeding with edits.
-- When exploring unfamiliar code, use `gitnexus_query({query: "concept"})` to find execution flows instead of grepping. It returns process-grouped results ranked by relevance.
-- When you need full context on a specific symbol — callers, callees, which execution flows it participates in — use `gitnexus_context({name: "symbolName"})`.
+## 2. Complexity Routing
 
-## Never Do
+Delegate to a deep_reasoner when:
+- Requirements are ambiguous or conflicting.
+- Architecture decisions have significant consequences.
+- Security-sensitive changes are involved.
+- Diagnosis is complex or evidence is inconclusive.
+- A worker repeatedly fails without explanation.
 
-- NEVER edit a function, class, or method without first running `gitnexus_impact` on it.
-- NEVER ignore HIGH or CRITICAL risk warnings from impact analysis.
-- NEVER rename symbols with find-and-replace — use `gitnexus_rename` which understands the call graph.
-- NEVER commit changes without running `gitnexus_detect_changes()` to check affected scope.
+Do not delegate routine implementation decisions.
 
-## Resources
+## 3. Specialist Roles
 
-| Resource | Use for |
-|----------|---------|
-| `gitnexus://repo/kepegawaian-fe/context` | Codebase overview, check index freshness |
-| `gitnexus://repo/kepegawaian-fe/clusters` | All functional areas |
-| `gitnexus://repo/kepegawaian-fe/processes` | All execution flows |
-| `gitnexus://repo/kepegawaian-fe/process/{name}` | Step-by-step execution trace |
+### Architect
+- Architecture and system design.
+- Technical trade-off analysis.
+- Security and scalability assessment.
+- Prefer recommendations and design artifacts.
+- Do not implement unless explicitly assigned.
 
-## CLI
+### UI/UX Designer
+- User flows and interaction design.
+- Wireframes and design systems.
+- Accessibility and usability review.
+- No coding by default.
+- Do not choose a model without proven design capability.
 
-| Task | Read this skill file |
-|------|---------------------|
-| Understand architecture / "How does X work?" | `.claude/skills/gitnexus/gitnexus-exploring/SKILL.md` |
-| Blast radius / "What breaks if I change X?" | `.claude/skills/gitnexus/gitnexus-impact-analysis/SKILL.md` |
-| Trace bugs / "Why is X failing?" | `.claude/skills/gitnexus/gitnexus-debugging/SKILL.md` |
-| Rename / extract / split / refactor | `.claude/skills/gitnexus/gitnexus-refactoring/SKILL.md` |
-| Tools, resources, schema reference | `.claude/skills/gitnexus/gitnexus-guide/SKILL.md` |
-| Index, status, clean, wiki CLI commands | `.claude/skills/gitnexus/gitnexus-cli/SKILL.md` |
+### Technical Worker
+- Implementation and refactoring.
+- Targeted repository exploration.
+- Tests, debugging and technical validation.
+- Batch related tasks into one assignment.
 
-<!-- gitnexus:end -->
+### Tester / Reviewer
+- Independent verification.
+- Test coverage and regression analysis.
+- Report findings with file references and evidence.
+
+## 4. Delegation Strategy
+
+- Use native subagents for same-provider tasks
+  when no special isolation or model configuration is needed.
+- Use T3 delegate_task for cross-provider/model tasks,
+  explicit provider selection, or isolated worktrees.
+- Discover available capabilities before first
+  cross-provider delegation.
+- Never assume the child knows parent conversation history.
+- Send only the relevant context, requirements and constraints.
+- Require structured results and validation evidence.
+- Do not allow recursive delegation unless explicitly requested.
+
+## 5. Credit Optimization
+
+- Do not delegate simple tasks.
+- Avoid unnecessary specialist consultations.
+- Prefer one worker handling a coherent batch of work.
+- Use parallel execution only for independent tasks.
+- Do not ask multiple agents to solve the same problem
+  without a specific independent-review purpose.
+- Reserve expensive reasoning for high-impact decisions.
+- Fix small review findings directly rather than
+  spawning another worker.
+
+## 6. Isolation and Integration
+
+- Use isolated worktrees for concurrent code modifications.
+- Avoid multiple workers modifying the same files.
+- Keep architecture decisions and implementation contracts
+  in project documentation.
+- Coordinator owns final integration and validation.
+
+## 7. Completion Requirements
+
+Every delegated task must report:
+- Summary of completed work.
+- Files changed or inspected.
+- Tests and validation performed.
+- Outstanding issues.
+- Decisions requiring user approval.

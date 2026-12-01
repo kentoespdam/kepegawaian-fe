@@ -10,6 +10,8 @@ export interface LaporanStatistikParams {
 
 export const laporanKeys = {
 	all: ["laporan"] as const,
+	mutasi: (params: { fromDate: string; toDate: string; jenisMutasi?: string }) =>
+		[...laporanKeys.all, "mutasi", params] as const,
 	duk: () => [...laporanKeys.all, "duk"] as const,
 	dnp: () => [...laporanKeys.all, "dnp"] as const,
 	so: (params?: LaporanSoParams) => [...laporanKeys.all, "so", params] as const,

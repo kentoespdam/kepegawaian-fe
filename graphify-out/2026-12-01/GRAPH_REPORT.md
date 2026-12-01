@@ -1,106 +1,105 @@
-# Graph Report - kepegawaian-fe  (2026-11-24)
+# Graph Report - kepegawaian-fe  (2026-12-01)
 
 ## Corpus Check
-- 476 files · ~151,501 words
+- 491 files · ~156,607 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: .ico 1, .css 1, (none) 1)
 
 ## Summary
-- 2259 nodes · 8983 edges · 79 communities (74 shown, 5 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.85)
+- 2324 nodes · 9220 edges · 78 communities (75 shown, 3 thin omitted)
+- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 16 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7b6b9f14`
+- Built from commit: `53e7dbca`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - OrgChart
 - jenis-sp.ts
-- roles.ts
+- role-permission-dialog.tsx
 - button.tsx
 - keluarga-client.tsx
-- Skeleton
+- appwriteSession.ts
 - kepegawaian.ts
-- utils.ts
-- slip-gaji-preview-dialog.tsx
+- field-renderers.tsx
+- ref_vitest
 - ref_tanstack_react_query
 - pendukung-layout-client.tsx
 - master-entity-types.ts
-- entity-form-modal.tsx
+- usePendukungQueries.ts
 - sidebar.tsx
-- keahlian.ts
+- statistik-page-client.tsx
 - hasPermission
 - section-left-panel.tsx
-- keahlian.config.ts
-- org-chart.tsx
-- tambahan-client.tsx
+- kontrak-form-sheet.tsx
+- components/periode-filter.tsx
+- users-client.tsx
 - client.ts
 - dnp-page-client.tsx
-- enum-labels.ts
-- useDashboardSections.tsx
+- auth/index.ts
+- dashboard-sections.tsx
 - throwIfNotOk
-- penggajian-client.ts
+- mutasi-page-client.tsx
 - dropdown-menu.tsx
-- sidebar-utils.ts
+- statistik-pendidikan2-view.tsx
 - riwayat.ts
-- riwayat-layout-client.tsx
+- kuota.ts
 - ref_zod
-- potongan-tkk.ts
-- pegawai-organisasi-table.tsx
+- useAdminBiodataMutation.ts
+- components/rincian-gaji-panel.tsx
 - providers.tsx
 - useFkOptions
-- employee.schema.ts
-- ringkasan-panel.tsx
+- duk-page-client.tsx
+- mutasi-form-sheet.tsx
 - ref_react
 - command.tsx
 - profil.ts
-- sanksi.ts
-- cuti-client.tsx
+- ref_tanstack_react_query
+- users.ts
 - sanksi/form.tsx
 - pengajuan.ts
 - tunjangan.ts
 - cuti/page.test.tsx
-- terminasi-client.tsx
+- riwayat-layout-client.tsx
 - mutasi-client.tsx
 - detail-dasar-gaji.ts
-- sp-client.tsx
-- input-group.tsx
-- DataTable
-- components/periode-filter.tsx
+- parameter-setting.ts
+- roles-client.tsx
+- ref_next
+- sidebar-utils.ts
 - kuota-form-sheet.test.tsx
-- useMasterTable.ts
+- approval-client.tsx
 - kontrak-form-sheet.test.tsx
-- master.schema.ts
+- useCutiKuota.ts
 - _shared/index.ts
-- verifikasi-client.test.tsx
-- rupiah
+- persetujuan-client.test.tsx
+- useProfilApproval.ts
 - login-form.tsx
 - pengajuan-form-sheet.test.tsx
-- tambahan.schema.ts
+- data-pegawai-client.tsx
 - terminasi-form-sheet.test.tsx
-- usePegawaiDashboard.ts
-- date.ts
+- (app)/page.tsx
+- useDataPegawai.ts
 - crud-form.tsx
-- tunjangan.config.ts
-- crud-form.test.tsx
-- kontrak-form-sheet.tsx
+- HttpError
+- statistik/types.ts
+- DataTable
 - pengajuan-page-client.tsx
-- ref_sonner
-- useKpiForm.ts
+- utils.ts
+- kpi.ts
 - PageQuery
-- dashboard-sections.tsx
-- field-renderers.tsx
-- ref_vitest
+- apiErrorMessage
+- TerminasiClient
 
 ## God Nodes (most connected - your core abstractions)
-1. `cn()` - 203 edges
-2. `Button()` - 191 edges
-3. `throwIfNotOk()` - 89 edges
-4. `PageQuery` - 87 edges
-5. `hasPermission()` - 86 edges
-6. `verifySession` - 86 edges
+1. `cn()` - 205 edges
+2. `Button()` - 195 edges
+3. `hasPermission()` - 90 edges
+4. `verifySession` - 90 edges
+5. `throwIfNotOk()` - 89 edges
+6. `PageQuery` - 87 edges
 7. `toApiParams()` - 72 edges
 8. `Input()` - 63 edges
 9. `DataTable()` - 61 edges
@@ -121,139 +120,139 @@
 ## Import Cycles
 - None detected.
 
-## Communities (79 total, 5 thin omitted)
+## Communities (78 total, 3 thin omitted)
 
 ### Community 0 - "OrgChart"
-Cohesion: 0.07
+Cohesion: 0.06
 Nodes (4): ChartState, d3-org-chart, NodeObject, OrgChart
 
 ### Community 1 - "jenis-sp.ts"
-Cohesion: 0.09
-Nodes (32): AlertDialogMedia(), AvatarBadge(), AvatarGroup(), AvatarGroupCount(), AvatarImage(), Breadcrumb(), BreadcrumbEllipsis(), BreadcrumbItem() (+24 more)
+Cohesion: 0.10
+Nodes (29): AlertDialogMedia(), AvatarBadge(), AvatarGroup(), AvatarGroupCount(), AvatarImage(), Breadcrumb(), BreadcrumbEllipsis(), BreadcrumbItem() (+21 more)
 
-### Community 2 - "roles.ts"
-Cohesion: 0.06
-Nodes (39): ActionType, getActionBadgeInfo(), MODULE_REGISTRY, ModuleConfig, PERMISSION_DEFINITIONS, PermissionDefinition, resolveModuleConfig(), resolvePermissionMeta() (+31 more)
+### Community 2 - "role-permission-dialog.tsx"
+Cohesion: 0.16
+Nodes (19): ActionType, getActionBadgeInfo(), MODULE_REGISTRY, ModuleConfig, PERMISSION_DEFINITIONS, PermissionDefinition, resolveModuleConfig(), resolvePermissionMeta() (+11 more)
 
 ### Community 3 - "button.tsx"
-Cohesion: 0.11
-Nodes (50): SectionCrudSlot(), SignerPicker(), TerminasiFormSheet(), CreateBatchDialog(), CreateBatchDialogProps, FormValues, schema, KpiFormDialog() (+42 more)
+Cohesion: 0.13
+Nodes (43): SectionCrudSlot(), PdfViewer, SlipGajiPreviewDialog(), SlipGajiPreviewDialogProps, SignerPicker(), FormContainer(), CreateBatchDialog(), CreateBatchDialogProps (+35 more)
 
 ### Community 4 - "keluarga-client.tsx"
 Cohesion: 0.07
-Nodes (36): PersetujuanPageClient(), KARTU_COLUMNS, KartuIdentitasPage(), KartuToolbar(), KEAHLIAN_COLUMNS, KeahlianPage(), KeahlianToolbar(), TINGKAT_LABEL (+28 more)
+Nodes (30): KARTU_COLUMNS, KartuIdentitasPage(), KartuToolbar(), KELUARGA_COLUMNS, KeluargaPage(), KeluargaToolbar(), PELATIHAN_COLUMNS, PelatihanPage() (+22 more)
 
-### Community 5 - "Skeleton"
-Cohesion: 0.23
-Nodes (15): COLUMN_NUMBERS, DukPageClient(), OrgChartView, SoPageClient(), SoPageSkeleton(), Card(), CardAction(), CardContent() (+7 more)
+### Community 5 - "appwriteSession.ts"
+Cohesion: 0.16
+Nodes (18): ADR-0010, ADR-0041, AccountSession, appwriteRequest(), fetchAccount(), mintCache, mintJWT(), readSession() (+10 more)
 
 ### Community 6 - "kepegawaian.ts"
-Cohesion: 0.06
-Nodes (33): KenaikanBerkalaResponse, KepegawaianSearchParams, KontrakResponse, ListResultSoResponse, LtaCountResponse, LtaResponse, SingleResultListDnpResponse, SingleResultListDukResponse (+25 more)
+Cohesion: 0.08
+Nodes (24): KenaikanBerkalaResponse, KepegawaianSearchParams, KontrakResponse, ListResultSoResponse, LtaCountResponse, LtaResponse, SingleResultListDnpResponse, SingleResultListDukResponse (+16 more)
 
-### Community 7 - "utils.ts"
-Cohesion: 0.06
-Nodes (99): FormValues, KuotaFormSheet(), numField, schema, toNum(), besok(), FormValues, PengajuanFormSheet() (+91 more)
+### Community 7 - "field-renderers.tsx"
+Cohesion: 0.14
+Nodes (47): KuotaFormSheet(), Props, SheetEditGaji(), Props, SheetEditProfil(), FormValues, KartuIdentitasFormSheet(), normalizeFk() (+39 more)
 
-### Community 8 - "slip-gaji-preview-dialog.tsx"
-Cohesion: 0.11
-Nodes (10): PdfViewer, SlipGajiPreviewDialog(), SlipGajiPreviewDialogProps, PdfViewer(), PdfViewerProps, MOCK_PDF_BUFFER, mockCreateObjectURL, mockResizeObserver (+2 more)
+### Community 8 - "ref_vitest"
+Cohesion: 0.04
+Nodes (31): renderDialog(), mockFetch(), okJson(), renderClient(), MOCK_DETAIL, MOCK_DETAIL_NO_RUMAH_DINAS, mockFetch(), okJson() (+23 more)
 
 ### Community 9 - "ref_tanstack_react_query"
 Cohesion: 0.07
-Nodes (32): KomponenTableProps, PegawaiDetailKomponenPanel, RincianGajiPanelProps, BatchContext, BatchProvider(), BatchState, useBatchContext(), penggajianKeys (+24 more)
+Nodes (28): BatchContext, BatchProvider(), BatchState, useBatchContext(), penggajianKeys, useDeleteBatch(), batchKeys, useBatchList() (+20 more)
 
 ### Community 10 - "pendukung-layout-client.tsx"
-Cohesion: 0.23
-Nodes (10): ENABLED_CATEGORIES, Header(), HeaderError(), HeaderSkeleton(), ITEM_ICONS, PAGE_TITLES, PendukungLayout(), Rail() (+2 more)
+Cohesion: 0.21
+Nodes (11): ENABLED_CATEGORIES, Header(), HeaderError(), HeaderSkeleton(), ITEM_ICONS, PAGE_TITLES, PendukungLayout(), Rail() (+3 more)
 
 ### Community 11 - "master-entity-types.ts"
 Cohesion: 0.04
-Nodes (79): SignerPickerProps, MasterEntityTypes, CutiPengajuanMiniResponse, RiwayatSpQuery, AlasanBerhentiListResponse, AlasanBerhentiPostRequest, AlasanBerhentiQuery, GolonganListResponse (+71 more)
+Nodes (73): MasterEntityName, MasterEntityTypes, AlasanBerhentiListResponse, AlasanBerhentiPostRequest, AlasanBerhentiQuery, GolonganListResponse, GolonganPostRequest, GolonganQuery (+65 more)
 
-### Community 12 - "entity-form-modal.tsx"
-Cohesion: 0.20
-Nodes (14): DetailApprovalDialog(), DetailApprovalDialogProps, DetailTab(), ProfesiForm(), ProfesiFormProps, profesiDefaults(), ProfesiFormValues, profesiSchema (+6 more)
+### Community 12 - "usePendukungQueries.ts"
+Cohesion: 0.09
+Nodes (21): useKartuIdentitasDetail(), useKartuIdentitasList(), useKeahlianDetail(), useKeluargaDetail(), usePelatihanDetail(), usePendidikanDetail(), usePendukungDetail(), usePendukungList() (+13 more)
 
 ### Community 13 - "sidebar.tsx"
 Cohesion: 0.09
-Nodes (38): AppShell(), MODULE_ENTITY_MAP, MODULES, SidebarModule, SidebarSubGroup, SheetDescription(), Sidebar(), SidebarContent() (+30 more)
+Nodes (43): AppShell(), MODULE_ENTITY_MAP, MODULES, SidebarEntityLink(), SidebarModule, SidebarModuleNav(), SidebarSubGroup, VisibleSidebarModule (+35 more)
 
-### Community 14 - "keahlian.ts"
-Cohesion: 0.10
-Nodes (26): KartuIdentitasDetail, KartuIdentitasSearchParams, PageKartuIdentitasQuery, JenisKeahlianResponse, KeahlianDetail, KeahlianQuery, KeahlianSearchParams, PageKeahlianQuery (+18 more)
+### Community 14 - "statistik-page-client.tsx"
+Cohesion: 0.18
+Nodes (18): BULAN_NAMES, StandardStatistikSection(), StatistikPageClient(), MARGIN, StatistikBarChart(), StatistikBarChartProps, StatistikPieChart(), StatistikPieChartProps (+10 more)
 
 ### Community 15 - "hasPermission"
-Cohesion: 0.05
-Nodes (76): ADR-0001, ADR-0010, ADR-0041, CutiKuotaPage(), CutiPersetujuanPage(), DashboardPage(), DataPegawaiPage(), PegawaiRootPage() (+68 more)
+Cohesion: 0.17
+Nodes (25): CutiKuotaPage(), PegawaiRootPage(), PendukungRootPage(), RiwayatRootPage(), TambahPegawaiPage(), TerminasiPage(), DNPReportPage(), DUKReportPage() (+17 more)
 
 ### Community 16 - "section-left-panel.tsx"
-Cohesion: 0.27
-Nodes (14): DashboardClient(), Field(), SectionLeftPanel(), SectionRightPanel(), Accordion(), AccordionContent(), AccordionItem(), AccordionTrigger() (+6 more)
+Cohesion: 0.05
+Nodes (69): StatusBadge(), DetailApprovalDialog(), DetailApprovalDialogProps, DetailTab(), RiwayatTab(), StatusBadge(), StatusBadge(), DashboardClient() (+61 more)
 
-### Community 17 - "keahlian.config.ts"
-Cohesion: 0.18
-Nodes (20): EntityFormModalProps, FormField, keahlianFormFields, keahlianFormSchema, TINGKAT_KEMAMPUAN_OPTIONS, keluargaCrudConfig, keluargaFormFields, keluargaFormSchema (+12 more)
+### Community 17 - "kontrak-form-sheet.tsx"
+Cohesion: 0.09
+Nodes (21): FormValues, normalizeFk(), Props, schema, SectionLabel(), useGolonganOptions(), FormValues, normalizeFk() (+13 more)
 
-### Community 18 - "org-chart.tsx"
-Cohesion: 0.26
-Nodes (13): downloadFile(), exportHighDefChart(), ExportOptions, OrgChartProps, OrgChartView(), escapeHtml(), OrgChartNode, renderNodeContent() (+5 more)
+### Community 18 - "components/periode-filter.tsx"
+Cohesion: 0.33
+Nodes (9): getYearOptions(), MONTH_OPTIONS, PeriodeFilter(), PeriodeFilterProps, PeriodeSelect(), PeriodeSelectProps, useVerifikasiFilters(), usePeriodeFilter() (+1 more)
 
-### Community 19 - "tambahan-client.tsx"
-Cohesion: 0.15
-Nodes (37): PersetujuanClient(), PersetujuanClientProps, TambahanClient(), TambahanClientProps, STATUS_BADGE, STATUS_LABEL, VerifikasiClient(), VerifikasiClientProps (+29 more)
+### Community 19 - "users-client.tsx"
+Cohesion: 0.20
+Nodes (28): PersetujuanClient(), PersetujuanClientProps, TambahanClient(), TambahanClientProps, UsersClient(), ReprocessButton(), ReprocessButtonProps, VerifyButton() (+20 more)
 
 ### Community 20 - "client.ts"
-Cohesion: 0.29
-Nodes (5): masterKeys, api, ApiError, SingleResultRiwayatMutasiQuery, SingleResultPegawaiResponseMutasiContext
+Cohesion: 0.16
+Nodes (14): ProfesiForm(), ProfesiFormProps, profesiDefaults(), ProfesiFormValues, profesiSchema, masterKeys, useProfesiForm(), ProfilFormValues (+6 more)
 
 ### Community 21 - "dnp-page-client.tsx"
 Cohesion: 0.24
 Nodes (12): DnpGroup, DnpItemWithIndex, DnpPageClient(), formatDnpDate(), formatOrgGroupName(), getOrgSortOrder(), groupDnpByOrganisasi(), ExportReportOptions (+4 more)
 
-### Community 22 - "enum-labels.ts"
-Cohesion: 0.18
-Nodes (14): biodataFormSchema, editFormFields, HUBUNGAN_KELUARGA_INT, hubunganKeluargaInt(), labelHubunganKeluarga(), labelStatusPendidikanKeluarga(), STATUS_APPROVAL, STATUS_KERJA (+6 more)
+### Community 22 - "auth/index.ts"
+Cohesion: 0.12
+Nodes (12): ADR-0001, CutiPersetujuanPage(), KomponenPage(), ParameterSettingPage(), PendapatanNonPajakPage(), PotonganTkkPage(), TunjanganPage(), ProfilPage() (+4 more)
 
-### Community 23 - "useDashboardSections.tsx"
-Cohesion: 0.15
-Nodes (21): SECTIONS, keahlianMutationUrl, keluargaMutationUrl, pelatihanMutationUrl, pendidikanMutationUrl, pengalamanKerjaMutationUrl, ACCORDION_TRIGGER_AFF, DashboardQuery (+13 more)
+### Community 23 - "dashboard-sections.tsx"
+Cohesion: 0.06
+Nodes (58): SectionCrudSlotProps, EntityFormModalProps, FormField, keahlianCrudConfig, keahlianFormFields, keahlianFormSchema, keahlianMutationUrl, TINGKAT_KEMAMPUAN_OPTIONS (+50 more)
 
 ### Community 24 - "throwIfNotOk"
-Cohesion: 0.08
-Nodes (46): useCutiKuotaList(), useCutiPersetujuanList(), useKartuIdentitasDetail(), useKartuIdentitasList(), useKeahlianDetail(), useKeahlianList(), useKeluargaDetail(), useKeluargaList() (+38 more)
+Cohesion: 0.12
+Nodes (31): useCutiPersetujuanList(), usePegawaiSession(), useKeahlianList(), useKeluargaList(), usePelatihanList(), usePendidikanList(), usePengalamanKerjaList(), useCutiKuotaPegawai() (+23 more)
 
-### Community 25 - "penggajian-client.ts"
-Cohesion: 0.21
-Nodes (8): laporanKeys, LaporanSoParams, useLaporanSo(), createApiClient(), handle(), baseClient, fetchMock, PageResultPageGajiBatchMasterResponse
+### Community 25 - "mutasi-page-client.tsx"
+Cohesion: 0.18
+Nodes (13): formatDate(), getJenisLabel(), MUTASI_TYPES, MutasiPageClient(), ReportTable(), laporanKeys, LaporanSoParams, LaporanStatistikParams (+5 more)
 
 ### Community 26 - "dropdown-menu.tsx"
-Cohesion: 0.16
-Nodes (14): Avatar(), AvatarFallback(), DropdownMenuCheckboxItem(), DropdownMenuContent(), DropdownMenuLabel(), DropdownMenuRadioItem(), DropdownMenuSeparator(), DropdownMenuShortcut() (+6 more)
+Cohesion: 0.11
+Nodes (27): downloadFile(), exportHighDefChart(), ExportOptions, OrgChartProps, OrgChartView(), escapeHtml(), OrgChartNode, renderNodeContent() (+19 more)
 
-### Community 27 - "sidebar-utils.ts"
-Cohesion: 0.39
-Nodes (6): Entity, MASTER_ENTITIES, entityGate(), entityHref(), filterVisibleEntities(), MASTER_GATE
+### Community 27 - "statistik-pendidikan2-view.tsx"
+Cohesion: 0.53
+Nodes (5): StatistikPendidikan2View(), handleExport(), StatistikPendidikan2ViewProps, exportStatistikPendidikan2Excel(), StatistikPendidikan2Response
 
 ### Community 28 - "riwayat.ts"
 Cohesion: 0.04
-Nodes (73): Props, Props, KomponenDialogProps, LampiranSkAcceptRequest, LampiranSkPostRequest, ListResultLampiranSkQuery, AlasanBerhentiResponse, JenisAksiKontrak (+65 more)
+Nodes (90): Props, Props, SignerPickerProps, Props, CutiPengajuanMiniResponse, LampiranSkAcceptRequest, LampiranSkPostRequest, ListResultLampiranSkQuery (+82 more)
 
-### Community 29 - "riwayat-layout-client.tsx"
-Cohesion: 0.17
-Nodes (12): Header(), HeaderError(), HeaderSkeleton(), ITEM_ICONS, PAGE_TITLES, Rail(), RAIL_ITEMS, RailSkeleton() (+4 more)
+### Community 29 - "kuota.ts"
+Cohesion: 0.10
+Nodes (22): ApprovalSearchParams, CutiApprovalMiniResponse, CutiApprovalPostRequest, PageCutiApprovalMiniResponse, CutiKuotaImportRequest, CutiKuotaPostRequest, CutiKuotaPutRequest, CutiKuotaSisa (+14 more)
 
 ### Community 30 - "ref_zod"
-Cohesion: 0.16
-Nodes (24): ADR-0008, alasanBerhentiConfig, EntityConfig, FKSource, makeConfig(), namaWajib, nameCol, nameField (+16 more)
+Cohesion: 0.06
+Nodes (55): ADR-0008, rp(), val(), alasanBerhentiConfig, EntityConfig, FKSource, makeConfig(), namaWajib (+47 more)
 
-### Community 31 - "potongan-tkk.ts"
-Cohesion: 0.23
-Nodes (11): potonganTkkConfig, STATUS_KEPEGAWAIAN_OPTIONS, PegawaiPatchGaji, GajiPotonganTkkPostRequest, GajiPotonganTkkPutRequest, GajiPotonganTkkResponse, PageGajiPotonganTkkResponse, PageResultPageGajiPotonganTkkResponse (+3 more)
+### Community 31 - "useAdminBiodataMutation.ts"
+Cohesion: 0.67
+Nodes (3): extractErrorMessage(), RFC-7807, useAdminBiodataMutation()
 
-### Community 32 - "pegawai-organisasi-table.tsx"
-Cohesion: 0.42
-Nodes (6): OrganisasiTableGroup(), OrganisasiTableGroupProps, PegawaiOrganisasiTableProps, KomponenTable(), fmtRupiah(), GajiBatchMasterResponse
+### Community 32 - "components/rincian-gaji-panel.tsx"
+Cohesion: 0.13
+Nodes (19): STATUS_BADGE, STATUS_LABEL, VerifikasiClient(), VerifikasiClientProps, OrganisasiTableGroup(), OrganisasiTableGroupProps, PegawaiOrganisasiTable(), PegawaiOrganisasiTableProps (+11 more)
 
 ### Community 33 - "providers.tsx"
 Cohesion: 0.27
@@ -261,107 +260,107 @@ Nodes (5): inter, metadata, RootLayout(), handleSessionExpired(), Providers()
 
 ### Community 34 - "useFkOptions"
 Cohesion: 0.24
-Nodes (14): FormValues, schema, TambahPegawaiForm(), useJabatanByOrganisasi(), pegawaiKeys, GajiFormValues, schema, toDefaults() (+6 more)
+Nodes (13): FormValues, schema, TambahPegawaiForm(), useJabatanByOrganisasi(), pegawaiKeys, GajiFormValues, schema, toDefaults() (+5 more)
 
-### Community 35 - "employee.schema.ts"
-Cohesion: 0.15
-Nodes (12): BiodataFormInput, biodataFormSchema, KeahlianFormInput, keahlianFormSchema, KeluargaFormInput, keluargaFormSchema, PelatihanFormInput, pelatihanFormSchema (+4 more)
+### Community 35 - "duk-page-client.tsx"
+Cohesion: 0.20
+Nodes (15): COLUMN_NUMBERS, DukPageClient(), OrgChartView, SoPageClient(), SoChartSkeleton(), SoPageSkeleton(), Card(), CardAction() (+7 more)
 
-### Community 36 - "ringkasan-panel.tsx"
-Cohesion: 0.30
-Nodes (11): ActionButtons(), Field(), Props, RingkasanPanel(), SectionLabel(), SectionSkeleton(), labelAgama(), labelJk() (+3 more)
+### Community 36 - "mutasi-form-sheet.tsx"
+Cohesion: 0.29
+Nodes (9): FormValues, JENIS_SK_BY_MUTASI, MutasiFormSheet(), Props, schema, SectionLabel(), normalizeFk(), useJabatanProfesiCascade() (+1 more)
 
 ### Community 37 - "ref_react"
-Cohesion: 0.15
-Nodes (16): FormulaEditorProps, JENIS_LABEL, OPERATORS, appendKode(), formatFormula(), INITIAL_KOMPONEN_FORM, KodeItem, KomponenFormState (+8 more)
+Cohesion: 0.14
+Nodes (18): FormulaEditor(), FormulaEditorProps, JENIS_LABEL, OPERATORS, Textarea(), appendKode(), formatFormula(), INITIAL_KOMPONEN_FORM (+10 more)
 
 ### Community 38 - "command.tsx"
-Cohesion: 0.31
-Nodes (13): FKComboboxFilter(), FKComboboxFilterProps, FKCombobox(), FKComboboxProps, Command(), CommandDialog(), CommandEmpty(), CommandGroup() (+5 more)
+Cohesion: 0.17
+Nodes (21): FKComboboxFilter(), FKComboboxFilterProps, FKCombobox(), FKComboboxProps, Command(), CommandDialog(), CommandEmpty(), CommandGroup() (+13 more)
 
 ### Community 39 - "profil.ts"
-Cohesion: 0.08
-Nodes (54): extractErrorMessage(), RFC-7807, useAdminBiodataMutation(), BiodataPatchRequest, GajiProfilPostRequest, GajiProfilPutRequest, ListResultGajiProfilResponse, PageGajiProfilResponse (+46 more)
+Cohesion: 0.06
+Nodes (77): BiodataPatchRequest, GajiProfilPostRequest, GajiProfilPutRequest, ListResultGajiProfilResponse, PageGajiProfilResponse, PageResultPageGajiProfilResponse, ProfilSearchParams, SingleResultGajiProfilResponse (+69 more)
 
-### Community 40 - "sanksi.ts"
-Cohesion: 0.17
-Nodes (11): JenisSpSimple, ListResultSanksiJenisSpList, ListResultSanksiQuery, PageResultPageSanksiQuery, PageSanksiQuery, PatchSanksiJenisSpRequest, SanksiJenisSpList, SanksiPutRequest (+3 more)
+### Community 40 - "ref_tanstack_react_query"
+Cohesion: 0.20
+Nodes (7): systemKeys, ListResultPrefRole, PagePrefRole, PageResultPagePrefRole, PrefRoleStoreRequest, PrefRoleUpdateRequest, SingleResultPrefRole
 
-### Community 41 - "cuti-client.tsx"
-Cohesion: 0.12
-Nodes (16): KuotaFormSheetProps, CURRENT_YEAR, CUTI_COLUMNS, CutiPage(), KuotaStrip(), STATUS_ICONS, ADR-0040, YEAR_OPTIONS (+8 more)
+### Community 41 - "users.ts"
+Cohesion: 0.13
+Nodes (14): DialogHeaderProps, RolePermissionDialogProps, CreateUserDialogProps, PrefPermission, PrefRole, AppwriteUser, AuthPostRequest, PageResultPageUserResponse (+6 more)
 
 ### Community 42 - "sanksi/form.tsx"
 Cohesion: 0.18
 Nodes (14): SanksiForm(), SanksiFormProps, sanksiDefaults(), SanksiFormValues, sanksiSchema, SWITCH_LABELS, SwitchField, MasterSwitch() (+6 more)
 
 ### Community 43 - "pengajuan.ts"
-Cohesion: 0.08
-Nodes (26): KlaimFormSheetProps, PengajuanFormSheetProps, CutiApprovalMiniResponse, CutiApprovalPostRequest, CutiJenisResponse, CutiKuotaImportRequest, CutiKuotaPostRequest, CutiKuotaPutRequest (+18 more)
+Cohesion: 0.10
+Nodes (20): CutiJenisPostRequest, CutiJenisPutRequest, CutiJenisResponse, JenisSearchParams, ListResultCutiJenisMiniResponse, PageCutiJenisResponse, PageResultPageCutiJenisResponse, SingleResultCutiJenisResponse (+12 more)
 
 ### Community 44 - "tunjangan.ts"
-Cohesion: 0.24
-Nodes (8): GajiTunjanganPutRequest, GajiTunjanganResponse, JenisTunjangan, ListResultMapStringObject, PageGajiTunjanganResponse, PageResultPageGajiTunjanganResponse, SingleResultGajiTunjanganResponse, TunjanganSearchParams
+Cohesion: 0.22
+Nodes (9): GajiTunjanganPostRequest, GajiTunjanganPutRequest, GajiTunjanganResponse, JenisTunjangan, ListResultMapStringObject, PageGajiTunjanganResponse, PageResultPageGajiTunjanganResponse, SingleResultGajiTunjanganResponse (+1 more)
 
 ### Community 45 - "cuti/page.test.tsx"
 Cohesion: 0.16
 Nodes (11): Page(), KUOTA_PREV_ROW, KUOTA_ROW, MOCK_KUOTA_PAGE_CONTENT, MOCK_KUOTA_PREV_IGNORED, MOCK_PAGE, MOCK_ROWS, mockDefaultFetch() (+3 more)
 
-### Community 46 - "terminasi-client.tsx"
-Cohesion: 0.31
-Nodes (6): TerminasiClient(), queryClient, renderComponent(), TERMINASI_TABS, TerminasiTabId, useTerminasiTable()
+### Community 46 - "riwayat-layout-client.tsx"
+Cohesion: 0.24
+Nodes (10): Header(), HeaderError(), HeaderSkeleton(), ITEM_ICONS, PAGE_TITLES, Rail(), RAIL_ITEMS, RailSkeleton() (+2 more)
 
 ### Community 47 - "mutasi-client.tsx"
-Cohesion: 0.08
-Nodes (33): RiwayatTab(), KONTRAK_COLUMNS, KontrakPage(), KontrakToolbar(), MutasiLampiranCard(), MUTASI_COLUMNS, MutasiPage(), PairCell() (+25 more)
+Cohesion: 0.21
+Nodes (9): MUTASI_COLUMNS, PairCell(), rp(), SkCell(), val(), DataTableToolbarProps, DebouncedInput(), FilterField (+1 more)
 
 ### Community 48 - "detail-dasar-gaji.ts"
 Cohesion: 0.17
 Nodes (11): DasarGajiMiniResponse, DetailDasarGajiNominal, DetailDasarGajiPostRequest, DetailDasarGajiPutRequest, DetailDasarGajiResponse, DetailDasarGajiSearchParams, ListResultDetailDasarGajiResponse, PageDetailDasarGajiResponse (+3 more)
 
-### Community 49 - "sp-client.tsx"
-Cohesion: 0.33
-Nodes (7): Page(), FileCell(), isImage(), isPdf(), SP_COLUMNS, SpClient(), SpToolbar()
-
-### Community 50 - "input-group.tsx"
-Cohesion: 0.28
-Nodes (7): InputGroupAddon(), inputGroupAddonVariants, InputGroupButton(), inputGroupButtonVariants, InputGroupInput(), InputGroupText(), InputGroupTextarea()
-
-### Community 51 - "DataTable"
-Cohesion: 0.09
-Nodes (26): CURRENT_YEAR, PersetujuanPageClientProps, RW_OPTIONS, STATUS_ICONS, STATUS_OPTIONS, YEAR_OPTIONS, CrudLike, Editing (+18 more)
-
-### Community 52 - "components/periode-filter.tsx"
+### Community 49 - "parameter-setting.ts"
 Cohesion: 0.22
-Nodes (9): getYearOptions(), MONTH_OPTIONS, PeriodeFilter(), PeriodeFilterProps, PeriodeSelect(), PeriodeSelectProps, useKpiList(), usePeriodeFilter() (+1 more)
+Nodes (9): parameterSettingConfig, GajiParameterSettingPostRequest, GajiParameterSettingPutRequest, GajiParameterSettingResponse, ListResultGajiParameterSettingResponse, PageGajiParameterSettingResponse, PageResultPageGajiParameterSettingResponse, ParameterSettingSearchParams (+1 more)
+
+### Community 50 - "roles-client.tsx"
+Cohesion: 0.43
+Nodes (5): RolesClient(), useRoleManagement(), useAllPermissions(), useAllRoles(), ListResultPrefPermission
+
+### Community 51 - "ref_next"
+Cohesion: 0.15
+Nodes (19): AppLayout(), AlasanBerhentiPage(), GolonganPage(), GradePage(), HariLiburPage(), JabatanPage(), JenisKeahlianPage(), JenisKitasPage() (+11 more)
+
+### Community 52 - "sidebar-utils.ts"
+Cohesion: 0.43
+Nodes (5): Entity, MASTER_ENTITIES, entityGate(), filterVisibleEntities(), MASTER_GATE
 
 ### Community 53 - "kuota-form-sheet.test.tsx"
-Cohesion: 0.24
-Nodes (6): mockFetch(), okJson(), pickDateByLabel(), pickTodayInOpenPopover(), renderSheet(), ResizeObserverMock
+Cohesion: 0.20
+Nodes (8): KuotaFormSheetProps, mockFetch(), okJson(), pickDateByLabel(), pickTodayInOpenPopover(), renderSheet(), ResizeObserverMock, CutiKuotaResponse
 
-### Community 54 - "useMasterTable.ts"
-Cohesion: 0.31
-Nodes (6): resolveFkLabel(), UseMasterTableOpts, buildTreeOptions(), computeSubtreeIds(), Computed, Resolved
+### Community 54 - "approval-client.tsx"
+Cohesion: 0.11
+Nodes (18): CrudLike, Editing, SlotQuery, COLUMNS, FIELD_MAP, FieldDef, resolveValue(), STATUS_LABEL (+10 more)
 
 ### Community 55 - "kontrak-form-sheet.test.tsx"
 Cohesion: 0.24
 Nodes (6): mockFetch(), okJson(), pickDateByLabel(), pickTodayInOpenPopover(), renderSheet(), ResizeObserverMock
 
-### Community 56 - "master.schema.ts"
+### Community 56 - "useCutiKuota.ts"
 Cohesion: 0.33
-Nodes (5): namaWajib, ProfesiInput, profesiSchema, SimpleNameInput, simpleNameSchema
+Nodes (3): useCutiKuotaList(), useSaveKuotaMutation(), CutiKuotaPegawaiResponse
 
 ### Community 57 - "_shared/index.ts"
-Cohesion: 0.15
-Nodes (11): JenisSpPutRequest, JenisSpSearchParams, ListResultJenisSpListResponse, PageJenisSpQuery, PageResultPageJenisSpQuery, SanksiRow, SingleResultJenisSpQuery, ListResultStatusPegawaiResponse (+3 more)
+Cohesion: 0.11
+Nodes (18): KomponenDialogProps, potonganTkkConfig, STATUS_KEPEGAWAIAN_OPTIONS, ListResultStatusPegawaiResponse, StatusPegawaiResponse, PegawaiPatchGaji, GajiKomponenResponse, GajiPotonganTkkPostRequest (+10 more)
 
-### Community 58 - "verifikasi-client.test.tsx"
+### Community 58 - "persetujuan-client.test.tsx"
 Cohesion: 0.06
-Nodes (31): asPage(), createWrapper(), CURRENT_MONTH, CURRENT_YEAR, MOCK_BATCH, MOCK_MASTER, mockFetch(), mockSearchParams (+23 more)
+Nodes (32): asPage(), createWrapper(), CURRENT_MONTH, CURRENT_YEAR, MOCK_BATCH, MOCK_MASTER, mockFetch(), mockSearchParams (+24 more)
 
-### Community 59 - "rupiah"
-Cohesion: 0.50
-Nodes (3): gradeConfig, rumahDinasConfig, rupiah()
+### Community 59 - "useProfilApproval.ts"
+Cohesion: 0.33
+Nodes (4): useProfilApproval(), PageResultPageProfileUpdateQuery, SingleResultProfilUpdateDetailObject, StatusUpdateProfil
 
 ### Community 60 - "login-form.tsx"
 Cohesion: 0.31
@@ -371,73 +370,77 @@ Nodes (7): Data, LoginForm(), LoginPage(), loginRequest(), useLogin(), LoginForm
 Cohesion: 0.24
 Nodes (6): mockFetch(), okJson(), pickDateByLabel(), pickTomorrowInOpenPopover(), renderSheet(), ResizeObserverMock
 
+### Community 62 - "data-pegawai-client.tsx"
+Cohesion: 0.47
+Nodes (4): biodataColumns, DataPegawaiClient(), pegawaiColumns, DataPegawaiPage()
+
 ### Community 63 - "terminasi-form-sheet.test.tsx"
 Cohesion: 0.24
 Nodes (6): mockFetch(), okJson(), pickDateByLabel(), pickTodayInOpenPopover(), renderSheet(), ResizeObserverMock
 
-### Community 64 - "usePegawaiDashboard.ts"
+### Community 64 - "(app)/page.tsx"
 Cohesion: 0.50
-Nodes (3): usePegawaiDashboard(), dashboardKeys, BiodataDashboardResponse
+Nodes (3): EntityMeta, Home(), MASTER_CATEGORIES
+
+### Community 65 - "useDataPegawai.ts"
+Cohesion: 0.50
+Nodes (3): FILTER_PARAMS, TABS, useDataPegawai()
 
 ### Community 66 - "crud-form.tsx"
-Cohesion: 0.16
-Nodes (32): CURRENT_YEAR, KuotaImportDialog(), KuotaImportDialogProps, YEAR_OPTIONS, CURRENT_YEAR, KuotaPageClient(), ADR-0040, YEAR_OPTIONS (+24 more)
+Cohesion: 0.08
+Nodes (54): CURRENT_YEAR, KuotaImportDialog(), KuotaImportDialogProps, YEAR_OPTIONS, CURRENT_YEAR, KuotaPageClient(), ADR-0040, YEAR_OPTIONS (+46 more)
 
-### Community 67 - "tunjangan.config.ts"
-Cohesion: 0.50
-Nodes (3): JENIS_TUNJANGAN_OPTIONS, tunjanganConfig, GajiTunjanganPostRequest
+### Community 69 - "statistik/types.ts"
+Cohesion: 0.18
+Nodes (16): FilterState, CHART_COLORS, useLaporanStatistik(), getLaporanStatistik(), STATISTIK_OPTIONS, StatistikDataMap, StatistikFetchParams, StatistikOption (+8 more)
 
-### Community 70 - "kontrak-form-sheet.tsx"
-Cohesion: 0.14
-Nodes (30): EntityFormModal(), BASE_COLUMNS, formatPeriodeIndo(), parseYearMonth(), ProsesGajiClient(), ProsesGajiClientProps, STATUS_DOT, KOMPONEN_COLUMNS (+22 more)
+### Community 70 - "DataTable"
+Cohesion: 0.10
+Nodes (47): KEAHLIAN_COLUMNS, KeahlianPage(), KeahlianToolbar(), TINGKAT_LABEL, CutiPage(), KONTRAK_COLUMNS, KontrakPage(), KontrakToolbar() (+39 more)
 
 ### Community 71 - "pengajuan-page-client.tsx"
-Cohesion: 0.09
-Nodes (33): ADR-0043, CutiPengajuanPage(), MOCK_APPROVED_CLAIMED, MOCK_KLAIM, MOCK_PENGAJUAN, mockFetch(), okJson(), renderClient() (+25 more)
+Cohesion: 0.12
+Nodes (21): ADR-0043, CutiPengajuanPage(), MOCK_APPROVED_CLAIMED, MOCK_KLAIM, MOCK_PENGAJUAN, mockFetch(), okJson(), renderClient() (+13 more)
 
-### Community 73 - "ref_sonner"
-Cohesion: 0.20
-Nodes (9): ChangePasswordForm(), Data, PasswordField(), schema, changePassword(), useChangePassword(), TerminasiFormValues, terminasiSchema (+1 more)
+### Community 73 - "utils.ts"
+Cohesion: 0.07
+Nodes (30): FormValues, numField, schema, toNum(), CURRENT_YEAR, FormValues, normalizeFk(), Props (+22 more)
 
-### Community 74 - "useKpiForm.ts"
-Cohesion: 0.19
-Nodes (13): KpiFormDialogProps, KPI_COLUMNS, KpiFormValues, kpiSchema, SelectedPegawaiInfo, useKpiForm(), UseKpiFormProps, useCreateKpi() (+5 more)
+### Community 74 - "kpi.ts"
+Cohesion: 0.13
+Nodes (19): KpiFormDialogProps, KPI_COLUMNS, KpiFormValues, kpiSchema, SelectedPegawaiInfo, useKpiForm(), UseKpiFormProps, useCreateKpi() (+11 more)
 
 ### Community 75 - "PageQuery"
 Cohesion: 0.03
-Nodes (117): ProfilSearchParams, SingleResultString, ApprovalSearchParams, PageCutiApprovalMiniResponse, CutiJenisPostRequest, CutiJenisPutRequest, JenisSearchParams, PageCutiJenisResponse (+109 more)
+Nodes (94): SingleResultString, AlasanBerhentiSearchParams, ListResultAlasanBerhentiListResponse, PageAlasanBerhentiQuery, PageResultPageAlasanBerhentiQuery, SingleResultAlasanBerhentiQuery, GolonganSearchParams, ListResultGolonganListResponse (+86 more)
 
-### Community 84 - "dashboard-sections.tsx"
-Cohesion: 0.19
-Nodes (16): SectionCrudSlotProps, keahlianCrudConfig, pelatihanCrudConfig, pendidikanCrudConfig, pengalamanKerjaCrudConfig, boolStr(), hubunganKeluarga(), jenisMutasi() (+8 more)
+### Community 105 - "apiErrorMessage"
+Cohesion: 0.16
+Nodes (20): generateListHari(), hitungHari(), klaimFormSchema(), KlaimFormValues, ASAL, KlaimFormSheet(), KlaimFormSheetProps, besok() (+12 more)
 
-### Community 105 - "field-renderers.tsx"
-Cohesion: 0.18
-Nodes (16): generateListHari(), hitungHari(), klaimFormSchema(), KlaimFormValues, ASAL, KlaimFormSheet(), FieldDate(), toDate() (+8 more)
-
-### Community 107 - "ref_vitest"
-Cohesion: 0.05
-Nodes (27): renderDialog(), mockFetch(), okJson(), renderClient(), MOCK_DETAIL, MOCK_DETAIL_NO_RUMAH_DINAS, mockFetch(), okJson() (+19 more)
+### Community 107 - "TerminasiClient"
+Cohesion: 0.50
+Nodes (3): TerminasiClient(), queryClient, renderComponent()
 
 ## Knowledge Gaps
 - **12 isolated node(s):** `ADR-0040`, `ADR-0043`, `ADR-0040`, `ADR-0040`, `ADR-0008` (+7 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 679 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 681 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cn()` connect `jenis-sp.ts` to `roles.ts`, `button.tsx`, `Skeleton`, `utils.ts`, `slip-gaji-preview-dialog.tsx`, `ref_tanstack_react_query`, `pendukung-layout-client.tsx`, `entity-form-modal.tsx`, `sidebar.tsx`, `section-left-panel.tsx`, `org-chart.tsx`, `tambahan-client.tsx`, `dropdown-menu.tsx`, `riwayat-layout-client.tsx`, `pegawai-organisasi-table.tsx`, `ringkasan-panel.tsx`, `command.tsx`, `cuti-client.tsx`, `sanksi/form.tsx`, `input-group.tsx`, `DataTable`, `components/periode-filter.tsx`, `crud-form.tsx`, `kontrak-form-sheet.tsx`, `pengajuan-page-client.tsx`, `dashboard-sections.tsx`, `field-renderers.tsx`?**
-  _High betweenness centrality (0.117) - this node is a cross-community bridge._
+- **Why does `cn()` connect `jenis-sp.ts` to `role-permission-dialog.tsx`, `button.tsx`, `keluarga-client.tsx`, `field-renderers.tsx`, `pendukung-layout-client.tsx`, `sidebar.tsx`, `section-left-panel.tsx`, `kontrak-form-sheet.tsx`, `components/periode-filter.tsx`, `users-client.tsx`, `dashboard-sections.tsx`, `dropdown-menu.tsx`, `components/rincian-gaji-panel.tsx`, `duk-page-client.tsx`, `mutasi-form-sheet.tsx`, `ref_react`, `command.tsx`, `sanksi/form.tsx`, `riwayat-layout-client.tsx`, `roles-client.tsx`, `approval-client.tsx`, `crud-form.tsx`, `DataTable`, `pengajuan-page-client.tsx`, `utils.ts`?**
+  _High betweenness centrality (0.085) - this node is a cross-community bridge._
 - **What connects `ADR-0040`, `ADR-0043`, `ADR-0040` to the rest of the system?**
   _12 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `OrgChart` be split into smaller, more focused modules?**
-  _Cohesion score 0.06896551724137931 - nodes in this community are weakly interconnected._
-- **Why does `Button()` connect `crud-form.tsx` to `jenis-sp.ts`, `roles.ts`, `button.tsx`, `keluarga-client.tsx`, `Skeleton`, `utils.ts`, `slip-gaji-preview-dialog.tsx`, `ref_tanstack_react_query`, `entity-form-modal.tsx`, `sidebar.tsx`, `hasPermission`, `section-left-panel.tsx`, `org-chart.tsx`, `tambahan-client.tsx`, `dnp-page-client.tsx`, `pegawai-organisasi-table.tsx`, `useFkOptions`, `ringkasan-panel.tsx`, `ref_react`, `command.tsx`, `sanksi/form.tsx`, `terminasi-client.tsx`, `mutasi-client.tsx`, `sp-client.tsx`, `input-group.tsx`, `DataTable`, `login-form.tsx`, `kontrak-form-sheet.tsx`, `pengajuan-page-client.tsx`, `ref_sonner`, `field-renderers.tsx`?**
-  _High betweenness centrality (0.082) - this node is a cross-community bridge._
+  _Cohesion score 0.06451612903225806 - nodes in this community are weakly interconnected._
+- **Why does `Button()` connect `button.tsx` to `jenis-sp.ts`, `role-permission-dialog.tsx`, `keluarga-client.tsx`, `field-renderers.tsx`, `sidebar.tsx`, `section-left-panel.tsx`, `kontrak-form-sheet.tsx`, `users-client.tsx`, `client.ts`, `dnp-page-client.tsx`, `mutasi-page-client.tsx`, `dropdown-menu.tsx`, `statistik-pendidikan2-view.tsx`, `components/rincian-gaji-panel.tsx`, `useFkOptions`, `duk-page-client.tsx`, `mutasi-form-sheet.tsx`, `ref_react`, `command.tsx`, `sanksi/form.tsx`, `mutasi-client.tsx`, `roles-client.tsx`, `ref_next`, `approval-client.tsx`, `login-form.tsx`, `crud-form.tsx`, `DataTable`, `pengajuan-page-client.tsx`, `utils.ts`, `apiErrorMessage`, `TerminasiClient`?**
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
 - **Should `jenis-sp.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.09047619047619047 - nodes in this community are weakly interconnected._
-- **Why does `PageQuery` connect `PageQuery` to `roles.ts`, `kepegawaian.ts`, `profil.ts`, `sanksi.ts`, `ref_tanstack_react_query`, `master-entity-types.ts`, `pengajuan.ts`, `tunjangan.ts`, `keahlian.ts`, `detail-dasar-gaji.ts`, `_shared/index.ts`, `riwayat.ts`, `potongan-tkk.ts`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
-- **Should `roles.ts` be split into smaller, more focused modules?**
-  _Cohesion score 0.055191256830601096 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.1006006006006006 - nodes in this community are weakly interconnected._
+- **Why does `PageQuery` connect `PageQuery` to `kepegawaian.ts`, `profil.ts`, `ref_tanstack_react_query`, `ref_tanstack_react_query`, `kpi.ts`, `pengajuan.ts`, `master-entity-types.ts`, `tunjangan.ts`, `users.ts`, `detail-dasar-gaji.ts`, `parameter-setting.ts`, `_shared/index.ts`, `riwayat.ts`, `kuota.ts`?**
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
+- **Should `button.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.12852022529441884 - nodes in this community are weakly interconnected._
