@@ -1,7 +1,7 @@
 # Graph Report - kepegawaian-fe  (2026-12-01)
 
 ## Corpus Check
-- 491 files · ~156,607 words
+- 491 files · ~156,609 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 3 file(s) not represented in the graph (top: .ico 1, .css 1, (none) 1)
 
@@ -431,13 +431,13 @@ Nodes (3): TerminasiClient(), queryClient, renderComponent()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `cn()` connect `jenis-sp.ts` to `role-permission-dialog.tsx`, `button.tsx`, `keluarga-client.tsx`, `field-renderers.tsx`, `pendukung-layout-client.tsx`, `sidebar.tsx`, `section-left-panel.tsx`, `kontrak-form-sheet.tsx`, `components/periode-filter.tsx`, `users-client.tsx`, `dashboard-sections.tsx`, `dropdown-menu.tsx`, `components/rincian-gaji-panel.tsx`, `duk-page-client.tsx`, `mutasi-form-sheet.tsx`, `ref_react`, `command.tsx`, `sanksi/form.tsx`, `riwayat-layout-client.tsx`, `roles-client.tsx`, `approval-client.tsx`, `crud-form.tsx`, `DataTable`, `pengajuan-page-client.tsx`, `utils.ts`?**
-  _High betweenness centrality (0.085) - this node is a cross-community bridge._
+  _High betweenness centrality (0.086) - this node is a cross-community bridge._
 - **What connects `ADR-0040`, `ADR-0043`, `ADR-0040` to the rest of the system?**
   _12 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `OrgChart` be split into smaller, more focused modules?**
   _Cohesion score 0.06451612903225806 - nodes in this community are weakly interconnected._
 - **Why does `Button()` connect `button.tsx` to `jenis-sp.ts`, `role-permission-dialog.tsx`, `keluarga-client.tsx`, `field-renderers.tsx`, `sidebar.tsx`, `section-left-panel.tsx`, `kontrak-form-sheet.tsx`, `users-client.tsx`, `client.ts`, `dnp-page-client.tsx`, `mutasi-page-client.tsx`, `dropdown-menu.tsx`, `statistik-pendidikan2-view.tsx`, `components/rincian-gaji-panel.tsx`, `useFkOptions`, `duk-page-client.tsx`, `mutasi-form-sheet.tsx`, `ref_react`, `command.tsx`, `sanksi/form.tsx`, `mutasi-client.tsx`, `roles-client.tsx`, `ref_next`, `approval-client.tsx`, `login-form.tsx`, `crud-form.tsx`, `DataTable`, `pengajuan-page-client.tsx`, `utils.ts`, `apiErrorMessage`, `TerminasiClient`?**
-  _High betweenness centrality (0.080) - this node is a cross-community bridge._
+  _High betweenness centrality (0.082) - this node is a cross-community bridge._
 - **Should `jenis-sp.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.1006006006006006 - nodes in this community are weakly interconnected._
 - **Why does `PageQuery` connect `PageQuery` to `kepegawaian.ts`, `profil.ts`, `ref_tanstack_react_query`, `ref_tanstack_react_query`, `kpi.ts`, `pengajuan.ts`, `master-entity-types.ts`, `tunjangan.ts`, `users.ts`, `detail-dasar-gaji.ts`, `parameter-setting.ts`, `_shared/index.ts`, `riwayat.ts`, `kuota.ts`?**

@@ -32,7 +32,7 @@ function mockFetch() {
 			return okJson({ content: [], totalElements: 0, totalPages: 0 });
 		}
 		if (s.includes("/api/proxy/cuti/pengajuan/") && s.includes("/approve")) {
-			postInit = init;
+			postInit = init ?? null;
 			return okJson({});
 		}
 		if (s.includes("/cuti/pengajuan/approval")) {
