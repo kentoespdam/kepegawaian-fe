@@ -1,5 +1,13 @@
-
 # Adaptive Routing - Budget Aware
+
+## 0. Project Context & References
+
+- **Primary Project Context:** `@knowledge.md` (single source of truth for stack, architecture, patterns, and checklists).
+- **Binding Coding Standards:** `docs/design/coding-rules.md` (and `DESIGN.md` for UI changes).
+- **Antigravity Internal Rules:** `GEMINI.md` and `.agents/rules/` (`coding-session.md`, `grilling-session.md`, `graphify.md`).
+- **Issue Tracking (`bd`):** Use Beads (`bd ready`, `bd update <id> --claim`, `bd close <id>`). Never use `bd dolt push`.
+- **Toolchain (`bun`):** `bun run test`, `bunx biome check`, `bun run build`.
+- **Code Intelligence & Knowledge Graph:** Consult `graphify-out/` (`graphify query` / `update .`) and GitNexus (`gitnexus_query`, `gitnexus_impact`, `gitnexus_detect_changes`).
 
 ## 1. Available Providers
 
@@ -22,6 +30,9 @@ Usage policy:
 
 ### Secondary
 Antigravity - Gemini 4 Hydrogen
+
+Rules:
+- When Antigravity (`gemini-4-hydrogen`) is active or delegated to, it follows `GEMINI.md` (Hydrogen-Only Orchestrator Protocol) and `.agents/rules/`.
 
 Responsibilities:
 - Implementation.
@@ -128,6 +139,7 @@ Hydrogen Extra/XHigh:
 - Prefer direct execution for small tasks.
 - Do not delegate every implementation task.
 - Use T3 delegate_task for cross-provider work.
+- When delegating to Antigravity (`gemini-4-hydrogen`), it executes internally under `GEMINI.md` (Hydrogen-Only Orchestrator Protocol).
 - Use native Codex subagents selectively.
 - Maximum one concurrent child by default.
 - Parallel execution requires independent tasks.

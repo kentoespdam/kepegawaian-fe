@@ -9,6 +9,8 @@ Core stack: Next.js 16 (App Router), React 19, strict TypeScript, TanStack Query
 
 ## 1. Orchestration & Project Escalation Triggers
 
+`GEMINI.md` governs Antigravity (`gemini-4-hydrogen`) sessions, complementing `AGENTS.md` (T3 Code cross-provider routing).
+
 Follow the global **Hydrogen-Only Orchestrator Protocol** (`~/.gemini/GEMINI.md`):
 - Use only `@fast-worker` (`model: flash` -> Hydrogen `tiered-high`) and `@deep-thinker` (`model: pro` -> Hydrogen `tiered-xhigh`), reusing `idle` instances via `send_message` for warm cache hits. Never reference legacy or non-Hydrogen roles (`deep_reasoner`, `flash_lite`, `worker`) and never request manual root model-picker switches.
 
@@ -76,7 +78,9 @@ bunx biome check             # Check format/lint without modifying files
 
 Before marking a coding task complete:
 1. Run `gitnexus_detect_changes()` to verify affected scope.
-2. Run `bun run test` — confirm relevant tests pass.
-3. Run `bunx biome check` — confirm zero lint/format errors.
-4. Run `bun run build` — confirm clean production build.
-5. When shipping changes: run `git pull --rebase`, `git push`, verify `git status` is up to date with `origin`, and close the issue (`bd close <id>`).
+2. Run `graphify update .` if code files changed (per `.agents/rules/graphify.md`).
+3. Run `bun run test` — confirm relevant tests pass.
+4. Run `bunx biome check` — confirm zero lint/format errors.
+5. Run `bun run build` — confirm clean production build.
+6. Update any Claim-Order Markdown checklist and close the issue (`bd close <id>`) **before** committing/pushing.
+7. When shipping changes: commit with native `git`, run `git pull --rebase`, `git push`, and verify `git status` is up to date with `origin` (never run `bd dolt push`).
