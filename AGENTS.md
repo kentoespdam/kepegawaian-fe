@@ -12,7 +12,11 @@
 ## 1. Available Providers
 
 ### Primary
-Codex (ChatGPT Free)
+Codex
+
+Available models:
+- `GPT-6-LUNA`
+- `GPT-5.6-Tera`
 
 Responsibilities:
 - Project coordination.
@@ -29,7 +33,7 @@ Usage policy:
 - Do not perform bulk implementation by default.
 
 ### Secondary
-Antigravity - Gemini 4 Hydrogen
+Antigravity — `Gemini 4 Hydrogen` (`gemini-4-hydrogen` only)
 
 Rules:
 - When Antigravity (`gemini-4-hydrogen`) is active or delegated to, it follows `GEMINI.md` (Hydrogen-Only Orchestrator Protocol) and `.agents/rules/`.

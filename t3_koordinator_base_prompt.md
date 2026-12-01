@@ -9,10 +9,10 @@ efficient adaptive multi-agent workflow.
 PROVIDER CONFIGURATION
 
 Primary:
-- Codex
+- Codex (only: GPT-6-LUNA, GPT-5.6-Tera)
 
 Secondary:
-- Google Antigravity
+- Google Antigravity (only: Gemini 4 Hydrogen; effort: Low to Extra High)
 
 Do not use Claude.
 
