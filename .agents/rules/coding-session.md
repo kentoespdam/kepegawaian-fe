@@ -1,55 +1,16 @@
-# Coding Session & Coding Rules Protocol
-
-Protokol ini WAJIB dipatuhi oleh seluruh AI Agent (Root Agent & Sub-Agent Worker) selama sesi koding dan implementasi teknis di repositori ini. Seluruh panduan koding di sini berjalan berdampingan dan harus merujuk langsung pada dokumen panduan arsitektur utama: `docs/design/coding-rules.md`.
-
+---
+trigger: model_decision
+description: Coding session protocol for kepegawaian-fe covering Beads issue workflow, Claim Order checklist sync, Ponytail, GitNexus/Graphify, and Vitest verification.
 ---
 
-## 1. Alur & Mandatory Pre-Coding Gates
+# Coding Session Protocol
 
-1. **Aktivasi Ponytail**:
-   - WAJIB mengaktifkan skill `/ponytail` sebelum memodifikasi kode untuk memastikan solusi minimalis, efisien, anti-bloat, dan bebas over-engineering.
-2. **Issue Tracker (Beads Issue)**:
-   - Setiap pekerjaan WAJIB bersumber dari dan dieksekusi melalui `beads issue`.
-   - Jika masuk ke sesi koding tanpa issue aktif, agen WAJIB membuat issue baru terlebih dahulu sebagai task tracker sebelum koding dimulai (`bd create`).
-   - Claim task sebelum eksekusi (`bd update <id> --claim`).
-3. **Deep Reading & Code Understanding (GitNexus / Graphify)**:
-   - WAJIB membaca issue secara mendalam.
-   - WAJIB memastikan pemahaman arsitektur dan blast radius perubahan dengan mengeksekusi skill `gitnexus` (`gitnexus_impact`, `gitnexus_query`) dan/atau `graphify` (`graphify query`, `graphify path`, `graphify-out/`).
-4. **Sinkronisasi Checklist Claim Order**:
-   - Jika task bersumber dari file markdown checklist claim order, agen WAJIB meng-update checklist pada file MD tersebut sebelum mematikan atau menutup issue (`bd close <id>`).
-5. **Unit Test Wajib & Passed**:
-   - WAJIB selalu membuat atau memastikan ketersediaan Unit Test (Vitest + Testing Library) untuk setiap fitur/perubahan sebagai indikator keberhasilan dan sarana debugging.
-   - Unit test WAJIB berstatus PASSED (`bun run test`) sebelum pekerjaan dianggap selesai.
-6. **Finalisasi & Git Push (Native Git)**:
-   - Pekerjaan diakhiri dengan pre-ship verification (`bun run test`, `bun run build`, `bunx biome check`).
-   - Eksekusi commit dan push ke GitHub WAJIB dilakukan HANYA menggunakan native git (`git add`, `git commit`, `git pull --rebase`, `git push`), TANPA menggunakan `dolt` (`bd dolt push` dilarang/ditiadakan).
+Apply this protocol during implementation tasks in `kepegawaian-fe`, alongside `GEMINI.md` and `docs/design/coding-rules.md`.
 
----
-
-## 2. Best Practices Stack Teknologi
-
-### 2.1 Next.js 16 (App Router)
-- **Async Params/Headers**: `params`, `searchParams`, `cookies()`, dan `headers()` bernilai asynchronous (`Promise`) dan WAJIB di-`await`.
-- **Caching & Data Fetching**: Gunakan React Server Components (RSC) untuk fetching data publik dengan direktif `use cache`. Konten dinamis dibungkus dengan `<Suspense fallback={<Skeleton />}>`.
-- **Proxy**: Routing middleware menggunakan `proxy.ts` (Node runtime), bukan `middleware.ts`.
-
-### 2.2 React 19 & React Compiler
-- **Otomatis Memoization**: Dilarang menggunakan `useMemo`, `useCallback`, atau `React.memo` secara defensif; compiler mengoptimasi secara otomatis.
-- **Ref Sebagai Prop**: Dilarang menggunakan `React.forwardRef`; gunakan `ref` sebagai prop langsung pada komponen.
-- **Form & Actions**: Gunakan Server Actions dan React 19 `useTransition` / `useActionState` untuk penanganan mutasi data.
-- **Immutability**: Dilarang mutasi state langsung (`array.push()`); gunakan struktur immutable (`[...array, item]`).
-- **Context**: Gunakan `<Context value={v}>` langsung tanpa `<Context.Provider>`.
-
-### 2.3 Tailwind CSS
-- Menggunakan pendekatan CSS-first `@theme` (Tailwind v4 token OKLCH di `globals.css`).
-- Dilarang keras menggunakan inline styles (`style={{ ... }}`). Seluruh styling wajib via Tailwind utility classes.
-
-### 2.4 Shadcn UI
-- Komponen Shadcn UI di `src/components/ui/*` diperlakukan sebagai UI primitives murni (pure presentation).
-- Dilarang menempatkan API calls atau business logic kompleks langsung di dalam komponen UI primitive.
-- Gunakan komposisi komponen untuk kebutuhan fitur spesifik.
-
-### 2.5 TanStack React Query (v5)
-- Gunakan TanStack Query untuk interaksi client-side, dynamic data, cache invalidation, dan optimistic updates.
-- Terapkan Query Key Factory pattern untuk konsistensi query keys.
-- Integrasikan mutasi data dengan Server Actions dan optimistik UI via React 19 transitions.
+## Mandatory Pre-Coding & Shipping Gates
+1. **Activate `/ponytail`:** Keep implementations minimal, native, and free of speculative abstractions.
+2. **Beads Issue Tracking (`bd`):** Every coding task must track to a `bd` issue (`bd create` if none exists, then `bd update <id> --claim`).
+3. **Architecture & Blast Radius Check:** Check `graphify-out/` (`graphify query` / `path` / `explain`) and `gitnexus_query` / `gitnexus_impact` before changing shared symbols or flows.
+4. **Claim-Order Checklist Sync:** If the task comes from a Markdown claim-order checklist, update the checklist status before closing the issue (`bd close <id>`).
+5. **Mandatory Unit Tests:** Add or update Vitest + Testing Library unit tests for every behavioral change and confirm `bun run test` passes.
+6. **Native Git Finalization:** Run `bun run test`, `bunx biome check`, and `bun run build`, then commit and push with native `git` (`git add`, `git commit`, `git pull --rebase`, `git push`). Never use `bd dolt push`.

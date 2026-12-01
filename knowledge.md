@@ -1,5 +1,5 @@
 <!-- ========================================================================
-     knowledge.md — Auto-loaded oleh Freebuff saat sesi baru.
+     knowledge.md — Konteks project utama (dimuat via AGENTS.md / CLAUDE.md).
      Ini adalah SINGLE SOURCE OF TRUTH untuk konteks project.
      JANGAN duplikasi konten ke file MD lain.
      ======================================================================== -->
@@ -65,7 +65,7 @@ bd close <id>         # Complete work
 
 ## 2. Modes of Operation
 
-Freebuff beroperasi dalam **2 mode**. Mode ditentukan oleh prompt pertama user:
+Agent beroperasi dalam **2 mode** (di Antigravity diatur di `GEMINI.md` & `.agents/rules/`). Mode ditentukan oleh prompt pertama user:
 
 | Mode | Role | Output | Kapan? |
 |------|------|--------|--------|
@@ -78,7 +78,7 @@ Freebuff beroperasi dalam **2 mode**. Mode ditentukan oleh prompt pertama user:
 
 1. Analisis domain/modul yang diminta — baca CONTEXT-MAP, ADR, docs terkait
 2. Grilling → sharpen plan bareng user (tanya-jawab)
-   - **Pola pertanyaan Claude Code:** Ajukan pertanyaan **satu per satu** (bukan sekaligus)
+   - **Pola pertanyaan:** Ajukan pertanyaan **satu per satu** (bukan sekaligus)
    - Berikan **1-3 rekomendasi** dengan penjelasan singkat
    - Tandai **1 saran terbaik** dengan label "(Recommended)"
    - Format: tabel opsi + rekomendasi di akhir
@@ -279,7 +279,6 @@ bd update <id> --claim     # claim
 bun run build              # WAJIB: zero error sebelum lanjut
 bd close <id>              # complete
 git pull --rebase
-bd dolt push
 git push
 ```
 
@@ -300,14 +299,13 @@ git push
    npx gitnexus detect-changes -s unstaged -r kepegawaian-fe  # verifikasi scope
    ```
    **Graphify:** jalankan `/graphify . --update` via skill graphify (bukan shell CLI).
-   Bila graphify CLI terinstall, alternatif: `graphify --update .`
+   Bila graphify CLI terinstall, alternatif: `graphify update .`
    Jika `detect-changes` menunjukkan perubahan di modul tak terduga → tunda push & telaah.
 3. **Run quality gates** (jika kode berubah) — `bunx biome check`, `bun run test`, `bun run build`
 4. **Update issue status** - Close finished work, update in-progress items
 5. **PUSH TO REMOTE** - This is MANDATORY:
    ```bash
    git pull --rebase
-   bd dolt push
    git push
    git status  # MUST show "up to date with origin"
    ```
@@ -330,7 +328,7 @@ git push
 - [ ] `npx gitnexus detect-changes -s unstaged -r kepegawaian-fe` — scope sesuai
 - [ ] `/graphify . --update` via skill — update knowledge graph
 - [ ] No out-of-scope errors resolved ad-hoc
-- [ ] `bd dolt push` + `git pull --rebase` + `git push` → verify "up to date with origin"
+- [ ] `git pull --rebase` + `git push` → verify "up to date with origin"
 
 ---
 
@@ -360,7 +358,7 @@ git push
 | **Update Graph** | `npx gitnexus analyze` (refresh GitNexus) + `/graphify --update` (update knowledge graph via skill) — pastikan graph sesuai perubahan terbaru |
 | **Update MD** | Tandai step yang sudah selesai di MD file |
 | **Close** | `bd close <id>` — complete issue |
-| **Ship** | Commit `<type>: <description>`. `git pull --rebase` → `bd dolt push` → `git push` → verify "up to date". Build & Graph WAJIB up-to-date sebelum step ini. |
+| **Ship** | Commit `<type>: <description>`. `git pull --rebase` → `git push` → verify "up to date". Build & Graph WAJIB up-to-date sebelum step ini. |
 
 ---
 
@@ -399,7 +397,7 @@ Types: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `style`, `perf`.
 
 ## 11. Skills — Available Skills
 
-Full catalog: `.claude/skills/` (skill GitNexus berada di `.claude/skills/gitnexus/`). Key ones:
+Full catalog: `.agents/skills/` (Antigravity) dan `.claude/skills/` (Claude Code; skill GitNexus di `.claude/skills/gitnexus/`). Key ones:
 
 | Skill | Use Case |
 |-------|----------|
@@ -435,14 +433,14 @@ Full catalog: `.claude/skills/` (skill GitNexus berada di `.claude/skills/gitnex
 |--------|------|---------|-------------|
 | **1** | **graphify** | `graphify query "<pertanyaan>"` · `graphify path "<A>" "<B>"` · `graphify explain "<konsep>"` | **Selalu coba ini dulu** untuk pertanyaan arsitektur, relasi antar modul, atau saat tidak tahu harus mulai dari mana. Jauh lebih murah token daripada cat/grep file besar. |
 | **2** | **gitnexus** | `gitnexus_query` · `gitnexus_impact` · `gitnexus_context` | Setelah tahu simbol yang relevan dari graphify: impact analysis, caller/callee graph, context 360° simbol, ganti nama aman. |
-| **3** | **baca file langsung** | `view_file` / `cat` | **Boleh langsung** bila (a) nama file sudah diketahui pasti, (b) file kecil & spesifik, (c) graphify/gitnexus sudah memberi arah jelas. Bukan untuk eksplorasi acak. |
+| **3** | **baca file langsung** | `read_file` / `cat` | **Boleh langsung** bila (a) nama file sudah diketahui pasti, (b) file kecil & spesifik, (c) graphify/gitnexus sudah memberi arah jelas. Bukan untuk eksplorasi acak. |
 | **4** | **grep / find / ls** 🚫 | `grep` · `find` · `ls` | **HANYA last resort** bila graphify & gitnexus tidak menjawab — misal cari literal string, file config tanpa simbol, pola regex ad-hoc. **JANGAN mulai eksplorasi dengan grep** untuk paham kode tak dikenal. |
 
 ### Aturan praktis
 
 - **"Saya tidak tahu arsitekturnya"** → `graphify query "<pertanyaan>"` atau `graphify explain "<konsep>"` DULU
 - **"Saya tahu simbolnya, tapi tidak tahu dampaknya"** → `gitnexus_impact` + `gitnexus_context`
-- **"Saya tahu nama filenya"** → `view_file` langsung (OK)
+- **"Saya tahu nama filenya"** → `read_file` langsung (OK)
 - **"Saya mau cari string literal/regex di seluruh codebase"** → `grep` (boleh, ini use-case valid)
 - **❌ JANGAN:** `grep useQuery src/ -r` untuk "pahami bagaimana data fetching bekerja" — itu tugas graphify/gitnexus
 - **"Ada runtime error di browser"** → `scripts/nextjs-mcp-call.sh get_errors` — langsung dapat source-mapped stack traces tanpa grep manual
@@ -455,7 +453,7 @@ Full catalog: `.claude/skills/` (skill GitNexus berada di `.claude/skills/gitnex
 Project ini sudah memiliki knowledge graph yang telah di-build di `graphify-out/`:
 
 - **`graphify-out/graph.html`** — navigasi visual interaktif (buka di browser)
-- **`graphify-out/graph.json`** — data graph mentah (nodes: 1.031, edges: 2.824)
+- **`graphify-out/graph.json`** — data graph mentah (nodes: 2.259, edges: 8.983)
 - **`graphify-out/GRAPH_REPORT.md`** — laporan lengkap (god nodes, communities, gaps)
 
 ### Commands
@@ -464,7 +462,7 @@ Project ini sudah memiliki knowledge graph yang telah di-build di `graphify-out/
 |----------|--------|
 | `/graphify . --update` | Update graph setelah perubahan kode (inkremental — code-only tanpa LLM) |
 | `/graphify query "<question>"` | Tanya graph tentang arsitektur / relasi antar modul |
-| `graphify --update .` | CLI langsung (bila `graphify` terinstall) |
+| `graphify update .` | CLI langsung (bila `graphify` terinstall) |
 | `/graphify explain "<concept>"` | Penjelasan satu konsep + semua koneksinya |
 
 **graphify berfungsi sebagai peta dari INPUT/spec/dokumen.** Sedangkan gitnexus (di bawah)
@@ -475,7 +473,7 @@ adalah peta dari KODE yang sudah ada. Keduanya saling melengkapi.
 <!-- gitnexus:start -->
 # 14. GitNexus — Code Intelligence
 
-This project is indexed by GitNexus as **kepegawaian-fe** (3007 symbols, 5106 relationships, 153 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
+This project is indexed by GitNexus as **kepegawaian-fe** (6727 symbols, 12052 relationships, 300 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
 
 > If any GitNexus tool warns the index is stale, run `npx gitnexus analyze` in terminal first.
 
@@ -507,12 +505,12 @@ This project is indexed by GitNexus as **kepegawaian-fe** (3007 symbols, 5106 re
 
 | Task | Read this skill file |
 |------|---------------------|
-| Understand architecture / "How does X work?" | `.claude/skills/gitnexus/gitnexus-exploring/SKILL.md` |
-| Blast radius / "What breaks if I change X?" | `.claude/skills/gitnexus/gitnexus-impact-analysis/SKILL.md` |
-| Trace bugs / "Why is X failing?" | `.claude/skills/gitnexus/gitnexus-debugging/SKILL.md` |
-| Rename / extract / split / refactor | `.claude/skills/gitnexus/gitnexus-refactoring/SKILL.md` |
-| Tools, resources, schema reference | `.claude/skills/gitnexus/gitnexus-guide/SKILL.md` |
-| Index, status, clean, wiki CLI commands | `.claude/skills/gitnexus/gitnexus-cli/SKILL.md` |
+| Understand architecture / "How does X work?" | `.agents/skills/gitnexus-exploring/SKILL.md` (or `.claude/skills/gitnexus/gitnexus-exploring/SKILL.md`) |
+| Blast radius / "What breaks if I change X?" | `.agents/skills/gitnexus-impact-analysis/SKILL.md` (or `.claude/skills/gitnexus/gitnexus-impact-analysis/SKILL.md`) |
+| Trace bugs / "Why is X failing?" | `.agents/skills/gitnexus-debugging/SKILL.md` (or `.claude/skills/gitnexus/gitnexus-debugging/SKILL.md`) |
+| Rename / extract / split / refactor | `.agents/skills/gitnexus-refactoring/SKILL.md` (or `.claude/skills/gitnexus/gitnexus-refactoring/SKILL.md`) |
+| Tools, resources, schema reference | `.agents/skills/gitnexus-guide/SKILL.md` (or `.claude/skills/gitnexus/gitnexus-guide/SKILL.md`) |
+| Index, status, clean, wiki CLI commands | `.agents/skills/gitnexus-cli/SKILL.md` (or `.claude/skills/gitnexus/gitnexus-cli/SKILL.md`) |
 
 <!-- gitnexus:end -->
 
