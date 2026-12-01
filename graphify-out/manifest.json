@@ -234,9 +234,9 @@
     "semantic_hash": "a2e727dea2d70c5cb39d867d4cb3ce92"
   },
   "src/app/login/login-form.tsx": {
-    "mtime": 1791189098.4064784,
-    "seen": 1795404191.4344716,
-    "ast_hash": "b5ba759098b2f384689bb8b4b344de52",
+    "mtime": 1795503594.7474606,
+    "seen": 1796098978.9729679,
+    "ast_hash": "9f7f25dfd5317799c142252f94704afc",
     "semantic_hash": ""
   },
   "src/app/login/page.tsx": {
@@ -246,9 +246,9 @@
     "semantic_hash": "15a0dfdbac740df35e7d91996cc600e3"
   },
   "src/components/app-shell.tsx": {
-    "mtime": 1795422570.7285879,
-    "seen": 1795483024.6811197,
-    "ast_hash": "ec7dcd6063db87a0c695eb304e606e89",
+    "mtime": 1796089405.9026346,
+    "seen": 1796098978.9729733,
+    "ast_hash": "973bda4c68c924f6caec476a31eab2b7",
     "semantic_hash": ""
   },
   "src/components/badge-manager.tsx": {
@@ -264,10 +264,10 @@
     "semantic_hash": "50827f692600e1bcd6ae5b9179b4c71f"
   },
   "src/components/crud-form.tsx": {
-    "mtime": 1787194161.7570248,
-    "seen": 1795404191.4344811,
-    "ast_hash": "852356a1957e504b2c4864257d3e57e0",
-    "semantic_hash": "852356a1957e504b2c4864257d3e57e0"
+    "mtime": 1795503526.5453832,
+    "seen": 1796098978.97298,
+    "ast_hash": "449965addf72e5b9e260ac2e52d9c00f",
+    "semantic_hash": ""
   },
   "src/components/data-table-pagination.tsx": {
     "mtime": 1787152628.9400501,
@@ -282,10 +282,10 @@
     "semantic_hash": "72487664658e6a0a452aee9f92075b7f"
   },
   "src/components/data-table.tsx": {
-    "mtime": 1787190280.8080668,
-    "seen": 1795404191.4344854,
-    "ast_hash": "4a3e984589f05037b8f69ea72c4d6d03",
-    "semantic_hash": "4a3e984589f05037b8f69ea72c4d6d03"
+    "mtime": 1795509150.648261,
+    "seen": 1796098978.9729848,
+    "ast_hash": "3887c7ac675dde1ee462922fa242b2b6",
+    "semantic_hash": ""
   },
   "src/components/fk-combobox-filter.tsx": {
     "mtime": 1784273433.5962534,
@@ -1134,10 +1134,10 @@
     "semantic_hash": "c174024f4a7f722d624c8e530173b347"
   },
   "src/components/field-renderers.tsx": {
-    "mtime": 1787035800.9402905,
-    "seen": 1795404191.434488,
-    "ast_hash": "62ef11b6ca5146e40feb3ce3510c6fd3",
-    "semantic_hash": "62ef11b6ca5146e40feb3ce3510c6fd3"
+    "mtime": 1795503405.1926534,
+    "seen": 1796098978.9729881,
+    "ast_hash": "441d95e0c4e3c4daf034b5c8df65910b",
+    "semantic_hash": ""
   },
   "src/components/lampiran-card.tsx": {
     "mtime": 1786674194.552114,
@@ -1638,9 +1638,9 @@
     "semantic_hash": "17165f25c5c2004afe68e649068f6391"
   },
   "src/app/(app)/cuti/pengajuan/pengajuan-form-sheet.tsx": {
-    "mtime": 1791189034.5367336,
-    "seen": 1795404191.4342382,
-    "ast_hash": "081df6d60d95486cad2ae8a7be303951",
+    "mtime": 1795503594.8037841,
+    "seen": 1796098978.9726732,
+    "ast_hash": "61b8517784648fc17ac476694833d831",
     "semantic_hash": ""
   },
   "src/app/(app)/cuti/persetujuan/page.tsx": {
@@ -2736,9 +2736,9 @@
     "semantic_hash": ""
   },
   "src/hooks/keys/laporan-keys.ts": {
-    "mtime": 1795422434.5352387,
-    "seen": 1795483024.6813283,
-    "ast_hash": "5194dd73d89829794378754154fb4b26",
+    "mtime": 1796089407.4206252,
+    "seen": 1796098978.9731715,
+    "ast_hash": "98a62deac29c4838aecad652a822badd",
     "semantic_hash": ""
   },
   "src/hooks/laporan/useLaporanDnp.ts": {
@@ -2802,15 +2802,15 @@
     "semantic_hash": ""
   },
   "src/app/(app)/laporan/so/so-page-client.tsx": {
-    "mtime": 1795479147.1298943,
-    "seen": 1795483024.6809566,
-    "ast_hash": "50c159e4b9468ea414d4764f8335aaf5",
+    "mtime": 1795504385.6476593,
+    "seen": 1796098978.9728274,
+    "ast_hash": "75360d908da6ec17a4e71db90be29242",
     "semantic_hash": ""
   },
   "src/app/(app)/laporan/so/so-page-skeleton.tsx": {
-    "mtime": 1795422475.1670437,
-    "seen": 1795483024.6809585,
-    "ast_hash": "5087d88d29633f9aef617cf0a8006e59",
+    "mtime": 1795483654.8629417,
+    "seen": 1796098978.972829,
+    "ast_hash": "03759520d080a1d9574d7040e3962cc4",
     "semantic_hash": ""
   },
   "src/components/laporan/org-chart-export.ts": {
@@ -2820,21 +2820,21 @@
     "semantic_hash": ""
   },
   "src/components/laporan/org-chart-utils.ts": {
-    "mtime": 1795482708.845909,
-    "seen": 1795483024.6811492,
-    "ast_hash": "c6cefbee40eaf09a17dcd193940b3efb",
+    "mtime": 1795506554.3567395,
+    "seen": 1796098978.9729993,
+    "ast_hash": "db8eab3f516dcfb39e84036e2949cdc9",
     "semantic_hash": ""
   },
   "src/components/laporan/org-chart.test.ts": {
-    "mtime": 1795482758.363201,
-    "seen": 1795483024.681151,
-    "ast_hash": "5c74d7cdbbf0165ad5935c8d8c0c1f6b",
+    "mtime": 1795504588.1011963,
+    "seen": 1796098978.973001,
+    "ast_hash": "542691c9fea1a45f1704ccfc8f87cf6c",
     "semantic_hash": ""
   },
   "src/components/laporan/org-chart.tsx": {
-    "mtime": 1795481409.4212444,
-    "seen": 1795483024.6811526,
-    "ast_hash": "86ef36777418b8cf5ca6d67cb7b7f1b2",
+    "mtime": 1795506336.7104013,
+    "seen": 1796098978.9730024,
+    "ast_hash": "025cdb0519bb5be527a1c61f15541d97",
     "semantic_hash": ""
   },
   "src/hooks/laporan/useLaporanSo.test.tsx": {
@@ -2850,9 +2850,75 @@
     "semantic_hash": ""
   },
   "src/types/d3-org-chart.d.ts": {
-    "mtime": 1795482872.969876,
-    "seen": 1795483024.681582,
-    "ast_hash": "1dfce331a61a2eb6650daaba92b944e7",
+    "mtime": 1795504516.3963664,
+    "seen": 1796098978.9734046,
+    "ast_hash": "1f382843a6502b501b1c5a8c8afeb1c7",
+    "semantic_hash": ""
+  },
+  "src/app/(app)/laporan/statistik/page.tsx": {
+    "mtime": 1796089468.6703036,
+    "seen": 1796098978.972832,
+    "ast_hash": "a29e4c3566f5c7e217fa333dc4f91dc1",
+    "semantic_hash": ""
+  },
+  "src/app/(app)/laporan/statistik/statistik-page-client.tsx": {
+    "mtime": 1796094103.5234423,
+    "seen": 1796098978.9728348,
+    "ast_hash": "abd3767360426516ae92d8b690bef401",
+    "semantic_hash": ""
+  },
+  "src/components/laporan/statistik/statistik-bar-chart.tsx": {
+    "mtime": 1796093893.8719182,
+    "seen": 1796098978.9730089,
+    "ast_hash": "1f8f0acbc4025b318367694da2e9df79",
+    "semantic_hash": ""
+  },
+  "src/components/laporan/statistik/statistik-pendidikan2-view.tsx": {
+    "mtime": 1796089485.7382317,
+    "seen": 1796098978.973011,
+    "ast_hash": "3d143f59397714501a68368f13a5ba22",
+    "semantic_hash": ""
+  },
+  "src/components/laporan/statistik/statistik-pie-chart.tsx": {
+    "mtime": 1796093893.8669183,
+    "seen": 1796098978.9730124,
+    "ast_hash": "8fdc6641afe6d4faa8e68bfe317c9c4a",
+    "semantic_hash": ""
+  },
+  "src/components/laporan/statistik/statistik-table.tsx": {
+    "mtime": 1796089485.7382317,
+    "seen": 1796098978.9730139,
+    "ast_hash": "ad2bfa88e114f00e9dab368f7e9aed01",
+    "semantic_hash": ""
+  },
+  "src/components/laporan/statistik/statistik-umur-view.tsx": {
+    "mtime": 1796089485.7362316,
+    "seen": 1796098978.973015,
+    "ast_hash": "012b6ed3b9fd9ba5c12c7f00735bfbf2",
+    "semantic_hash": ""
+  },
+  "src/components/laporan/statistik/statistik.test.tsx": {
+    "mtime": 1796089477.3132663,
+    "seen": 1796098978.9730165,
+    "ast_hash": "2f1afbfd2524ce077d01a0b8b45981b9",
+    "semantic_hash": ""
+  },
+  "src/components/laporan/statistik/types.ts": {
+    "mtime": 1796089539.1120477,
+    "seen": 1796098978.9730182,
+    "ast_hash": "20fc8b9b6b46733a786ee65a5e6e2f57",
+    "semantic_hash": ""
+  },
+  "src/hooks/laporan/useLaporanStatistik.ts": {
+    "mtime": 1796089485.7382317,
+    "seen": 1796098978.9731994,
+    "ast_hash": "56a3f4a16c46f1b20536715b836fcaee",
+    "semantic_hash": ""
+  },
+  "src/lib/api/laporan/statistik.ts": {
+    "mtime": 1796089485.7372315,
+    "seen": 1796098978.9733143,
+    "ast_hash": "e3eb6264a15f728ec35c9446033c7246",
     "semantic_hash": ""
   }
 }
