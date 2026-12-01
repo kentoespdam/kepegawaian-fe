@@ -1,190 +1,51 @@
-# Adaptive Routing - Budget Aware
+<!--
+  File ini adalah STUB — semua konteks project ada di `knowledge.md`.
+  @AGENTS.md di prompt akan load konten dari knowledge.md via @knowledge.md.
+  Untuk Antigravity, aturan orchestrator & model routing ada di `GEMINI.md` dan `.agents/rules/`.
+  GitNexus info sudah termuat di knowledge.md §14 — jangan duplikasi di sini.
+-->
+@knowledge.md
 
-## 0. Project Context & References
+<!-- gitnexus:start -->
+# GitNexus — Code Intelligence
 
-- **Primary Project Context:** `@knowledge.md` (single source of truth for stack, architecture, patterns, and checklists).
-- **Binding Coding Standards:** `docs/design/coding-rules.md` (and `DESIGN.md` for UI changes).
-- **Antigravity Internal Rules:** `GEMINI.md` and `.agents/rules/` (`coding-session.md`, `grilling-session.md`, `graphify.md`).
-- **Issue Tracking (`bd`):** Use Beads (`bd ready`, `bd update <id> --claim`, `bd close <id>`). Never use `bd dolt push`.
-- **Toolchain (`bun`):** `bun run test`, `bunx biome check`, `bun run build`.
-- **Code Intelligence & Knowledge Graph:** Consult `graphify-out/` (`graphify query` / `update .`) and GitNexus (`gitnexus_query`, `gitnexus_impact`, `gitnexus_detect_changes`).
+This project is indexed by GitNexus as **kepegawaian-fe** (6727 symbols, 12052 relationships, 300 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
 
-## 1. Available Providers
+> If any GitNexus tool warns the index is stale, run `npx gitnexus analyze` in terminal first.
 
-### Primary
-Codex
+## Always Do
 
-Available models:
-- `GPT-6-LUNA`
-- `GPT-5.6-Tera`
+- **MUST run impact analysis before editing any symbol.** Before modifying a function, class, or method, run `gitnexus_impact({target: "symbolName", direction: "upstream"})` and report the blast radius (direct callers, affected processes, risk level) to the user.
+- **MUST run `gitnexus_detect_changes()` before committing** to verify your changes only affect expected symbols and execution flows.
+- **MUST warn the user** if impact analysis returns HIGH or CRITICAL risk before proceeding with edits.
+- When exploring unfamiliar code, use `gitnexus_query({query: "concept"})` to find execution flows instead of grepping. It returns process-grouped results ranked by relevance.
+- When you need full context on a specific symbol — callers, callees, which execution flows it participates in — use `gitnexus_context({name: "symbolName"})`.
 
-Responsibilities:
-- Project coordination.
-- Requirement analysis.
-- Architecture decisions.
-- UI/UX specification.
-- Complex reasoning.
-- Final integration and validation.
+## Never Do
 
-Usage policy:
-- Preserve allowance for high-impact decisions.
-- Avoid repetitive repository exploration.
-- Avoid unnecessary native subagents.
-- Do not perform bulk implementation by default.
+- NEVER edit a function, class, or method without first running `gitnexus_impact` on it.
+- NEVER ignore HIGH or CRITICAL risk warnings from impact analysis.
+- NEVER rename symbols with find-and-replace — use `gitnexus_rename` which understands the call graph.
+- NEVER commit changes without running `gitnexus_detect_changes()` to check affected scope.
 
-### Secondary
-Antigravity — `Gemini 4 Hydrogen` (`gemini-4-hydrogen` only)
+## Resources
 
-Rules:
-- When Antigravity (`gemini-4-hydrogen`) is active or delegated to, it follows `GEMINI.md` (Hydrogen-Only Orchestrator Protocol) and `.agents/rules/`.
+| Resource | Use for |
+|----------|---------|
+| `gitnexus://repo/kepegawaian-fe/context` | Codebase overview, check index freshness |
+| `gitnexus://repo/kepegawaian-fe/clusters` | All functional areas |
+| `gitnexus://repo/kepegawaian-fe/processes` | All execution flows |
+| `gitnexus://repo/kepegawaian-fe/process/{name}` | Step-by-step execution trace |
 
-Responsibilities:
-- Implementation.
-- Refactoring.
-- Unit and integration tests.
-- Documentation.
-- Independent investigation.
-- Targeted code review.
+## CLI
 
-Available effort:
-- Low
-- Medium
-- High
-- Extra / XHigh
+| Task | Read this skill file |
+|------|---------------------|
+| Understand architecture / "How does X work?" | `.claude/skills/gitnexus/gitnexus-exploring/SKILL.md` |
+| Blast radius / "What breaks if I change X?" | `.claude/skills/gitnexus/gitnexus-impact-analysis/SKILL.md` |
+| Trace bugs / "Why is X failing?" | `.claude/skills/gitnexus/gitnexus-debugging/SKILL.md` |
+| Rename / extract / split / refactor | `.claude/skills/gitnexus/gitnexus-refactoring/SKILL.md` |
+| Tools, resources, schema reference | `.claude/skills/gitnexus/gitnexus-guide/SKILL.md` |
+| Index, status, clean, wiki CLI commands | `.claude/skills/gitnexus/gitnexus-cli/SKILL.md` |
 
-Default effort: Medium.
-
-## 2. Routing Policy
-
-### L1 - Simple
-
-Examples:
-- Small edits.
-- Documentation.
-- Formatting.
-- Simple scripts.
-
-Policy:
-- Execute directly using the provider
-  with the more suitable available allowance.
-- Do not spawn subagents.
-- Prefer Hydrogen Low for mechanical tasks.
-
-### L2 - Moderate
-
-Examples:
-- CRUD implementation.
-- API integration.
-- Multiple related files.
-- Unit testing.
-
-Policy:
-- Codex defines implementation requirements.
-- Delegate implementation to Antigravity
-  when the task is sufficiently substantial.
-- Use Hydrogen Medium.
-- Require test evidence.
-
-### L3 - Complex
-
-Examples:
-- Architecture changes.
-- Database redesign.
-- Complex debugging.
-- Security-sensitive implementation.
-
-Policy:
-- Codex owns analysis and decisions.
-- Use higher Codex reasoning when available.
-- Antigravity may investigate specific technical
-  questions or implement a defined solution.
-- Use Hydrogen High only when justified.
-- Extra/XHigh requires explicit escalation.
-
-### L4 - Cross-provider validation
-
-Examples:
-- Independent review.
-- Risk analysis.
-- Alternative implementation verification.
-
-Policy:
-- Use Antigravity High selectively.
-- Do not duplicate the entire task.
-- Give the reviewer a specific evaluation scope.
-- Coordinator owns final decisions.
-
-## 3. Effort Selection
-
-Hydrogen Low:
-- Mechanical edits.
-- Simple scripts.
-- Straightforward tests.
-
-Hydrogen Medium:
-- Standard implementation.
-- API integration.
-- Refactoring.
-- Normal debugging.
-
-Hydrogen High:
-- Complex multi-file changes.
-- Difficult debugging.
-- Risk-sensitive review.
-
-Hydrogen Extra/XHigh:
-- Exceptional reasoning requirements.
-- Only after High is insufficient.
-- Never use as default.
-
-## 4. Delegation Rules
-
-- Codex remains the primary coordinator.
-- Prefer direct execution for small tasks.
-- Do not delegate every implementation task.
-- Use T3 delegate_task for cross-provider work.
-- When delegating to Antigravity (`gemini-4-hydrogen`), it executes internally under `GEMINI.md` (Hydrogen-Only Orchestrator Protocol).
-- Use native Codex subagents selectively.
-- Maximum one concurrent child by default.
-- Parallel execution requires independent tasks.
-- Do not allow overlapping file modifications.
-- Do not recursively delegate.
-
-## 5. Context Efficiency
-
-Every delegation must include:
-
-- Objective.
-- Relevant requirements.
-- Relevant architecture constraints.
-- Files or modules in scope.
-- Acceptance criteria.
-- Required validation.
-
-Do not send entire conversation history.
-
-Read only relevant project documents.
-
-## 6. Budget Awareness
-
-- Treat each provider's allowance independently.
-- Check provider usage before large tasks.
-- Preserve Codex for architecture and decisions.
-- Preserve Antigravity for substantial implementation.
-- Avoid repeated independent reviews.
-- Batch related assignments.
-- Never assume subagents have separate quotas.
-
-## 7. Completion
-
-Every worker must report:
-
-1. Work completed.
-2. Files changed.
-3. Validation performed.
-4. Test results.
-5. Known issues.
-6. Remaining risks.
-
-Coordinator verifies results and owns
-final integration.
+<!-- gitnexus:end -->
