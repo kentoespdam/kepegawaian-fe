@@ -5,7 +5,7 @@
  * JANGAN diedit manual — jalankan ulang script bila spec berubah.
  *
  * Sumber: docs/api/{modul}/api.json
- * Endpoint : GET /laporan/kepegawaian/dnp, GET /laporan/kepegawaian/dnp/excel, GET /laporan/kepegawaian/duk, GET /laporan/kepegawaian/duk/excel, GET /laporan/kepegawaian/jobs/{jobId}, GET /laporan/kepegawaian/jobs/{jobId}/download, GET /laporan/kepegawaian/kenaikan_berkala, GET /laporan/kepegawaian/kenaikan_berkala/count, GET /laporan/kepegawaian/kenaikan_berkala/excel, GET /laporan/kepegawaian/kontrak, GET /laporan/kepegawaian/kontrak/excel, GET /laporan/kepegawaian/lepas_tanggungan_anak, GET /laporan/kepegawaian/lepas_tanggungan_anak/count, GET /laporan/kepegawaian/lepas_tanggungan_anak/excel, GET /laporan/kepegawaian/mutasi/excel/{from_date}/{to_date}, GET /laporan/kepegawaian/mutasi/{from_date}/{to_date}, GET /laporan/kepegawaian/so, GET /laporan/kepegawaian/statistik/agama, GET /laporan/kepegawaian/statistik/gelar_akademik, GET /laporan/kepegawaian/statistik/golongan, GET /laporan/kepegawaian/statistik/jenis_kelamin, GET /laporan/kepegawaian/statistik/pendidikan1, GET /laporan/kepegawaian/statistik/pendidikan2/excel/{tahun}/{bulan}, GET /laporan/kepegawaian/statistik/pendidikan2/{tahun}/{bulan}, GET /laporan/kepegawaian/statistik/status_pegawai, GET /laporan/kepegawaian/statistik/umur, POST /laporan/kepegawaian/dnp/export, POST /laporan/kepegawaian/duk/export, POST /laporan/kepegawaian/mutasi/export/{from_date}/{to_date}
+ * Endpoint : GET /laporan/kepegawaian/daftar_pensiun, GET /laporan/kepegawaian/daftar_pensiun/count, GET /laporan/kepegawaian/daftar_pensiun/excel, GET /laporan/kepegawaian/dnp, GET /laporan/kepegawaian/dnp/excel, GET /laporan/kepegawaian/duk, GET /laporan/kepegawaian/duk/excel, GET /laporan/kepegawaian/jobs/{jobId}, GET /laporan/kepegawaian/jobs/{jobId}/download, GET /laporan/kepegawaian/kenaikan_berkala, GET /laporan/kepegawaian/kenaikan_berkala/count, GET /laporan/kepegawaian/kenaikan_berkala/excel, GET /laporan/kepegawaian/kontrak, GET /laporan/kepegawaian/kontrak/excel, GET /laporan/kepegawaian/lepas_tanggungan_anak, GET /laporan/kepegawaian/lepas_tanggungan_anak/count, GET /laporan/kepegawaian/lepas_tanggungan_anak/excel, GET /laporan/kepegawaian/mutasi/excel/{from_date}/{to_date}, GET /laporan/kepegawaian/mutasi/{from_date}/{to_date}, GET /laporan/kepegawaian/so, GET /laporan/kepegawaian/statistik/agama, GET /laporan/kepegawaian/statistik/gelar_akademik, GET /laporan/kepegawaian/statistik/golongan, GET /laporan/kepegawaian/statistik/jenis_kelamin, GET /laporan/kepegawaian/statistik/pendidikan1, GET /laporan/kepegawaian/statistik/pendidikan2/excel/{tahun}/{bulan}, GET /laporan/kepegawaian/statistik/pendidikan2/{tahun}/{bulan}, GET /laporan/kepegawaian/statistik/status_pegawai, GET /laporan/kepegawaian/statistik/umur, POST /laporan/kepegawaian/dnp/export, POST /laporan/kepegawaian/duk/export, POST /laporan/kepegawaian/mutasi/export/{from_date}/{to_date}
  */
 
 import type { Envelope, JenisRiwayatKepegawaian, PageQuery } from "../_shared";
@@ -271,3 +271,33 @@ export interface DnpResponse {
 }
 
 export type SingleResultListDnpResponse = Envelope<DnpResponse[]>;
+
+export interface DaftarPensiunResponse {
+	id?: number; // int64
+	nama?: string;
+	nipam?: string;
+	namaJabatan?: string;
+	tmtJabatan?: string; // date
+	pangkat?: string;
+	golongan?: string;
+	tmtGolongan?: string; // date
+	mkgTahun?: number; // int32
+	mkgBulan?: number; // int32
+	tmtKerja?: string; // date
+	mkTahun?: number; // int32
+	mkBulan?: number; // int32
+	jenjangPendidikan?: string;
+	jurusan?: string;
+	tahunLulus?: number; // int32
+	tempatLahir?: string;
+	tanggalLahir?: string; // date
+	tmtPensiun?: string; // date
+}
+
+export type SingleResultListDaftarPensiunResponse = Envelope<DaftarPensiunResponse[]>;
+
+export interface DaftarPensiunCountResponse {
+	count?: number; // int64
+}
+
+export type SingleResultDaftarPensiunCountResponse = Envelope<DaftarPensiunCountResponse>;

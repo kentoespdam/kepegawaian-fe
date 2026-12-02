@@ -23,6 +23,7 @@ export const laporanKeys = {
 		[...laporanKeys.all, "mutasi", params] as const,
 	kontrak: (filter: string) => [...laporanKeys.all, "kontrak", filter] as const,
 	lta: (filter: string) => [...laporanKeys.all, "lepas-tanggungan-anak", filter] as const,
+	daftarPensiun: (filter: string) => [...laporanKeys.all, "daftar-pensiun", filter] as const,
 	kenaikanBerkala: (params: LaporanKenaikanBerkalaParams) => [...laporanKeys.all, "kenaikan-berkala", params] as const,
 	duk: () => [...laporanKeys.all, "duk"] as const,
 	dnp: () => [...laporanKeys.all, "dnp"] as const,

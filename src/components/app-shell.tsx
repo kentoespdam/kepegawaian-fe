@@ -117,6 +117,7 @@ const MODULES: SidebarModule[] = [
 		label: "Laporan Kepegawaian",
 		icon: FileText,
 		entities: [
+			{ id: "daftar-pensiun", label: "Daftar Pensiun", href: "/laporan/daftar-pensiun", gate: PERMISSION.LAPORAN_READ },
 			{ id: "duk", label: "Daftar Urut Kepangkatan (DUK)", href: "/laporan/duk", gate: PERMISSION.LAPORAN_READ },
 			{ id: "dnp", label: "Daftar Nominatif Pegawai (DNP)", href: "/laporan/dnp", gate: PERMISSION.LAPORAN_READ },
 			{
