@@ -119,6 +119,12 @@ const MODULES: SidebarModule[] = [
 		entities: [
 			{ id: "duk", label: "Daftar Urut Kepangkatan (DUK)", href: "/laporan/duk", gate: PERMISSION.LAPORAN_READ },
 			{ id: "dnp", label: "Daftar Nominatif Pegawai (DNP)", href: "/laporan/dnp", gate: PERMISSION.LAPORAN_READ },
+			{
+				id: "kenaikan-berkala",
+				label: "Kenaikan Gaji/Pangkat Berkala",
+				href: "/laporan/kenaikan-berkala",
+				gate: PERMISSION.LAPORAN_READ,
+			},
 			{ id: "kontrak", label: "Monitoring Kontrak", href: "/laporan/kontrak", gate: PERMISSION.LAPORAN_READ },
 			{
 				id: "lepas-tanggungan-anak",
