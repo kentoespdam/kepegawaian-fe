@@ -130,8 +130,10 @@ Populasi ±70% lansia → keterbacaan = **syarat fungsional**. Gate ini berlaku 
       `--background`, `--card`, baris zebra, DAN baris hover (bukan hanya latar polos).
 - [ ] **Tirta Blue TIDAK dipakai untuk teks tubuh kecil** di atas putih (hanya aksen/aksi).
 - [ ] **Font tubuh ≥ 15–16px** (jangan 12–13px).
-- [ ] **Tinggi baris tabel & tombol ≥ 44px** area klik.
-- [ ] **Ikon aksi ≥ 20px** dengan padding → area sentuh ≥ 40px.
+- [ ] **Tinggi baris tabel & tombol teks ≥ 44px** area klik.
+- [ ] **Tombol ikon**: target sentuh = kotak yang terlihat, tanpa area semu. `size="icon"`
+      (32px) untuk aksi baris tabel, `icon-lg` 36px, `icon-sm` 28px, `icon-xs` 24px (khusus
+      ruang sempit). Rincian di `coding-rules.md` §4.3.
 - [ ] **Status/severity + ikon/teks**, tidak mengandalkan warna saja (SC 1.4.1).
 - [ ] **Focus ring tebal & kontras** di SETIAP kontrol interaktif — jangan dihilangkan.
 - [ ] **Berat font ≥ 400** — dilarang thin/light (≤300).

@@ -25,6 +25,8 @@ export interface Column<T> {
 	sortable?: boolean;
 	/** Kolom identitas baris (mis. NAMA): weight 600 + text-foreground. Kolom lain di-mute. */
 	primary?: boolean;
+	/** Izinkan teks turun baris. Pakai untuk kolom teks panjang di tabel sempit. */
+	wrap?: boolean;
 	cell?: (item: T, index: number) => React.ReactNode;
 	align?: "center" | "left" | "right" | "justify" | "char";
 }
@@ -237,6 +239,8 @@ export function DataTable<T>({
 											"h-11 px-4 text-left align-middle font-semibold text-xs uppercase tracking-wider text-muted-foreground",
 											!bare && "first:rounded-tl-xl",
 											!bare && !hasActions && i === columns.length - 1 && "rounded-tr-xl",
+											// Header kolom aksi ikut menempel, dengan latar sendiri agar tidak transparan.
+											col.id === "aksi" && "sticky right-0 z-10 bg-muted border-l border-border/60",
 											col.sortable && "cursor-pointer select-none hover:text-foreground",
 										)}
 										onClick={() => col.sortable && onSort?.(col.id)}
@@ -258,7 +262,12 @@ export function DataTable<T>({
 									</th>
 								))}
 								{hasActions && (
-									<th className={cn("h-11 px-4 text-right w-36", !bare && "last:rounded-tr-xl")}>
+									<th
+										className={cn(
+											"h-11 px-4 text-right w-36 sticky right-0 z-10 bg-muted border-l border-border/60",
+											!bare && "last:rounded-tr-xl",
+										)}
+									>
 										<span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Aksi</span>
 									</th>
 								)}
@@ -270,7 +279,9 @@ export function DataTable<T>({
 									key={getRowId ? getRowId(item) : i}
 									onClick={() => onRowClick?.(item)}
 									className={cn(
-										"transition-colors hover:bg-row-hover",
+										// bg-card jadi warna dasar baris supaya sel Aksi yang sticky punya latar
+										// pekat lewat bg-inherit; zebra dan hover menimpanya.
+										"bg-card transition-colors hover:bg-row-hover",
 										i % 2 === 1 && "bg-row-stripe",
 										isPlaceholder && "opacity-50 pointer-events-none",
 										onRowClick && "cursor-pointer",
@@ -284,7 +295,12 @@ export function DataTable<T>({
 										<td
 											key={col.id}
 											className={cn(
-												"px-4 py-3 align-middle whitespace-nowrap tabular-nums",
+												"px-4 py-3 align-middle tabular-nums",
+												col.wrap ? "whitespace-normal" : "whitespace-nowrap",
+												// Kolom aksi menempel di kanan supaya tombol Edit/Hapus selalu terlihat
+												// walau tabel lebih lebar dari container. bg-inherit ikut warna baris
+												// (zebra/hover) sehingga isi yang tergeser tidak tembus.
+												col.id === "aksi" && "sticky right-0 z-10 bg-inherit border-l border-border/60",
 												col.primary ? "font-semibold text-foreground" : "text-muted-foreground",
 											)}
 											align={col.align}
@@ -294,7 +310,7 @@ export function DataTable<T>({
 										</td>
 									))}
 									{hasActions && (
-										<td className="px-4 py-3 align-middle text-right">
+										<td className="px-4 py-3 align-middle text-right sticky right-0 z-10 bg-inherit border-l border-border/60">
 											<div className="inline-flex items-center gap-1">
 												{onEdit && (
 													<Button

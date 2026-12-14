@@ -15,7 +15,7 @@ Aturan di sini bersifat mengikat — bila konflik dengan kebiasaan default, **at
 |---|---------|------------|
 | P1 | **NO AI SLOP** | Kode & UI ringkas, jujur, minim bug. Jangan tambah statistik/widget/ilustrasi karangan. Bila ragu → opsi paling sederhana yang lolos spec. |
 | P2 | **KISS + DRY** | Solusi paling sederhana yang memenuhi spec. Abstraksi muncul dari duplikasi nyata (rule of three), bukan diantisipasi. DRY via shared primitives, bukan engine config-driven raksasa (architecture §18). |
-| P3 | **Aksesibilitas = syarat fungsional** | ±70% pengguna lansia. Gate di visual-foundation §2 berlaku ke SETIAP komponen: touch target ≥44px, body ≥16px, WCAG AA kontras. |
+| P3 | **Aksesibilitas = syarat fungsional** | ±70% pengguna lansia. Gate di visual-foundation §2 berlaku ke SETIAP komponen: touch target ≥44px (tombol ikon: lihat §4.3), body ≥16px, WCAG AA kontras. |
 | P4 | **Bahasa UI = Indonesia** | Label bahasa manusia, bukan nama field mentah. |
 | P5 | **Plan dulu, baru implementasi** | Pahami kode → baca modul DESIGN relevan → fetch docs terbaru (`context7`) → baru koding. Asumsi basi = bug diam & rework. |
 | P6 | **Immutability of generated code** | File `src/components/ui/*` dan `src/types/` (DTO generated) = vendor code. JANGAN edit manual. |
@@ -306,6 +306,10 @@ Token & skeleton di `globals.css` = visual-foundation §1. Gunakan `@theme` bloc
 - Tipografi: **Inter** self-hosted, berat **400/500/600** saja (**dilarang ≤300**).
 - `tabular-nums` di kolom angka tabel.
 - Touch target ≥ **44px** untuk elemen interaktif.
+  - **Pengecualian — tombol ikon** (`size="icon"`, `icon-xs`, `icon-sm`, `icon-lg`): target sentuh = kotak yang terlihat, tanpa area sentuh semu. Ukuran mengikuti varian: **minimal 32px** (`size="icon"` / `size-8`), `icon-lg` 36px, `icon-sm` 28px, `icon-xs` 24px. Jangan bikin area klik tak terlihat lewat pseudo-element — area itu bertumpuk dengan tombol sebelahnya dan tidak terbukti berlaku di dalam tabel.
+  - Aksi baris tabel (Edit/Hapus) wajib `size="icon"` (32px) atau lebih besar. Varian 24–28px (`icon-xs`, `icon-sm`) khusus ruang sempit (mis. tombol tutup sheet/dialog), bukan untuk aksi baris tabel.
+  - Di layar sentuh (mobile ≤768px), tombol ikon aksi sebaiknya **≥44px**. Belum diterapkan di kode — catat sebagai utang bila layar itu disentuh.
+  - Jarak antar tombol ikon rapat **≥4px** (`gap-1`).
 
 ---
 

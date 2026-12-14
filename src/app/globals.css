@@ -233,28 +233,30 @@
 
 @layer components {
 	/* Touch target accessibility & proportional button overrides (P3 & coding-rules §4.3) */
+	/* Hanya min-height yang berlaku: padding, radius, dan font-weight dari varian cva
+	   (px-*, rounded-lg, font-medium) menang karena utility berada di layer setelah ini.
+	   Deklarasi yang tidak pernah berlaku sudah dihapus agar tidak menyesatkan. */
 	[data-slot="button"] {
 		min-height: 2.75rem; /* 44px touch target requirement */
-		padding-inline: 1rem;
-		border-radius: 0.75rem; /* proportional rounded-xl */
-		font-weight: 500;
 	}
 
-	[data-slot="button"].h-8,
-	[data-slot="button"].h-7,
-	[data-slot="button"].h-9 {
-		min-height: 2.75rem;
+	/* Varian teks cva memakai h-6/h-7/h-8/h-9 (24–36px); semuanya dinaikkan ke 44px,
+	   termasuk size="xs" (h-6). min-height tidak diulang di sini karena aturan
+	   [data-slot="button"] di atas sudah 44px. */
+	[data-slot="button"]:is(.h-6, .h-7, .h-8, .h-9) {
 		height: 2.75rem;
 	}
 
-	/* Icon buttons: 44px x 44px minimum touch target for accessibility */
-	[data-slot="button"].size-8,
-	[data-slot="button"].size-7,
-	[data-slot="button"].size-9,
-	[data-slot="button"][class*="size-"] {
-		min-width: 2.75rem;
-		min-height: 2.75rem;
+	/* Tombol ikon: kotak visual mengikuti variannya (size-6 = 24px, size-7 = 28px, size-8 = 32px,
+	   size-9 = 36px). Sebelumnya semua dipaksa 44px sehingga variannya mati.
+	   Tidak ada area sentuh semu: target klik = kotak yang terlihat. Area 44px lewat ::after sudah
+	   dihapus karena (a) tidak terbukti berlaku horizontal di dalam tabel dan (b) bertumpuk dengan
+	   tombol sebelahnya saat jarak antar tombol ikon hanya 4px. Tombol teks tetap 44px. */
+	/* Sengaja daftar token, bukan [class*="size-"]: kelas cva memuat teks `size-4` di dalam
+	   varian SVG, sehingga selektor substring ikut kena tombol teks dan menghapus tinggi 44px-nya. */
+	[data-slot="button"]:is(.size-6, .size-7, .size-8, .size-9) {
 		padding: 0;
+		min-height: 0; /* tinggi mengikuti varian, bukan 44px */
 	}
 
 	[data-slot="input"]:not(.h-9):not(.h-11):not(.h-10) {
@@ -274,4 +276,14 @@
 	[data-slot="button"]:active:not(:disabled) {
 		transform: scale(0.98);
 	}
+}
+
+/* Indikator fokus penuh. Primitive shadcn memakai `ring-ring/50` (50% transparan) sehingga
+   kontras ring hanya 2.20:1 di terang dan gelap — di bawah 3:1 untuk indikator fokus.
+   Ring solid 6.13:1 (terang) / 4.96:1 (gelap). Override ditaruh di sini, bukan di
+   src/components/ui, karena file di sana ditimpa ulang saat `shadcn add` dijalankan.
+   Selektor atribut menangkap semua pemakaian pola /50, termasuk varian group-* dan has-*. */
+[class*="ring-ring/50"]:focus-visible,
+[class*="ring-ring/50"]:focus-within {
+	--tw-ring-color: var(--ring);
 }

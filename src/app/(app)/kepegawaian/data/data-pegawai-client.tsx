@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { DataTable } from "@/components/data-table";
 import { DataTablePagination } from "@/components/data-table-pagination";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useAuth } from "@/hooks/useAuth";
 import { TABS, useDataPegawai } from "@/hooks/useDataPegawai";
 import { hasPermission } from "@/lib/auth/can";
@@ -23,10 +24,17 @@ const pegawaiColumns = [
 		primary: true,
 		cell: (i: PegawaiTableResponse) => String(i.nipam ?? ""),
 	},
-	{ id: "nama", header: "Nama", sortable: true, cell: (i: PegawaiTableResponse) => String(i.nama ?? "") },
-	{ id: "organisasi", header: "Organisasi", cell: (i: PegawaiTableResponse) => String(i.organisasi?.nama ?? "") },
-	{ id: "jabatan", header: "Jabatan", cell: (i: PegawaiTableResponse) => String(i.jabatan?.nama ?? "") },
-	{ id: "profesi", header: "Profesi", cell: (i: PegawaiTableResponse) => String(i.profesi?.nama ?? "") },
+	// Kolom teks panjang dibiarkan turun baris agar seluruh tabel muat di panel kiri
+	// tanpa scroll horizontal, termasuk saat panel Ringkasan terbuka.
+	{ id: "nama", header: "Nama", sortable: true, wrap: true, cell: (i: PegawaiTableResponse) => String(i.nama ?? "") },
+	{
+		id: "organisasi",
+		header: "Organisasi",
+		wrap: true,
+		cell: (i: PegawaiTableResponse) => String(i.organisasi?.nama ?? ""),
+	},
+	{ id: "jabatan", header: "Jabatan", wrap: true, cell: (i: PegawaiTableResponse) => String(i.jabatan?.nama ?? "") },
+	{ id: "profesi", header: "Profesi", wrap: true, cell: (i: PegawaiTableResponse) => String(i.profesi?.nama ?? "") },
 	{ id: "golongan", header: "Golongan/Pangkat", cell: (i: PegawaiTableResponse) => String(i.pangkatGolongan ?? "") },
 	{ id: "statusPegawai", header: "Status Pegawai", cell: (i: PegawaiTableResponse) => String(i.statusPegawai ?? "") },
 ] as const;
@@ -130,14 +138,20 @@ export function DataPegawaiClient() {
 						}
 					/>
 				</div>
+				{/* Ringkasan dibuka sebagai drawer, bukan panel di samping. Panel samping mengambil
+				    ±336px sehingga tabel 7 kolom melebar dan perlu scroll horizontal. */}
 				{isPegawaiTab && (
-					<div className="lg:w-95 shrink-0">
-						<div className="rounded-lg border bg-card shadow-md sticky top-4 max-h-[calc(100vh-12rem)] overflow-y-auto">
-							<div className="h-0.5 bg-linear-to-r from-primary/40 via-primary to-primary/40 rounded-t-lg" />
-							<div className="p-4">
-								<h2 className="text-sm font-bold text-foreground mb-4 uppercase tracking-wider">
-									Ringkasan Data Karyawan
-								</h2>
+					<Sheet
+						open={!!selectedId}
+						onOpenChange={(v) => {
+							if (!v) setSelectedId(null);
+						}}
+					>
+						<SheetContent className="sm:max-w-140 flex flex-col gap-0 p-0">
+							<SheetHeader className="shrink-0">
+								<SheetTitle>Ringkasan Data Karyawan</SheetTitle>
+							</SheetHeader>
+							<div className="flex-1 overflow-y-auto px-4 pb-6">
 								<RingkasanPanel
 									selectedId={selectedId}
 									isPending={ringkasanQuery.isPending}
@@ -155,8 +169,8 @@ export function DataPegawaiClient() {
 									}
 								/>
 							</div>
-						</div>
-					</div>
+						</SheetContent>
+					</Sheet>
 				)}
 			</div>
 			<SheetEditProfil pegawaiId={editProfilId} onClose={() => setEditProfilId(null)} />
