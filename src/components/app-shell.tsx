@@ -117,15 +117,11 @@ const MODULES: SidebarModule[] = [
 		label: "Laporan Kepegawaian",
 		icon: FileText,
 		entities: [
-			{ id: "daftar-pensiun", label: "Daftar Pensiun", href: "/laporan/daftar-pensiun", gate: PERMISSION.LAPORAN_READ },
 			{ id: "duk", label: "Daftar Urut Kepangkatan (DUK)", href: "/laporan/duk", gate: PERMISSION.LAPORAN_READ },
 			{ id: "dnp", label: "Daftar Nominatif Pegawai (DNP)", href: "/laporan/dnp", gate: PERMISSION.LAPORAN_READ },
-			{
-				id: "kenaikan-berkala",
-				label: "Kenaikan Gaji/Pangkat Berkala",
-				href: "/laporan/kenaikan-berkala",
-				gate: PERMISSION.LAPORAN_READ,
-			},
+			{ id: "so", label: "Struktur Organisasi (SO)", href: "/laporan/so", gate: PERMISSION.LAPORAN_READ },
+			{ id: "statistik", label: "Statistik Pegawai", href: "/laporan/statistik", gate: PERMISSION.LAPORAN_READ },
+			{ id: "mutasi", label: "Mutasi Pegawai", href: "/laporan/mutasi", gate: PERMISSION.LAPORAN_READ },
 			{ id: "kontrak", label: "Monitoring Kontrak", href: "/laporan/kontrak", gate: PERMISSION.LAPORAN_READ },
 			{
 				id: "lepas-tanggungan-anak",
@@ -133,9 +129,13 @@ const MODULES: SidebarModule[] = [
 				href: "/laporan/lepas-tanggungan-anak",
 				gate: PERMISSION.LAPORAN_READ,
 			},
-			{ id: "mutasi", label: "Mutasi Pegawai", href: "/laporan/mutasi", gate: PERMISSION.LAPORAN_READ },
-			{ id: "so", label: "Struktur Organisasi (SO)", href: "/laporan/so", gate: PERMISSION.LAPORAN_READ },
-			{ id: "statistik", label: "Statistik Pegawai", href: "/laporan/statistik", gate: PERMISSION.LAPORAN_READ },
+			{
+				id: "kenaikan-berkala",
+				label: "Kenaikan Gaji/Pangkat Berkala",
+				href: "/laporan/kenaikan-berkala",
+				gate: PERMISSION.LAPORAN_READ,
+			},
+			{ id: "daftar-pensiun", label: "Daftar Pensiun", href: "/laporan/daftar-pensiun", gate: PERMISSION.LAPORAN_READ },
 		],
 	},
 	{
