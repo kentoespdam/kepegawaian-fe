@@ -66,6 +66,25 @@ spinner = CSS `animate-spin`. **DILARANG** Lottie/animated-SVG/ilustrasi bundle.
   search (unpaginated by design). Cache **dibagi**: organisasi list melayani toolbar filter +
   form FK profesi → satu fetch. Tree (organisasi/jabatan) render **flat dengan path/indent**.
 
+### 7.6 Opsi kolom `sticky` dan `wrap`
+
+`<Column>` punya dua opsi boolean untuk mengatur perilaku kolom saat tabel digeser:
+
+- **`sticky`** — tempelkan kolom di tepi **kanan** agar tetap terlihat saat tabel digeser
+  horizontal. Pakai untuk kolom **Aksi** (ikon Edit + Hapus) dan kolom lain yang wajib tetap
+  tampak. Set `sticky: true` pada `Column`. Implementasi: `sticky right-0 z-10 bg-inherit
+  border-l`; baris diberi `bg-card` agar `bg-inherit` pekat (zebra/hover menimpanya).
+  **Kapan pakai:** tabel yang overflow horizontal di 1440px (kolom Aksi wajib tetap
+  terlihat); jangan pakai pada tabel yang muat tanpa scroll.
+- **`wrap`** — izinkan teks **turun baris** (`whitespace-normal`). Pakai untuk kolom teks
+  panjang di tabel sempit (mis. Nama, Organisasi, Jabatan, Profesi). Default tanpa `wrap`
+  = `whitespace-nowrap` (satu baris, tabel bisa digeser).
+  **Kapan pakai:** kolom berisi teks panjang yang membuat tabel overflow; gabungkan dengan
+  `sticky` pada kolom Aksi supaya aksi tetap terlihat. Jangan pakai pada semua kolom —
+  pilih kolom yang benar-benar panjang.
+
+Catatan: jangan pakai `whitespace-normal` global; atur per kolom lewat `wrap`.
+
 ---
 
 ## 8. Delete UX — `<ConfirmDeleteDialog>` (CONTEXT §Delete UX)
