@@ -79,6 +79,7 @@ export function SectionCrudSlot({
 					id: "aksi",
 					header: "Aksi",
 					align: "right",
+					sticky: true,
 					cell: (row) =>
 						// ponytail: changedStatus truthy = pending approval → tombol di-unmount, tampil badge
 						row.changedStatus ? (

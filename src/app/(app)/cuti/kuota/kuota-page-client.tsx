@@ -109,6 +109,7 @@ export function KuotaPageClient() {
 			id: "aksi",
 			header: "Aksi",
 			align: "right",
+			sticky: true,
 			cell: (row) => (
 				<div className="inline-flex items-center gap-1">
 					<Button

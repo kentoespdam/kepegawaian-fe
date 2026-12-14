@@ -27,6 +27,8 @@ export interface Column<T> {
 	primary?: boolean;
 	/** Izinkan teks turun baris. Pakai untuk kolom teks panjang di tabel sempit. */
 	wrap?: boolean;
+	/** Tempelkan kolom di tepi kanan agar tombol aksi tetap terlihat saat tabel digeser. */
+	sticky?: boolean;
 	cell?: (item: T, index: number) => React.ReactNode;
 	align?: "center" | "left" | "right" | "justify" | "char";
 }
@@ -240,7 +242,7 @@ export function DataTable<T>({
 											!bare && "first:rounded-tl-xl",
 											!bare && !hasActions && i === columns.length - 1 && "rounded-tr-xl",
 											// Header kolom aksi ikut menempel, dengan latar sendiri agar tidak transparan.
-											col.id === "aksi" && "sticky right-0 z-10 bg-muted border-l border-border/60",
+											col.sticky && "sticky right-0 z-10 bg-muted border-l border-border/60",
 											col.sortable && "cursor-pointer select-none hover:text-foreground",
 										)}
 										onClick={() => col.sortable && onSort?.(col.id)}
@@ -297,10 +299,9 @@ export function DataTable<T>({
 											className={cn(
 												"px-4 py-3 align-middle tabular-nums",
 												col.wrap ? "whitespace-normal" : "whitespace-nowrap",
-												// Kolom aksi menempel di kanan supaya tombol Edit/Hapus selalu terlihat
-												// walau tabel lebih lebar dari container. bg-inherit ikut warna baris
+												// Kolom bertanda sticky menempel di kanan. bg-inherit ikut warna baris
 												// (zebra/hover) sehingga isi yang tergeser tidak tembus.
-												col.id === "aksi" && "sticky right-0 z-10 bg-inherit border-l border-border/60",
+												col.sticky && "sticky right-0 z-10 bg-inherit border-l border-border/60",
 												col.primary ? "font-semibold text-foreground" : "text-muted-foreground",
 											)}
 											align={col.align}

@@ -258,6 +258,7 @@ export function ProsesGajiClient({ userName }: ProsesGajiClientProps) {
 				id: "aksi",
 				header: "Aksi",
 				align: "right" as const,
+				sticky: true,
 				cell: (item: Record<string, unknown>) => {
 					const b = item as GajiBatchRootResponse;
 					const isReprocessEligible = canProcess && (b.status === "PENDING" || b.status === "FAILED");

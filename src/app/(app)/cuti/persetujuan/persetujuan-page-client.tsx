@@ -137,6 +137,7 @@ export function PersetujuanPageClient({ pegawaiId, jabatanId }: PersetujuanPageC
 		id: "aksi",
 		header: "Aksi",
 		align: "right",
+		sticky: true,
 		cell: (row) => (
 			<Button size="sm" variant="ghost" className="h-8 gap-1" onClick={() => setDetailRow(row)}>
 				<Eye className="size-3.5" />

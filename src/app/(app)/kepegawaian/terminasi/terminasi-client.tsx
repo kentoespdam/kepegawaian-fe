@@ -76,6 +76,7 @@ export function TerminasiClient() {
 		{
 			id: "aksi",
 			header: "Aksi",
+			sticky: true,
 			cell: (i: PegawaiResponse) => (
 				<Button
 					type="button"

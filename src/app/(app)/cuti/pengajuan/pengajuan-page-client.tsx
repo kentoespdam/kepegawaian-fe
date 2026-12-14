@@ -255,6 +255,7 @@ export function PengajuanPageClient({ pegawaiId, nama, nipam, jabatan }: Pengaju
 			id: "aksi",
 			header: "Aksi",
 			align: "right",
+			sticky: true,
 			cell: (row) => {
 				const isPengajuan = row.jenisPengajuanCuti === "PENGAJUAN_CUTI";
 				const canKlaim = isPengajuan && row.approvalCutiStatus === "APPROVED" && row.isClaimed !== true;
