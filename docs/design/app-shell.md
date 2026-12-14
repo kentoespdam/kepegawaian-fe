@@ -35,6 +35,9 @@ turut menambah primitif `collapsible` + `tooltip`.
 - **Modul = grup collapsible; entitas = sub-item.** Tiap modul (master, kepegawaian, …) satu grup
   accordion; entitasnya jadi sub-item teks di bawahnya. **Ikon hanya di baris grup modul**, entitas
   tanpa ikon.
+- **Modul tautan langsung.** Modul yang diisi `href` (kini "Beranda" → `/`) dirender sebagai satu
+  tautan tunggal: tanpa chevron, tanpa `SidebarMenuSub`, tanpa status buka/tutup. Penanda aktifnya
+  tetap bar 3px `--primary` + `aria-current="page"` (§6). Modul lain tanpa `href` tetap accordion.
 - **Default semua grup yang bisa di-view TERBUKA** (paling ramah lansia — tak ada menu tersembunyi).
   User boleh menutup grup, tapi state buka/tutup grup **TIDAK di-persist**: tiap load balik ke
   semua-terbuka (mencegah lansia "kehilangan" menu permanen).
@@ -52,6 +55,24 @@ turut menambah primitif `collapsible` + `tooltip`.
   hangat, selangkah lebih gelap dari kartu — bukan near-white; border tegas jadi batas zona** demi
   mata 35+), Evergreen = 10% (modul/entitas aktif, tombol primer, focus ring). Sidebar TIDAK boleh
   lebih terang dari kanvas konten (bug lebur — lihat `kepegawaian-fe-9y5`).
+- **Hover netral, aktif satu penanda.** Hover memakai `--sidebar-accent`, baris aktif memakai
+  `--sidebar-active`: dua langkah permukaan hangat, **tanpa tint hijau** (tint hijau di sidebar
+  hangat terlihat sebagai warna asing). Baris entitas aktif juga memakai `font-semibold` +
+  `aria-current="page"`, dengan teks tetap `--sidebar-foreground`. Prop `isActive` sengaja tidak
+  dikirim ke `SidebarMenuSubButton` agar gaya `data-active` bawaan primitif tidak aktif; status
+  dibaca dari `aria-current` lewat kelas `aria-[current=page]:…`. Baris modul aktif memakai **satu** bar kiri 3px `--primary`;
+  ikonnya tetap netral. Bar itu disembunyikan saat sidebar menciut ke ikon. Jangan mengulang
+  penanda (latar + garis + ikon/teks hijau sekaligus) — satu penanda bentuk, satu penanda bobot
+  sudah cukup.
+- **Pencocokan path.** Modul aktif dicocokkan lewat `matchesHref`: href `/` hanya cocok pada
+  beranda, href lain cocok persis atau sebagai prefiks segmen (`/master` cocok untuk
+  `/master/sanksi`, bukan `/cutian`). Tanpa aturan ini modul ber-href `/` selalu terlihat aktif di
+  setiap halaman, dan breadcrumb menampilkan modul yang salah.
+  Detail token: [visual-foundation.md](./visual-foundation.md) §1.1.1.
+- **Aksen tanah liat di breadcrumb.** Nama modul di breadcrumb ("Master" pada "Master / Sanksi")
+  memakai `text-support` (tanah liat, 5.0:1 di kanvas). Ini satu-satunya pemakaian `--support` di
+  shell; halaman aktif tetap memakai `--foreground`. Jangan menambah pemakaian baru tanpa mencatat
+  alasannya di [color-rationale.md](./color-rationale.md) §4.2.
 
 **Responsif (WAJIB, bukan afterthought — staff buka di HP):**
 - Layar sempit → perilaku **off-canvas bawaan** `sidebar` (Sheet slide-in di balik hamburger =

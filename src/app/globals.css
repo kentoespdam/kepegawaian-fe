@@ -26,6 +26,15 @@
 	--color-success-foreground: var(--success-foreground);
 	--color-warning: var(--warning);
 	--color-warning-foreground: var(--warning-foreground);
+	/* Aksen pendukung hangat — label seksi dan penanda konteks, porsi kecil. */
+	--color-support: var(--support);
+	--color-support-foreground: var(--support-foreground);
+	--color-support-surface: var(--support-surface);
+	/* Panel merek (login) — bidang petrol gelap, pemisah zona dari kanvas krem. */
+	--color-brand-panel: var(--brand-panel);
+	--color-brand-panel-foreground: var(--brand-panel-foreground);
+	--color-brand-panel-muted: var(--brand-panel-muted);
+	--color-brand-panel-border: var(--brand-panel-border);
 	--color-border: var(--border);
 	--color-input: var(--input);
 	--color-ring: var(--ring);
@@ -39,6 +48,7 @@
 	--color-sidebar-border: var(--sidebar-border);
 	--color-sidebar-accent: var(--sidebar-accent);
 	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-active: var(--sidebar-active);
 	--color-sidebar-ring: var(--sidebar-ring);
 	--radius-sm: calc(var(--radius) * 0.6);
 	--radius-md: calc(var(--radius) * 0.8);
@@ -47,7 +57,6 @@
 	--radius-2xl: calc(var(--radius) * 1.8);
 	--radius-3xl: calc(var(--radius) * 2.2);
 	--radius-4xl: calc(var(--radius) * 2.6);
-	--animate-water: water 16s ease-in-out infinite;
 	/* Tipografi 35+ — dqx.8: token semantik font-size */
 	--text-xs: 0.75rem;
 	--text-sm: 1rem;
@@ -58,7 +67,8 @@
 
 :root {
 	/* Kanvas hangat, card lebih terang, dan kontrol punya permukaan sendiri agar hirarki terbaca. */
-	--background: oklch(0.94 0.008 85);
+	/* Kanvas terang hangat, sidebar selangkah lebih gelap DAN lebih hangat (zona terbaca). */
+	--background: oklch(0.955 0.012 85);
 	--foreground: oklch(0.22 0.01 260);
 	--card: oklch(0.995 0.004 85);
 	--card-foreground: oklch(0.22 0.01 260);
@@ -66,12 +76,16 @@
 	--popover-foreground: oklch(0.22 0.01 260);
 	--primary: oklch(0.48 0.09 158);
 	--primary-foreground: oklch(0.99 0.008 95);
-	--secondary: oklch(0.91 0.012 85);
+	--secondary: oklch(0.905 0.014 85);
 	--secondary-foreground: oklch(0.22 0.01 260);
-	--muted: oklch(0.95 0.01 85);
+	--muted: oklch(0.935 0.02 85);
 	--muted-foreground: oklch(0.38 0.01 260);
-	--accent: oklch(0.91 0.01 85);
+	--accent: oklch(0.905 0.012 85);
 	--accent-foreground: var(--foreground);
+	/* Tanah liat — hue hangat yang paling tahan penurunan penglihatan usia. 5.0:1 di kanvas. */
+	--support: oklch(0.52 0.1 45);
+	--support-foreground: oklch(0.99 0.008 85);
+	--support-surface: oklch(0.945 0.022 45);
 	--destructive: oklch(0.52 0.2 25);
 	--destructive-foreground: oklch(0.99 0.008 85);
 	--success: oklch(0.52 0.1 195);
@@ -94,7 +108,7 @@
 	--org-level-7: oklch(0.41 0.12 115);
 	--org-level-7-fill: oklch(0.79 0.08 115);
 	--org-connector: oklch(0.37 0.06 158);
-	--border: oklch(0.8 0.012 85);
+	--border: oklch(0.78 0.014 85);
 	--input: oklch(0.6 0.012 85);
 	--ring: oklch(0.48 0.09 158);
 	--primary-dark: oklch(0.36 0.08 158);
@@ -104,12 +118,20 @@
 	--row-selected: oklch(0.89 0.035 158);
 	--radius: 0.5rem;
 	/* Sidebar satu tingkat lebih teduh dari kanvas; item aktif memakai tint Evergreen. */
-	--sidebar: oklch(0.92 0.01 85);
+	--sidebar: oklch(0.895 0.016 82);
 	--sidebar-foreground: oklch(0.3 0.008 260);
-	--sidebar-border: oklch(0.79 0.012 85);
-	--sidebar-accent: oklch(0.87 0.045 158);
+	--sidebar-border: oklch(0.78 0.014 82);
+	/* Hover dan aktif = dua langkah permukaan hangat, tanpa hue hijau di dalam sidebar. */
+	--sidebar-accent: oklch(0.872 0.014 82);
 	--sidebar-accent-foreground: oklch(0.22 0.01 260);
+	--sidebar-active: oklch(0.85 0.018 82);
 	--sidebar-ring: oklch(0.48 0.09 158);
+	/* Panel merek: petrol #134b39 — masih keluarga hijau merek, tapi beda zona dari kanvas.
+	   Teks 9.05:1, teks sekunder 7.94:1, beda dari kanvas 8.82:1 (terukur). */
+	--brand-panel: oklch(0.371 0.066 167.5);
+	--brand-panel-foreground: oklch(0.964 0.015 90.2);
+	--brand-panel-muted: oklch(0.919 0.016 139.4);
+	--brand-panel-border: oklch(0.52 0.05 167);
 }
 
 .dark {
@@ -127,7 +149,11 @@
 	--muted-foreground: oklch(0.73 0.01 100);
 	--accent: oklch(0.3 0.01 160);
 	--accent-foreground: var(--foreground);
-	--destructive: oklch(0.6 0.2 25);
+	--support: oklch(0.72 0.09 45);
+	--support-foreground: oklch(0.13 0.01 20);
+	--support-surface: oklch(0.28 0.03 45);
+	/* Dinaikkan dari 0.6 → 0.68: teks error di kartu gelap sebelumnya 3.94:1 (gagal 4.5:1). */
+	--destructive: oklch(0.68 0.2 25);
 	--destructive-foreground: oklch(0.13 0.01 20);
 	--success: oklch(0.62 0.1 195);
 	--success-foreground: oklch(0.13 0.01 160);
@@ -157,41 +183,37 @@
 	--row-hover: oklch(0.31 0.012 160);
 	--row-selected: oklch(0.34 0.04 158);
 	/* Sidebar tetap terpisah dari kanvas dan card tanpa glow atau bayangan berwarna. */
-	--sidebar: oklch(0.19 0.01 160);
+	--sidebar: oklch(0.2 0.012 160);
 	--sidebar-foreground: oklch(0.83 0.01 100);
 	--sidebar-border: oklch(0.38 0.01 160);
-	--sidebar-accent: oklch(0.32 0.045 158);
+	/* Hover dan aktif = dua langkah permukaan, tanpa hue hijau di dalam sidebar. */
+	--sidebar-accent: oklch(0.245 0.012 160);
 	--sidebar-accent-foreground: oklch(0.93 0.01 100);
+	--sidebar-active: oklch(0.285 0.014 160);
 	--sidebar-ring: oklch(0.62 0.09 158);
-}
-
-@keyframes water {
-	0% {
-		background-position: 0% 50%;
-	}
-	25% {
-		background-position: 50% 30%;
-	}
-	50% {
-		background-position: 100% 50%;
-	}
-	75% {
-		background-position: 50% 70%;
-	}
-	100% {
-		background-position: 0% 50%;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.animate-water {
-		animation: none;
-	}
+	/* Panel merek versi gelap: tetap lebih terang satu langkah dari kanvas gelap. */
+	--brand-panel: oklch(0.28 0.035 168);
+	--brand-panel-foreground: oklch(0.95 0.012 95);
+	--brand-panel-muted: oklch(0.78 0.02 150);
+	--brand-panel-border: oklch(0.4 0.03 168);
 }
 
 @layer base {
 	* {
 		@apply border-border outline-ring/50;
+	}
+	/* Afordansi pointer: kontrol yang bisa dipakai memakai cursor pointer (Tailwind preflight
+	   mereset button ke `default`), kontrol nonaktif memakai not-allowed. */
+	button:not(:disabled),
+	[role="button"]:not([aria-disabled="true"]),
+	summary,
+	label[for],
+	select:not(:disabled) {
+		cursor: pointer;
+	}
+	button:disabled,
+	[aria-disabled="true"] {
+		cursor: not-allowed;
 	}
 	body {
 		@apply bg-background text-foreground;

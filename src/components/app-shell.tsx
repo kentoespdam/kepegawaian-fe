@@ -50,6 +50,8 @@ export interface SidebarModule {
 	id: string;
 	label: string;
 	icon: React.ComponentType<{ className?: string }>;
+	/** Bila diisi, modul tampil sebagai satu tautan langsung (tanpa expand). */
+	href?: string;
 	entities?: SidebarEntity[];
 	subGroups?: SidebarSubGroup[];
 }
@@ -61,6 +63,13 @@ type VisibleSidebarModule = SidebarModule & {
 };
 
 const MODULES: SidebarModule[] = [
+	{
+		id: "dashboard",
+		label: "Beranda",
+		icon: LayoutGrid,
+		href: "/",
+		entities: [{ id: "dashboard", label: "Beranda", href: "/", gate: null }],
+	},
 	{
 		id: "cuti",
 		label: "Cuti",
@@ -238,6 +247,36 @@ export const MODULE_ENTITY_MAP = MODULES.flatMap((m) => {
 	return [...direct, ...fromSubs];
 });
 
+// Penanda modul aktif: satu bar 3px di kiri + posisi tengah saat rail ikon.
+const MODULE_BUTTON_CLASS =
+	"relative before:absolute before:top-1/2 before:left-0 before:h-6 before:w-[3px] before:-translate-y-1/2 before:rounded-full before:bg-primary before:opacity-0 before:transition-opacity group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:before:hidden";
+
+function SidebarModuleLink({
+	module,
+	pathname,
+	active,
+}: {
+	module: VisibleSidebarModule;
+	pathname: string;
+	active: boolean;
+}) {
+	const href = module.href ?? "/";
+
+	return (
+		<SidebarMenuButton
+			render={<Link href={href} />}
+			size="lg"
+			isActive={active}
+			aria-current={pathname === href ? "page" : undefined}
+			title={module.label}
+			className={cn(MODULE_BUTTON_CLASS, active && "before:opacity-100")}
+		>
+			<module.icon className="size-5" />
+			<span>{module.label}</span>
+		</SidebarMenuButton>
+	);
+}
+
 function SidebarEntityLink({
 	entity,
 	pathname,
@@ -254,17 +293,13 @@ function SidebarEntityLink({
 	return (
 		<SidebarMenuSubButton
 			render={<Link href={href} />}
-			isActive={isActive}
 			aria-current={isActive ? "page" : undefined}
 			onClick={() => {
 				setOpenMobile(false);
 				onNavigate?.();
 			}}
 			title={entity.label}
-			className={cn(
-				"h-auto min-h-11 border-l-2 border-transparent pl-2.5 py-2 text-sm leading-snug transition-colors",
-				isActive && "border-l-primary font-semibold bg-primary/10 text-primary",
-			)}
+			className="h-auto min-h-11 rounded-md py-2 pr-2 pl-2.5 text-sm leading-snug transition-colors aria-[current=page]:bg-sidebar-active aria-[current=page]:font-semibold aria-[current=page]:text-sidebar-foreground"
 		>
 			{entity.label}
 		</SidebarMenuSubButton>
@@ -330,7 +365,7 @@ function SidebarModuleNav({
 			aria-expanded={isCollapsed ? flyoutOpen : groupOpen}
 			size="lg"
 			isActive={active}
-			className="group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:mx-auto"
+			className={cn(MODULE_BUTTON_CLASS, active && "before:opacity-100")}
 		>
 			<module.icon className="size-5" />
 			<span>{module.label}</span>
@@ -426,11 +461,16 @@ export function AppShell({
 }) {
 	const pathname = usePathname();
 
+	// href "/" hanya cocok pada beranda; href lain cocok persis atau sebagai prefiks segmen
+	// (`/master` cocok untuk /master/sanksi, tapi `/cuti` tidak cocok untuk /cutian).
+	const matchesHref = (href: string) =>
+		href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
 	const activeEntity = MODULE_ENTITY_MAP.find((e) => pathname === entityHref(e));
 	const activeModule = MODULES.find(
 		(m) =>
-			(m.entities ?? []).some((e) => pathname.startsWith(entityHref(e))) ||
-			(m.subGroups ?? []).some((sg) => sg.entities.some((e) => pathname.startsWith(entityHref(e)))),
+			(m.entities ?? []).some((e) => matchesHref(entityHref(e))) ||
+			(m.subGroups ?? []).some((sg) => sg.entities.some((e) => matchesHref(entityHref(e)))),
 	);
 
 	// Filter modules by RBAC — only show groups with at least one viewable entity
@@ -481,11 +521,11 @@ export function AppShell({
 		<AuthProvider roles={roles} permissions={permissions}>
 			<SidebarProvider defaultOpen={defaultOpen}>
 				<Sidebar collapsible="icon">
-					<SidebarHeader>
+					<SidebarHeader className="border-sidebar-border">
 						{/* h-auto: h-12 primitif adalah FLOOR (min-h-12), bukan langit-langit — konten brand 2 baris
 						    (39px + p-2 = 55px) sebelumnya ter-clip ~3.5px atas/bawah oleh overflow-hidden */}
 						<SidebarMenuButton size="lg" render={<Link href="/" />} className="h-auto min-h-12 gap-3">
-							<div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white p-1 shadow-sm ring-1 ring-border/40">
+							<div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-accent p-1">
 								<Image
 									src="/logo_pdam.svg"
 									alt="Logo Perumdam Tirta Satria"
@@ -500,60 +540,68 @@ export function AppShell({
 							</div>
 						</SidebarMenuButton>
 					</SidebarHeader>{" "}
-					<SidebarContent className="gap-1.5 px-2 py-2">
-						{visibleModules.map((mod) => (
-							<SidebarMenu key={mod.id}>
-								<SidebarMenuItem>
-									<SidebarModuleNav
-										module={mod}
-										pathname={pathname}
-										active={activeModule?.id === mod.id}
-										groupOpen={openGroups.has(mod.id)}
-										onToggleGroup={() => toggleGroup(mod.id)}
-										openSubGroups={openSubGroups}
-										onToggleSubGroup={toggleSubGroup}
-									/>
-									{openGroups.has(mod.id) && (
-										<SidebarMenuSub>
-											{mod.visibleEntities.map((entity) => (
-												<SidebarEntityLink key={entity.id} entity={entity} pathname={pathname} />
-											))}
+					<SidebarContent className="gap-1 px-2">
+						{visibleModules.map((mod) =>
+							mod.href ? (
+								<SidebarMenu key={mod.id}>
+									<SidebarMenuItem>
+										<SidebarModuleLink module={mod} pathname={pathname} active={activeModule?.id === mod.id} />
+									</SidebarMenuItem>
+								</SidebarMenu>
+							) : (
+								<SidebarMenu key={mod.id}>
+									<SidebarMenuItem>
+										<SidebarModuleNav
+											module={mod}
+											pathname={pathname}
+											active={activeModule?.id === mod.id}
+											groupOpen={openGroups.has(mod.id)}
+											onToggleGroup={() => toggleGroup(mod.id)}
+											openSubGroups={openSubGroups}
+											onToggleSubGroup={toggleSubGroup}
+										/>
+										{openGroups.has(mod.id) && (
+											<SidebarMenuSub>
+												{mod.visibleEntities.map((entity) => (
+													<SidebarEntityLink key={entity.id} entity={entity} pathname={pathname} />
+												))}
 
-											{mod.visibleSubGroups?.map((sub) => {
-												const subKey = `${mod.id}:${sub.id}`;
-												const isOpen = openSubGroups.has(subKey);
-												const SubIcon = sub.icon;
-												return (
-													<div key={sub.id} className="py-1">
-														<button
-															type="button"
-															onClick={() => toggleSubGroup(subKey)}
-															aria-expanded={isOpen}
-															className="flex min-h-11 w-full cursor-pointer items-center justify-between rounded-md px-2 text-xs font-semibold text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-														>
-															<div className="flex items-center gap-2">
-																<SubIcon className="size-4 shrink-0" />
-																<span>{sub.label}</span>
-															</div>
-															<ChevronDown
-																className={cn("size-4 shrink-0 transition-transform", isOpen && "rotate-180")}
-															/>
-														</button>
-														{isOpen && (
-															<div className="flex flex-col gap-1 pl-1.5 pt-0.5">
-																{sub.visibleEntities.map((entity) => (
-																	<SidebarEntityLink key={entity.id} entity={entity} pathname={pathname} />
-																))}
-															</div>
-														)}
-													</div>
-												);
-											})}
-										</SidebarMenuSub>
-									)}
-								</SidebarMenuItem>
-							</SidebarMenu>
-						))}
+												{mod.visibleSubGroups?.map((sub) => {
+													const subKey = `${mod.id}:${sub.id}`;
+													const isOpen = openSubGroups.has(subKey);
+													const SubIcon = sub.icon;
+													return (
+														<div key={sub.id} className="py-1">
+															<button
+																type="button"
+																onClick={() => toggleSubGroup(subKey)}
+																aria-expanded={isOpen}
+																className="flex min-h-11 w-full cursor-pointer items-center justify-between rounded-md px-2 text-xs font-semibold text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+															>
+																<div className="flex items-center gap-2">
+																	<SubIcon className="size-4 shrink-0" />
+																	<span>{sub.label}</span>
+																</div>
+																<ChevronDown
+																	className={cn("size-4 shrink-0 transition-transform", isOpen && "rotate-180")}
+																/>
+															</button>
+															{isOpen && (
+																<div className="flex flex-col gap-1 pl-1.5 pt-0.5">
+																	{sub.visibleEntities.map((entity) => (
+																		<SidebarEntityLink key={entity.id} entity={entity} pathname={pathname} />
+																	))}
+																</div>
+															)}
+														</div>
+													);
+												})}
+											</SidebarMenuSub>
+										)}
+									</SidebarMenuItem>
+								</SidebarMenu>
+							),
+						)}
 					</SidebarContent>{" "}
 					<SidebarFooter>
 						<p className="group-data-[collapsible=icon]:hidden px-2 py-1 text-xs text-muted-foreground">
@@ -562,15 +610,19 @@ export function AppShell({
 					</SidebarFooter>
 				</Sidebar>
 				<SidebarInset className="min-w-0" id="main-content" tabIndex={-1}>
-					<header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-border bg-card px-4 shrink-0">
+					<header className="sticky top-0 z-40 flex h-16 shrink-0 items-center justify-between border-b border-border bg-background px-4">
 						<div className="flex items-center gap-3">
 							<SidebarTrigger />
 							{activeEntity && activeModule ? (
 								<nav aria-label="breadcrumb" className="flex items-center gap-2 text-sm">
-									<span className="hidden font-medium text-muted-foreground sm:inline">{activeModule.label}</span>
-									<span aria-hidden="true" className="hidden text-muted-foreground sm:inline">
-										/
-									</span>
+									{activeModule.label !== activeEntity.label && (
+										<>
+											<span className="hidden font-medium text-support sm:inline">{activeModule.label}</span>
+											<span aria-hidden="true" className="hidden text-muted-foreground sm:inline">
+												/
+											</span>
+										</>
+									)}
 									<span aria-current="page" className="font-semibold text-foreground">
 										{activeEntity.label}
 									</span>

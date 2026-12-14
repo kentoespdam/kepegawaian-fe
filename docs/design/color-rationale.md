@@ -2,7 +2,7 @@
 
 **Untuk:** Pengajuan & alasan pemilihan warna ke atasan
 **Aplikasi:** Sistem Kepegawaian — Perumdam Tirta Satria
-**Tanggal:** 2026-07-06 (diperbarui 2026-07-17)
+**Tanggal:** 2026-07-06 (diperbarui 2026-07-17, 2026-12-14)
 **Status:** Usulan untuk disetujui — **implementasi dev: Evergreen (hijau)**
 
 ---
@@ -111,6 +111,99 @@ Angka teknis disertakan untuk tim pengembang; yang penting bagi persetujuan adal
 
 ---
 
+## 4.1 Penyesuaian 2026-12-14 — hover netral, aktif satu penanda
+
+**Masalah.** `--sidebar-accent` hijau `oklch(0.87 0.045 158)` dipakai untuk hover **dan** status
+aktif. Akibatnya setiap baris yang disentuh berubah hijau, dan halaman aktif memakai tiga sinyal
+sekaligus (latar hijau + garis kiri hijau + teks hijau). Teks `--primary` di atas tint itu hanya
+sekitar **3.4:1**, di bawah 4.5:1 untuk teks 16px — jadi penanda itu juga gagal kontras.
+
+**Sudah diimplementasi** (`src/app/globals.css`, `src/components/app-shell.tsx`):
+
+| Token | Sebelum | Sesudah |
+|---|---|---|
+| `--sidebar-accent` (hover) | `oklch(0.87 0.045 158)` | `oklch(0.872 0.014 82)` — hangat netral; dark `oklch(0.245 0.012 160)` |
+| `--sidebar-active` (baris aktif) | — | `oklch(0.85 0.018 82)` — dua langkah lebih gelap, **tanpa hijau**; dark `oklch(0.285 0.014 160)` |
+
+- Baris entitas aktif: latar `--sidebar-active` + `font-semibold` + `aria-current="page"`, teks
+  tetap `--sidebar-foreground` (kontras tinggi, bukan hijau).
+- **Revisi 2026-12-14 (umpan balik “warna terlalu mencolok”).** Tint Evergreen pada baris aktif
+  dihapus. Di dalam sidebar hangat, tint hijau terbaca sebagai tempelan warna asing. Baris aktif
+  sekarang dua langkah lebih gelap dari sidebar dengan hue yang sama. Hijau tinggal di satu bar
+  3px pada modul aktif dan di tombol utama.
+- Baris modul aktif: **hanya** bar kiri 3px `--primary`. Ikon modul tetap netral, karena tint +
+  ikon hijau + bar sekaligus terlihat mencolok (umpan balik pengguna 2026-12-14). Bar disembunyikan
+  saat collapsed.
+- Top bar memakai `--background`, bukan `--card`, agar hanya satu permukaan terang di layar.
+- `SidebarMenuSubButton` tidak lagi menerima prop `isActive`, jadi tidak memasang `data-active`
+  bawaan primitif. Status aktif dibaca dari `aria-current="page"` lewat kelas
+  `aria-[current=page]:…` di `app-shell.tsx`. Primitif `src/components/ui/sidebar.tsx` tidak
+  disentuh (vendor code).
+
+**Hasil:** Evergreen tinggal di aksi utama, focus ring, ikon modul aktif, dan bar penanda. Hover
+kembali netral. Rincian token ada di [visual-foundation.md](./visual-foundation.md) §1.1.1.
+
+## 4.2 Variasi warna berlapis — bukan monokrome, tetap tenang
+
+> **Status:** diimplementasi 2026-12-14 pada `src/app/globals.css` dan `src/components/app-shell.tsx`.
+> Tidak ada halaman yang diubah. Angka kontras di bawah diukur dari nilai OKLCH dengan rumus
+> WCAG 2 (luminance relatif), bukan perkiraan.
+
+**Keluhan pengguna:** tampilan terasa monokrome. Riset menunjukkan penyebabnya bukan jumlah hue,
+melainkan **jarak nilai antar-permukaan** yang terlalu rapat (kanvas 0.94 vs sidebar 0.92).
+
+**Temuan riset (2026-12-14):**
+
+1. Mata 30+ mulai mengalami penurunan. Lensa menguning sehingga cahaya biru tersaring. Kemampuan
+   membedakan **pasangan biru–hijau dan pastel biru-hijau** turun paling cepat, sedangkan warna
+   hangat (merah, jingga, kuning) bertahan lebih lama. Saran sumber: pakai warna lebih kaya,
+   hindari pastel bersebelahan, tambahkan petunjuk non-warna.
+2. Target kontras resmi tetap **WCAG 2.2**: teks normal 4.5:1, teks besar dan komponen 3:1, AAA 7:1.
+   APCA belum menjadi standar; draf WCAG 3 September 2026 menyebut metode kontrasnya belum ditetapkan.
+3. "Tidak monokrome" tidak berarti banyak hue. Aturan **60:30:10** menetapkan palet sehat 3–5 warna.
+   Carbon (IBM): netral dominan dengan beda nilai untuk memisahkan zona, satu warna aksi inti,
+   warna lain dipakai hemat. Apple HIG: warna hanya untuk status dan aksi utama. Atlassian:
+   pisahkan **accent** (tanpa makna) dari **semantic** (info/peringatan/sukses).
+
+**Palet terpasang:**
+
+| Lapisan | Sebelum | Sesudah | Alasan |
+|---|---|---|---|
+| Kanvas | `oklch(0.94 0.008 85)` | `oklch(0.955 0.012 85)` | Lebih terang, tetap hangat |
+| Sidebar (30%) | `oklch(0.92 0.01 85)` | `oklch(0.895 0.016 82)` | Lebih gelap **dan** lebih hangat → zona terbaca |
+| Border | `oklch(0.8 0.012 85)` | `oklch(0.78 0.014 85)` | Garis tabel lebih tegas |
+| Muted / header tabel | `oklch(0.95 0.01 85)` | `oklch(0.935 0.02 85)` | Tabel tidak terasa abu mati |
+| Aksen pendukung (baru) | — | `oklch(0.52 0.10 45)` (tanah liat) + `--support-surface` | Label konteks, mis. modul di breadcrumb |
+
+Jumlah hue tetap: 2 brand (Evergreen + tanah liat) + 3 semantik (merah, amber, teal). Yang berubah
+adalah pembagian area, bukan jumlah warna.
+
+**Hasil ukur kontras (WCAG 2, rumus luminan):**
+
+| Pasangan | Light | Dark | Ambang |
+|---|---|---|---|
+| Teks utama / kanvas | 15.18:1 | 16.36:1 | ≥7:1 AAA |
+| Teks sekunder / kanvas | 8.78:1 | 8.41:1 | ≥4.5:1 |
+| Teks sekunder / muted | 8.27:1 | — | ≥4.5:1 |
+| Teks sidebar / sidebar | 9.95:1 | 10.70:1 | ≥4.5:1 |
+| Teks sidebar / hover | 9.20:1 | 8.90:1 | ≥4.5:1 |
+| Teks sidebar / baris aktif | 8.62:1 | 8.46:1 | ≥4.5:1 |
+| Tanah liat / kanvas | 5.03:1 | 7.86:1 | ≥4.5:1 |
+| Evergreen / baris aktif | 3.95:1 | — | ≥3:1 (UI) |
+
+Semua pasangan lolos. Angka diukur sekali pakai dengan skrip konversi OKLCH → luminan relatif
+(sementara, tidak di-commit). Ulangi pengukuran setiap kali nilai token berubah.
+
+**Dilarang:** pastel biru-hijau bersebelahan sebagai pembeda; status hanya dengan warna; abu pucat
+untuk teks sekunder; gradien dan glow dekoratif.
+
+**Catatan operasional:** Turbopack pernah menyajikan CSS lama setelah `globals.css` diubah (token
+baru tidak muncul di browser). Kalau itu terjadi, hentikan dev server, hapus `.next/dev`, lalu
+jalankan ulang. Jangan menyimpulkan warna belum berubah sebelum memeriksa token terhitung
+di browser.
+
+---
+
 ## 5. Manfaat yang Diharapkan
 
 - **Lebih sedikit kelelahan mata** bagi pegawai senior selama bekerja seharian.
@@ -132,6 +225,15 @@ Angka teknis disertakan untuk tim pengembang; yang penting bagi persetujuan adal
 - Bureau of Internet Accessibility (BOIA) — *Creating Accessible Content for Older Adults.*
 - Salesforce UX (Medium) — praktik kontras & keterbacaan.
 - WCAG 2.1 — Success Criteria 1.4.1, 1.4.3, 1.4.4, 1.4.6.
+- WCAG 2.2 — SC 1.4.3 dan 1.4.11 (normatif). https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- Status APCA vs WCAG 2 (2026) — https://accessibility.build/guides/apca-vs-wcag-contrast ; draf WCAG 3 (Sep 2026) — https://w3.org/TR/wcag-3.0/
+- NN/g — *Using Color to Enhance Your Design* (aturan 60:30:10) — https://www.nngroup.com/articles/color-enhance-design
+- Adobe — *Common color theory mistakes* (palet 3–5 warna) — https://www.adobe.com/express/learn/blog/common-color-theory-mistakes
+- IBM Carbon — *Color overview* (netral dominan + satu warna aksi) — https://www.carbondesignsystem.com/building-blocks/foundations/color/overview
+- Apple HIG — *Color* (warna hanya untuk status dan aksi utama) — https://developer.apple.com/design/human-interface-guidelines/foundations/color
+- Atlassian Design — *Accents* (accent vs semantic) — https://atlassian.design/foundations/color/accents
+- *Design Principles to Accommodate Older Adults* (PMC4777049) — https://pmc.ncbi.nlm.nih.gov/articles/PMC4777049
+- Pemodelan penurunan penglihatan warna terkait usia (2026) — https://assets-eu.researchsquare.com/files/rs-10386844/v1_covered_1145429f-4e64-4b2d-b4f4-328c39f6b56e.pdf
 
 ---
 

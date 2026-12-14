@@ -52,3 +52,8 @@ next-env.d.ts
 .commandcode/
 .claude/skills/
 graphify-out/verify-*.png
+
+# antislop skills (local agent tooling, do not commit)
+.agents/skills/antislop/
+.agents/skills/generate-slop/
+.freebuff/skills/

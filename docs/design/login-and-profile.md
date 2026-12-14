@@ -1,6 +1,6 @@
 # Login Page & Profile Page
 
-> **Muat modul ini untuk:** kerja halaman `/login` (brand panel + form + animasi air) atau
+> **Muat modul ini untuk:** kerja halaman `/login` (brand panel datar + form) atau
 > `/profil` (info akun + ganti password). Berisi §14 (login), §15 (profil).
 > **Sumber:** CONTEXT §Login page/§Profile page. Alur auth/logout ada di [auth-proxy.md](./auth-proxy.md).
 
@@ -12,8 +12,8 @@ Two-column split.
 
 ```
 ┌──────────────────────────┬────────────────────────────────┐
-│  ~~~~~ (gradient air ~~~~ │        Masuk                    │
-│  ~~~~~  drift 12–20s) ~~~ │                                 │
+│  (permukaan sidebar,     │        Masuk                    │
+│   border pemisah)        │                                 │
 │                          │  Email                          │
 │   [logo]                 │  [___________________]          │
 │   PERUMDAM               │  Password               👁      │
@@ -25,8 +25,16 @@ Two-column split.
 └──────────────────────────┴────────────────────────────────┘
 ```
 
-- **Kiri = brand panel** Tirta Blue: logo + "PERUMDAM TIRTA SATRIA" + "Sistem Kepegawaian" +
-  tagline "Melayani dengan Sepenuh Hati". **Rasio split ≈ 45:55** (brand : form) di desktop ≥1024px.
+- **Kiri = brand panel datar**: `bg-brand-panel` (petrol gelap) dengan teks
+  `text-brand-panel-foreground`, teks sekunder `text-brand-panel-muted`, pemisah
+  `border-r border-brand-panel-border`. Logo di kotak `bg-card` ber-border, tanpa gradient, glow,
+  blur, atau bayangan. Isi: logo + "PERUMDAM TIRTA SATRIA" + nama sistem + motto. Daftar modul
+  ("Setelah masuk") **tidak dipakai** — keputusan pengguna 2026-12-14: panel cukup sebagai penanda
+  zona merek, keterangan fitur tidak perlu di layar login.
+  **Rasio split ≈ 45:55** (brand : form) di desktop ≥1024px.
+- **Kenapa bukan `bg-sidebar`:** kanvas form dan sidebar sama-sama krem, jadi batas zona nyaris tak
+  terlihat. Satu bidang gelap membuat dua zona langsung terbaca. Terukur: teks 9.05:1, teks
+  sekunder 7.94:1, beda panel ke kanvas 8.82:1.
 - **Kanan = form card** (permukaan netral): email + password + satu tombol **Masuk** (Tirta Blue).
   **Tanpa** link signup, **tanpa** "lupa sandi" (di luar scope rilis 1). Validasi field inline;
   login gagal → satu error inline di atas tombol (JANGAN toast telanjang).
@@ -34,20 +42,23 @@ Two-column split.
   biru terkurung di satu kolom.
 - **Form elderly-first:** field besar high-contrast (label ≥15–16px, input ≥44px, focus ring
   jelas), spacing lega, password ada **reveal toggle (👁)**.
-- **Help affordance:** baris tenang "Butuh bantuan? Hubungi admin" di bawah tombol.
+- **Help affordance:** baris tenang "Butuh bantuan? Hubungi admin" di bawah tombol, plus satu blok
+  ber-border di bawah kartu form berisi keterangan kredensial yang dipakai
+  (`@DEFAULT_EMAIL_DOMAIN` atau NIPAM; domain ditambahkan otomatis bila kosong). Nilai domain diambil
+  dari env, bukan ditulis di teks.
 
-### 14.1 Animasi background — CSS-only, motif air (WAJIB ringan)
+### 14.1 Latar panel — datar, tanpa animasi
 
-- Gradient Tirta-Blue drift-lambat ("gerak air") pakai **pure CSS `@keyframes`** — **nol JS, nol
-  lib, nol file gambar, ~0 KB**.
-- Animate HANYA properti murah GPU (`background-position`/`transform`/`opacity`), loop ≈12–20s, halus.
-- **WAJIB honor `prefers-reduced-motion: reduce`** → beku ke gradient statis.
-- **DILARANG** `<canvas>`/requestAnimationFrame, particle lib, animated SVG/Lottie.
-- Animasi HANYA di brand panel; kolom form diam sempurna (legibilitas).
+- Panel merek **tidak lagi memakai gradient hijau dan animasi air** (`@keyframes water` +
+  `--animate-water` sudah dihapus dari `globals.css`). Alasannya: tema baru memisahkan zona dengan
+  border dan satu langkah permukaan, bukan glow/gradient. Animasi latar juga mengganggu
+  keterbacaan pengguna 30+.
+- **DILARANG** `<canvas>`/requestAnimationFrame, particle lib, animated SVG/Lottie di halaman ini.
+- Kolom form tetap diam sempurna (legibilitas).
 
 ### 14.2 Mobile
 
-Brand panel menciut ke header ringkas (logo + nama, gradient drift sama, lebih pendek) di atas
+Brand panel menciut ke header ringkas (logo + nama, permukaan datar, lebih pendek) di atas
 form; single column ~375px. Form tetap penuh & usable.
 
 ---

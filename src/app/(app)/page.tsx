@@ -15,7 +15,6 @@ import {
 	Layers,
 	Scale,
 	ShieldAlert,
-	Sparkles,
 	Stethoscope,
 	UserCheck,
 	UserRound,
@@ -76,6 +75,12 @@ const MASTER_CATEGORIES: {
 	},
 ];
 
+// Permukaan datar: pemisah memakai border, bukan bayangan/glow. Hover hanya mengubah
+// border; tidak ada angkat kartu, skala ikon, atau tint warna.
+const SURFACE = "rounded-xl border border-border bg-card";
+const CARD = `${SURFACE} group flex flex-col justify-between gap-5 p-5 transition-colors hover:border-foreground/20`;
+const ICON_TILE = "flex size-11 items-center justify-center rounded-lg bg-muted text-foreground";
+
 export default async function Home() {
 	const [user, { roles, permissions }] = await Promise.all([verifySession(), getAccountSession()]);
 
@@ -92,20 +97,22 @@ export default async function Home() {
 
 	return (
 		<div className="mx-auto max-w-6xl space-y-8 pb-8">
-			{/* Hero Welcome Card */}
-			<section className="relative overflow-hidden rounded-2xl border border-border/80 bg-card p-6 shadow-sm sm:p-8">
-				<div className="absolute top-0 left-0 right-0 h-1 bg-linear-to-r from-primary/30 via-primary to-primary/30" />
-				<div className="absolute -right-16 -top-16 size-64 rounded-full bg-primary/5 blur-3xl pointer-events-none" />
-				<div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between relative z-10">
+			{/* Kartu sambutan */}
+			<section className={`${SURFACE} p-6 sm:p-8`}>
+				<div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
 					<div className="flex items-start gap-4">
-						<div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-xl font-bold text-primary-foreground shadow-md ring-4 ring-primary/20">
+						<div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-primary text-lg font-semibold text-primary-foreground">
 							{initial}
 						</div>
 						<div className="space-y-1">
 							<div className="flex flex-wrap items-center gap-2">
-								<span className="text-xs font-bold uppercase tracking-wider text-primary">Perumdam Tirta Satria</span>
-								<span className="text-xs text-muted-foreground/60">&bull;</span>
-								<span className="text-xs text-muted-foreground font-medium">{formattedDate}</span>
+								<span className="text-xs font-semibold tracking-wide text-support uppercase">
+									Perumdam Tirta Satria
+								</span>
+								<span aria-hidden="true" className="text-xs text-muted-foreground">
+									&bull;
+								</span>
+								<span className="text-xs font-medium text-muted-foreground">{formattedDate}</span>
 							</div>
 							<h1 className="text-xl font-bold text-foreground sm:text-2xl">Selamat Datang, {user.name}</h1>
 							<p className="text-sm text-muted-foreground">
@@ -119,9 +126,8 @@ export default async function Home() {
 							{roles.map((role) => (
 								<span
 									key={role}
-									className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary shadow-2xs"
+									className="inline-flex items-center rounded-full border border-border bg-muted px-3 py-1 text-xs font-medium text-foreground"
 								>
-									<Sparkles className="size-3.5 text-primary" />
 									{role}
 								</span>
 							))}
@@ -130,139 +136,114 @@ export default async function Home() {
 				</div>
 			</section>
 
-			{/* Operational Shortcuts */}
+			{/* Pintasan operasional */}
 			<section className="space-y-3">
 				<div className="flex items-center justify-between">
 					<h2 className="text-base font-bold text-foreground">Layanan & Operasional Kepegawaian</h2>
-					<span className="text-xs font-medium text-muted-foreground bg-muted px-2.5 py-1 rounded-full">
+					<span className="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
 						Pintasan Utama
 					</span>
 				</div>
 				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-					<Link
-						href="/kepegawaian/dashboard"
-						className="group flex flex-col justify-between rounded-xl border border-border/80 bg-card p-5 transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-md"
-					>
+					<Link href="/kepegawaian/dashboard" className={CARD}>
 						<div className="space-y-3">
-							<div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-all duration-200 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-105 shadow-2xs">
+							<div className={ICON_TILE}>
 								<UserRound className="size-5" />
 							</div>
 							<div>
-								<h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors">
-									Dashboard Pegawai
-								</h3>
-								<p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+								<h3 className="text-base font-bold text-foreground">Dashboard Pegawai</h3>
+								<p className="mt-1 text-xs leading-relaxed text-muted-foreground">
 									Akses profil mandiri, riwayat keluarga, pendidikan, sertifikasi, dan pengalaman kerja.
 								</p>
 							</div>
 						</div>
-						<div className="mt-5 flex items-center text-sm font-semibold text-primary">
+						<div className="flex items-center gap-1 text-sm font-semibold text-primary">
 							<span>Buka Dashboard</span>
-							<span className="ml-1 transition-transform group-hover:translate-x-1.5 duration-200">&rarr;</span>
+							<span className="transition-transform group-hover:translate-x-1">&rarr;</span>
 						</div>
 					</Link>
 
 					{canReadPegawai && (
-						<Link
-							href="/kepegawaian/data"
-							className="group flex flex-col justify-between rounded-xl border border-border/80 bg-card p-5 transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-md"
-						>
+						<Link href="/kepegawaian/data" className={CARD}>
 							<div className="space-y-3">
-								<div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-all duration-200 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-105 shadow-2xs">
+								<div className={ICON_TILE}>
 									<Users className="size-5" />
 								</div>
 								<div>
-									<h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors">
-										Data Pegawai
-									</h3>
-									<p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+									<h3 className="text-base font-bold text-foreground">Data Pegawai</h3>
+									<p className="mt-1 text-xs leading-relaxed text-muted-foreground">
 										Kelola database pegawai aktif, riwayat mutasi, SK kenaikan golongan, dan penetapan gaji.
 									</p>
 								</div>
 							</div>
-							<div className="mt-5 flex items-center text-sm font-semibold text-primary">
+							<div className="flex items-center gap-1 text-sm font-semibold text-primary">
 								<span>Kelola Data Pegawai</span>
-								<span className="ml-1 transition-transform group-hover:translate-x-1.5 duration-200">&rarr;</span>
+								<span className="transition-transform group-hover:translate-x-1">&rarr;</span>
 							</div>
 						</Link>
 					)}
 
 					{canReadPegawai && (
-						<Link
-							href="/kepegawaian/terminasi"
-							className="group flex flex-col justify-between rounded-xl border border-border/80 bg-card p-5 transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-md"
-						>
+						<Link href="/kepegawaian/terminasi" className={CARD}>
 							<div className="space-y-3">
-								<div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-all duration-200 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-105 shadow-2xs">
+								<div className={ICON_TILE}>
 									<CalendarOff className="size-5" />
 								</div>
 								<div>
-									<h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors">
-										Terminasi & Pensiun
-									</h3>
-									<p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+									<h3 className="text-base font-bold text-foreground">Terminasi & Pensiun</h3>
+									<p className="mt-1 text-xs leading-relaxed text-muted-foreground">
 										Pantau masa persiapan pensiun (MPP), calon purna tugas, dan arsip data pemberhentian.
 									</p>
 								</div>
 							</div>
-							<div className="mt-5 flex items-center text-sm font-semibold text-primary">
+							<div className="flex items-center gap-1 text-sm font-semibold text-primary">
 								<span>Lihat Terminasi</span>
-								<span className="ml-1 transition-transform group-hover:translate-x-1.5 duration-200">&rarr;</span>
+								<span className="transition-transform group-hover:translate-x-1">&rarr;</span>
 							</div>
 						</Link>
 					)}
 
 					{canApproveProfil && (
-						<Link
-							href="/profil/approval"
-							className="group flex flex-col justify-between rounded-xl border border-border/80 bg-card p-5 transition-all duration-200 hover:-translate-y-1 hover:border-primary/50 hover:shadow-md"
-						>
+						<Link href="/profil/approval" className={CARD}>
 							<div className="space-y-3">
-								<div className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary transition-all duration-200 group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-105 shadow-2xs">
+								<div className={ICON_TILE}>
 									<UserCheck className="size-5" />
 								</div>
 								<div>
-									<h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors">
-										Approval Profil
-									</h3>
-									<p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+									<h3 className="text-base font-bold text-foreground">Approval Profil</h3>
+									<p className="mt-1 text-xs leading-relaxed text-muted-foreground">
 										Verifikasi dan setujui pengajuan perubahan biodata dan data keluarga dari pegawai.
 									</p>
 								</div>
 							</div>
-							<div className="mt-5 flex items-center text-sm font-semibold text-primary">
+							<div className="flex items-center gap-1 text-sm font-semibold text-primary">
 								<span>Tinjau Pengajuan</span>
-								<span className="ml-1 transition-transform group-hover:translate-x-1.5 duration-200">&rarr;</span>
+								<span className="transition-transform group-hover:translate-x-1">&rarr;</span>
 							</div>
 						</Link>
 					)}
 				</div>
 			</section>
 
-			{/* Master Data Section */}
+			{/* Data referensi */}
 			<section className="space-y-4">
-				<div className="flex items-center justify-between">
-					<div>
-						<h2 className="text-base font-bold text-foreground">Data Referensi (Master Data)</h2>
-						<p className="text-xs text-muted-foreground">Katalog konfigurasi dasar kepegawaian Perumdam</p>
-					</div>
+				<div>
+					<h2 className="text-base font-bold text-foreground">Data Referensi (Master Data)</h2>
+					<p className="text-xs text-muted-foreground">Katalog konfigurasi dasar kepegawaian Perumdam</p>
 				</div>
 
-				<div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+				<div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
 					{MASTER_CATEGORIES.map((category) => {
 						const CategoryIcon = category.icon;
 						return (
-							<div
-								key={category.title}
-								className="flex flex-col rounded-2xl border border-border/80 bg-card p-5 shadow-xs transition-shadow hover:shadow-md"
-							>
-								<div className="mb-4 flex items-center gap-3 border-b border-border/60 pb-3">
-									<div className="flex size-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
-										<CategoryIcon className="size-4.5" />
+							<div key={category.title} className={`${SURFACE} flex flex-col p-5`}>
+								<div className="mb-4 flex items-center gap-3 border-b border-border pb-3">
+									<div className="flex size-9 items-center justify-center rounded-lg bg-muted text-foreground">
+										<CategoryIcon className="size-4" />
 									</div>
 									<div>
 										<h3 className="text-sm font-bold text-foreground">{category.title}</h3>
-										<p className="text-[0.75rem] text-muted-foreground">{category.description}</p>
+										<p className="text-xs text-muted-foreground">{category.description}</p>
 									</div>
 								</div>
 
@@ -273,20 +254,18 @@ export default async function Home() {
 											<Link
 												key={entity.id}
 												href={`/master/${entity.id}`}
-												className="group flex items-center justify-between rounded-xl border border-border/40 bg-background/50 p-3 text-sm transition-all duration-150 hover:border-primary/40 hover:bg-primary/5 hover:shadow-2xs"
+												className="flex items-center justify-between gap-2 rounded-lg border border-border/70 px-3 py-2 text-sm transition-colors hover:border-border hover:bg-muted/60"
 											>
-												<div className="flex items-center gap-3 min-w-0">
-													<div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-card text-muted-foreground ring-1 ring-border/50 group-hover:text-primary group-hover:ring-primary/40 transition-all">
+												<div className="flex min-w-0 items-center gap-3">
+													<div className="flex size-7 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
 														<Icon className="size-4" />
 													</div>
 													<div className="truncate">
-														<span className="font-semibold text-foreground group-hover:text-primary transition-colors block truncate">
-															{entity.label}
-														</span>
-														<span className="text-[0.7rem] text-muted-foreground block truncate">{entity.desc}</span>
+														<span className="block truncate font-semibold text-foreground">{entity.label}</span>
+														<span className="block truncate text-xs text-muted-foreground">{entity.desc}</span>
 													</div>
 												</div>
-												<span className="text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity ml-2 shrink-0 font-bold">
+												<span aria-hidden="true" className="shrink-0 text-muted-foreground">
 													&rsaquo;
 												</span>
 											</Link>
@@ -299,12 +278,13 @@ export default async function Home() {
 				</div>
 			</section>
 
-			{/* Civic Badge Note */}
-			<section className="rounded-xl border border-border/80 bg-muted/40 p-4 text-center text-xs text-muted-foreground">
+			{/* Catatan kaki */}
+			<section className="rounded-lg border border-border bg-muted/40 p-4 text-center text-xs text-muted-foreground">
 				<p className="flex items-center justify-center gap-2">
-					<CheckCircle2 className="size-4 text-primary" />
+					<CheckCircle2 className="size-4" />
 					<span>
-						<strong>Perumdam Tirta Satria</strong> &mdash; Sistem Informasi Manajemen Kepegawaian
+						<strong className="text-foreground">Perumdam Tirta Satria</strong>
+						{" — Sistem Informasi Manajemen Kepegawaian"}
 					</span>
 				</p>
 			</section>

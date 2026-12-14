@@ -31,7 +31,7 @@ nilai karangan.**
 | [list-and-tables.md](./docs/design/list-and-tables.md) | §7, §8, §11 | Halaman daftar, `<DataTable>`/toolbar/pagination, sticky header, table states, filtering, delete dialog, entitas tree |
 | [forms.md](./docs/design/forms.md) | §10 | Form CRUD apa pun: `<CrudForm>` RHF+Zod, Dialog vs Sheet, heavy-form sanksi/profesi |
 | [rbac.md](./docs/design/rbac.md) | §9 | Otorisasi: `can()`, `<Can>`, `permissions.ts`, aturan unmount |
-| [login-and-profile.md](./docs/design/login-and-profile.md) | §14, §15 | Halaman `/login` (brand + animasi air) & `/profil` (info akun + ganti password) |
+| [login-and-profile.md](./docs/design/login-and-profile.md) | §14, §15 | Halaman `/login` (panel merek datar + form) & `/profil` (info akun + ganti password) |
 | [notifications.md](./docs/design/notifications.md) | §16 | Konvensi toast sonner vs UI inline |
 
 > **Penomoran §1–§19 stabil** lintas file — referensi silang seperti "(§9)" atau "(Delete UX §8)"
@@ -52,6 +52,7 @@ menulis; detail ada di modul masing-masing.**
 | **Password reveal toggle** | Lucide `Eye`/`EyeOff`, button absolute posisi `right-2.5 top-1/2`, aria-label dinamis. Input `pr-10` untuk ruang ikon. | [login-and-profile.md](./docs/design/login-and-profile.md) §14/§15 |
 | **Card Base UI** | Gunakan `data-slot="card"`, `data-slot="card-header"`, dll. BUKAN className tradisional. | [architecture.md](./docs/design/architecture.md) §19 |
 | **Halaman profil pattern** | Server component panggil `verifySession()` → render read-only card + client component form. | [login-and-profile.md](./docs/design/login-and-profile.md) §15 |
+| **Hover sidebar netral, aktif satu penanda** | `--sidebar-accent` netral (tanpa hue) hanya untuk hover; `--sidebar-active` = satu langkah permukaan hangat lebih gelap (tanpa tint hijau) untuk baris aktif; modul aktif = satu bar kiri 3px `--primary` (ikon tetap netral). Lapisan permukaan (kanvas/sidebar/muted/border) sudah dinaikkan kontrasnya, dan aksen tanah liat `--support` dipakai untuk label modul di breadcrumb. | [visual-foundation.md](./docs/design/visual-foundation.md) §1.1.1, [color-rationale.md](./docs/design/color-rationale.md) §4.1–4.2 |
 
 ## Dokumen sumber (baca bila butuh dasar keputusan)
 
