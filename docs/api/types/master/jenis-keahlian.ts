@@ -29,11 +29,6 @@ export type PageJenisKeahlianQuery = Page<JenisKeahlianQuery>;
 
 export type PageResultPageJenisKeahlianQuery = PageEnvelope<JenisKeahlianQuery>;
 
-export interface JenisKeahlianListResponse {
-	id?: number; // int64
-	nama?: string;
-}
-
-export type ListResultJenisKeahlianListResponse = Envelope<JenisKeahlianListResponse[]>;
+export type ListResultJenisKeahlianQuery = Envelope<JenisKeahlianQuery[]>;
 
 export type { DeletedResult, PageableObject, SavedResultLong, SortObject } from "../_shared";

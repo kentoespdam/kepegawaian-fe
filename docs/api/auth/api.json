@@ -27,8 +27,9 @@
 	"paths": {
 		"/auth/session": {
 			"get": {
-				"tags": ["auth-controller"],
-				"operationId": "index_52",
+				"tags": ["Autentikasi — Auth"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_59",
 				"parameters": [
 					{
 						"name": "X-Appwrite-JWT",
@@ -55,7 +56,8 @@
 		},
 		"/auth/csrf-token": {
 			"get": {
-				"tags": ["auth-controller"],
+				"tags": ["Autentikasi — Auth"],
+				"summary": "csrf token",
 				"operationId": "csrfToken",
 				"responses": {
 					"200": {
@@ -73,7 +75,8 @@
 		},
 		"/account/me": {
 			"get": {
-				"tags": ["account-controller"],
+				"tags": ["Account — Account"],
+				"summary": "me",
 				"operationId": "me",
 				"responses": {
 					"200": {
@@ -112,10 +115,6 @@
 						"items": {
 							"type": "string"
 						}
-					},
-					"isCutiApprover": {
-						"type": "boolean",
-						"description": "Approver cuti posisional (ada dalam rantai approval / punya anak buah) — CU-18/ADR-0041"
 					}
 				}
 			},

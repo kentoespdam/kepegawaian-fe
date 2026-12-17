@@ -186,3 +186,8 @@ export interface LampiranRow {
 	fileName?: string;
 	mimeType?: string;
 }
+
+export interface JenisKeahlianResponse {
+	id?: number; // int64
+	nama?: string;
+}

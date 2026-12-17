@@ -16,6 +16,7 @@ export interface OrganisasiSearchParams extends PageQuery {
 	parentId?: number; // int64
 	levelOrg?: number; // int32
 	category?: string;
+	group?: string;
 }
 
 export interface OrganisasiQuery {
@@ -25,18 +26,20 @@ export interface OrganisasiQuery {
 	nama?: string;
 	shortName?: string;
 	category?: string;
+	group?: string;
 	parent?: OrganisasiMiniResponse;
 }
 
 export type SingleResultOrganisasiQuery = Envelope<OrganisasiQuery>;
 
 export interface OrganisasiPutRequest {
-	kode?: string;
+	kode: string; // minLength 0
 	parentId?: number; // int64
 	levelOrganisasi?: number; // int32
 	nama: string; // minLength 1
 	shortName?: string;
 	category?: string;
+	group: string; // minLength 1
 }
 
 export type PageOrganisasiQuery = Page<OrganisasiQuery>;
@@ -44,12 +47,13 @@ export type PageOrganisasiQuery = Page<OrganisasiQuery>;
 export type PageResultPageOrganisasiQuery = PageEnvelope<OrganisasiQuery>;
 
 export interface OrganisasiPostRequest {
-	kode?: string;
+	kode: string; // minLength 0
 	parentId?: number; // int64
 	levelOrganisasi?: number; // int32
 	nama: string; // minLength 1
 	shortName?: string;
 	category?: string;
+	group: string; // minLength 1
 }
 
 export type ListResultOrganisasiQuery = Envelope<OrganisasiQuery[]>;
@@ -57,6 +61,7 @@ export type ListResultOrganisasiQuery = Envelope<OrganisasiQuery[]>;
 export interface OrganisasiListResponse {
 	id?: number; // int64
 	nama?: string;
+	group?: string;
 }
 
 export type ListResultOrganisasiListResponse = Envelope<OrganisasiListResponse[]>;

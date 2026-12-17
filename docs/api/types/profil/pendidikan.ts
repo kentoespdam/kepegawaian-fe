@@ -8,7 +8,7 @@
  * Endpoint : DELETE /profil/pendidikan/lampiran/{id}, DELETE /profil/pendidikan/{id}, GET /profil/pendidikan, GET /profil/pendidikan/lampiran/{id}/detail, GET /profil/pendidikan/lampiran/{id}/file, GET /profil/pendidikan/lampiran/{id}/list, GET /profil/pendidikan/{id}, POST /profil/pendidikan, POST /profil/pendidikan/lampiran, PUT /profil/pendidikan/{id}
  */
 
-import type { Envelope, Page, PageEnvelope, PageQuery, PendidikanQuery } from "../_shared";
+import type { PageQuery } from "../_shared";
 
 export interface PendidikanSearchParams extends PageQuery {
 	biodataId: string; // minLength 1
@@ -24,23 +24,20 @@ export interface PendidikanSearchParams extends PageQuery {
 	isLatest?: boolean;
 }
 
-export type SingleResultPendidikanQuery = Envelope<PendidikanQuery>;
-
-export type PagePendidikanQuery = Page<PendidikanQuery>;
-
-export type PageResultPagePendidikanQuery = PageEnvelope<PendidikanQuery>;
-
 export type {
 	DeletedResult,
 	JenjangPendidikanResponse,
 	LampiranProfilQuery,
 	ListResultLampiranProfilQuery,
 	PageableObject,
+	PagePendidikanQuery,
+	PageResultPagePendidikanQuery,
 	PendidikanLampiranPostRequest,
 	PendidikanPostRequest,
 	PendidikanPutRequest,
 	PendidikanQuery,
 	SavedResultLong,
 	SingleResultLampiranProfilQuery,
+	SingleResultPendidikanQuery,
 	SortObject,
 } from "../_shared";

@@ -27,7 +27,8 @@
 	"paths": {
 		"/master/sanksi/{id}": {
 			"get": {
-				"tags": ["sanksi-controller"],
+				"tags": ["Master Data — Sanksi"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_10",
 				"parameters": [
 					{
@@ -54,8 +55,9 @@
 				}
 			},
 			"put": {
-				"tags": ["sanksi-controller"],
-				"operationId": "update_18",
+				"tags": ["Master Data — Sanksi"],
+				"summary": "Perbarui data",
+				"operationId": "update_19",
 				"parameters": [
 					{
 						"name": "id",
@@ -91,7 +93,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["sanksi-controller"],
+				"tags": ["Master Data — Sanksi"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_3",
 				"parameters": [
 					{
@@ -120,7 +123,8 @@
 		},
 		"/master/rumah-dinas/{id}": {
 			"get": {
-				"tags": ["rumah-dinas-controller"],
+				"tags": ["Master Data — Rumah Dinas"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_11",
 				"parameters": [
 					{
@@ -147,8 +151,9 @@
 				}
 			},
 			"put": {
-				"tags": ["rumah-dinas-controller"],
-				"operationId": "update_19",
+				"tags": ["Master Data — Rumah Dinas"],
+				"summary": "Perbarui data",
+				"operationId": "update_20",
 				"parameters": [
 					{
 						"name": "id",
@@ -184,7 +189,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["rumah-dinas-controller"],
+				"tags": ["Master Data — Rumah Dinas"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_4",
 				"parameters": [
 					{
@@ -213,8 +219,9 @@
 		},
 		"/master/profesi/{profesiId}/apd/{id}": {
 			"put": {
-				"tags": ["apd-controller"],
-				"operationId": "update_20",
+				"tags": ["Master Data — APD"],
+				"summary": "Perbarui APD",
+				"operationId": "update_21",
 				"parameters": [
 					{
 						"name": "profesiId",
@@ -259,8 +266,9 @@
 				}
 			},
 			"delete": {
-				"tags": ["apd-controller"],
-				"operationId": "delete_14",
+				"tags": ["Master Data — APD"],
+				"summary": "Hapus APD",
+				"operationId": "delete_15",
 				"parameters": [
 					{
 						"name": "profesiId",
@@ -297,8 +305,9 @@
 		},
 		"/master/profesi/{profesiId}/alat-kerja/{id}": {
 			"put": {
-				"tags": ["alat-kerja-controller"],
-				"operationId": "update_21",
+				"tags": ["Master Data — Alat Kerja"],
+				"summary": "Perbarui alat kerja",
+				"operationId": "update_22",
 				"parameters": [
 					{
 						"name": "profesiId",
@@ -343,8 +352,9 @@
 				}
 			},
 			"delete": {
-				"tags": ["alat-kerja-controller"],
-				"operationId": "delete_15",
+				"tags": ["Master Data — Alat Kerja"],
+				"summary": "Hapus alat kerja",
+				"operationId": "delete_16",
 				"parameters": [
 					{
 						"name": "profesiId",
@@ -381,7 +391,8 @@
 		},
 		"/master/profesi/{id}": {
 			"get": {
-				"tags": ["profesi-controller"],
+				"tags": ["Master Data — Profesi"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_12",
 				"parameters": [
 					{
@@ -408,8 +419,9 @@
 				}
 			},
 			"put": {
-				"tags": ["profesi-controller"],
-				"operationId": "update_22",
+				"tags": ["Master Data — Profesi"],
+				"summary": "Perbarui data",
+				"operationId": "update_23",
 				"parameters": [
 					{
 						"name": "id",
@@ -445,7 +457,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["profesi-controller"],
+				"tags": ["Master Data — Profesi"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_5",
 				"parameters": [
 					{
@@ -474,7 +487,8 @@
 		},
 		"/master/organisasi/{id}": {
 			"get": {
-				"tags": ["organisasi-controller"],
+				"tags": ["Master Data — Organisasi"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_13",
 				"parameters": [
 					{
@@ -501,8 +515,9 @@
 				}
 			},
 			"put": {
-				"tags": ["organisasi-controller"],
-				"operationId": "update_23",
+				"tags": ["Master Data — Organisasi"],
+				"summary": "Perbarui data",
+				"operationId": "update_24",
 				"parameters": [
 					{
 						"name": "id",
@@ -538,7 +553,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["organisasi-controller"],
+				"tags": ["Master Data — Organisasi"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_6",
 				"parameters": [
 					{
@@ -567,7 +583,8 @@
 		},
 		"/master/level/{id}": {
 			"get": {
-				"tags": ["level-controller"],
+				"tags": ["Master Data — Level"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_14",
 				"parameters": [
 					{
@@ -594,8 +611,9 @@
 				}
 			},
 			"put": {
-				"tags": ["level-controller"],
-				"operationId": "update_24",
+				"tags": ["Master Data — Level"],
+				"summary": "Perbarui data",
+				"operationId": "update_25",
 				"parameters": [
 					{
 						"name": "id",
@@ -631,7 +649,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["level-controller"],
+				"tags": ["Master Data — Level"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_7",
 				"parameters": [
 					{
@@ -660,7 +679,8 @@
 		},
 		"/master/jenjang-pendidikan/{id}": {
 			"get": {
-				"tags": ["jenjang-pendidikan-controller"],
+				"tags": ["Master Data — Jenjang Pendidikan"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_15",
 				"parameters": [
 					{
@@ -687,8 +707,9 @@
 				}
 			},
 			"put": {
-				"tags": ["jenjang-pendidikan-controller"],
-				"operationId": "update_25",
+				"tags": ["Master Data — Jenjang Pendidikan"],
+				"summary": "Perbarui data",
+				"operationId": "update_26",
 				"parameters": [
 					{
 						"name": "id",
@@ -724,7 +745,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["jenjang-pendidikan-controller"],
+				"tags": ["Master Data — Jenjang Pendidikan"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_8",
 				"parameters": [
 					{
@@ -753,7 +775,8 @@
 		},
 		"/master/jenis-sp/{id}": {
 			"get": {
-				"tags": ["jenis-sp-controller"],
+				"tags": ["Master Data — Jenis Sp"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_16",
 				"parameters": [
 					{
@@ -780,8 +803,9 @@
 				}
 			},
 			"put": {
-				"tags": ["jenis-sp-controller"],
-				"operationId": "update_26",
+				"tags": ["Master Data — Jenis Sp"],
+				"summary": "Perbarui data",
+				"operationId": "update_27",
 				"parameters": [
 					{
 						"name": "id",
@@ -817,7 +841,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["jenis-sp-controller"],
+				"tags": ["Master Data — Jenis Sp"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_9",
 				"parameters": [
 					{
@@ -846,7 +871,8 @@
 		},
 		"/master/jenis-pelatihan/{id}": {
 			"get": {
-				"tags": ["jenis-pelatihan-controller"],
+				"tags": ["Master Data — Jenis Pelatihan"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_17",
 				"parameters": [
 					{
@@ -873,8 +899,9 @@
 				}
 			},
 			"put": {
-				"tags": ["jenis-pelatihan-controller"],
-				"operationId": "update_27",
+				"tags": ["Master Data — Jenis Pelatihan"],
+				"summary": "Perbarui data",
+				"operationId": "update_28",
 				"parameters": [
 					{
 						"name": "id",
@@ -910,7 +937,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["jenis-pelatihan-controller"],
+				"tags": ["Master Data — Jenis Pelatihan"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_10",
 				"parameters": [
 					{
@@ -939,7 +967,8 @@
 		},
 		"/master/jenis-kitas/{id}": {
 			"get": {
-				"tags": ["jenis-kitas-controller"],
+				"tags": ["Master Data — Jenis Kitas"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_18",
 				"parameters": [
 					{
@@ -966,8 +995,9 @@
 				}
 			},
 			"put": {
-				"tags": ["jenis-kitas-controller"],
-				"operationId": "update_28",
+				"tags": ["Master Data — Jenis Kitas"],
+				"summary": "Perbarui data",
+				"operationId": "update_29",
 				"parameters": [
 					{
 						"name": "id",
@@ -1003,7 +1033,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["jenis-kitas-controller"],
+				"tags": ["Master Data — Jenis Kitas"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_11",
 				"parameters": [
 					{
@@ -1032,7 +1063,8 @@
 		},
 		"/master/jenis-keahlian/{id}": {
 			"get": {
-				"tags": ["jenis-keahlian-controller"],
+				"tags": ["Master Data — Jenis Keahlian"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_19",
 				"parameters": [
 					{
@@ -1059,8 +1091,9 @@
 				}
 			},
 			"put": {
-				"tags": ["jenis-keahlian-controller"],
-				"operationId": "update_29",
+				"tags": ["Master Data — Jenis Keahlian"],
+				"summary": "Perbarui data",
+				"operationId": "update_30",
 				"parameters": [
 					{
 						"name": "id",
@@ -1096,7 +1129,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["jenis-keahlian-controller"],
+				"tags": ["Master Data — Jenis Keahlian"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_12",
 				"parameters": [
 					{
@@ -1125,7 +1159,8 @@
 		},
 		"/master/jabatan/{id}": {
 			"get": {
-				"tags": ["jabatan-controller"],
+				"tags": ["Master Data — Jabatan"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_20",
 				"parameters": [
 					{
@@ -1152,8 +1187,9 @@
 				}
 			},
 			"put": {
-				"tags": ["jabatan-controller"],
-				"operationId": "update_30",
+				"tags": ["Master Data — Jabatan"],
+				"summary": "Perbarui data",
+				"operationId": "update_31",
 				"parameters": [
 					{
 						"name": "id",
@@ -1189,7 +1225,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["jabatan-controller"],
+				"tags": ["Master Data — Jabatan"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_13",
 				"parameters": [
 					{
@@ -1218,7 +1255,8 @@
 		},
 		"/master/hari-libur/{id}": {
 			"get": {
-				"tags": ["hari-libur-controller"],
+				"tags": ["Master Data — Hari Libur"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_21",
 				"parameters": [
 					{
@@ -1245,8 +1283,9 @@
 				}
 			},
 			"put": {
-				"tags": ["hari-libur-controller"],
-				"operationId": "update_31",
+				"tags": ["Master Data — Hari Libur"],
+				"summary": "Perbarui data",
+				"operationId": "update_32",
 				"parameters": [
 					{
 						"name": "id",
@@ -1282,7 +1321,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["hari-libur-controller"],
+				"tags": ["Master Data — Hari Libur"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_14",
 				"parameters": [
 					{
@@ -1311,7 +1351,8 @@
 		},
 		"/master/grade/{id}": {
 			"get": {
-				"tags": ["grade-controller"],
+				"tags": ["Master Data — Grade"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_22",
 				"parameters": [
 					{
@@ -1338,8 +1379,9 @@
 				}
 			},
 			"put": {
-				"tags": ["grade-controller"],
-				"operationId": "update_32",
+				"tags": ["Master Data — Grade"],
+				"summary": "Perbarui data",
+				"operationId": "update_33",
 				"parameters": [
 					{
 						"name": "id",
@@ -1375,7 +1417,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["grade-controller"],
+				"tags": ["Master Data — Grade"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_15",
 				"parameters": [
 					{
@@ -1404,7 +1447,8 @@
 		},
 		"/master/golongan/{id}": {
 			"get": {
-				"tags": ["golongan-controller"],
+				"tags": ["Master Data — Golongan"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_23",
 				"parameters": [
 					{
@@ -1431,8 +1475,9 @@
 				}
 			},
 			"put": {
-				"tags": ["golongan-controller"],
-				"operationId": "update_33",
+				"tags": ["Master Data — Golongan"],
+				"summary": "Perbarui data",
+				"operationId": "update_34",
 				"parameters": [
 					{
 						"name": "id",
@@ -1468,7 +1513,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["golongan-controller"],
+				"tags": ["Master Data — Golongan"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_16",
 				"parameters": [
 					{
@@ -1497,7 +1543,8 @@
 		},
 		"/master/alasan-berhenti/{id}": {
 			"get": {
-				"tags": ["alasan-berhenti-controller"],
+				"tags": ["Master Data — Alasan Berhenti"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_24",
 				"parameters": [
 					{
@@ -1524,8 +1571,9 @@
 				}
 			},
 			"put": {
-				"tags": ["alasan-berhenti-controller"],
-				"operationId": "update_34",
+				"tags": ["Master Data — Alasan Berhenti"],
+				"summary": "Perbarui data",
+				"operationId": "update_35",
 				"parameters": [
 					{
 						"name": "id",
@@ -1561,7 +1609,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["alasan-berhenti-controller"],
+				"tags": ["Master Data — Alasan Berhenti"],
+				"summary": "Hapus data berdasarkan ID",
 				"operationId": "deleteById_17",
 				"parameters": [
 					{
@@ -1590,8 +1639,9 @@
 		},
 		"/master/sanksi": {
 			"get": {
-				"tags": ["sanksi-controller"],
-				"operationId": "index_20",
+				"tags": ["Master Data — Sanksi"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_21",
 				"parameters": [
 					{
 						"name": "kode",
@@ -1671,7 +1721,8 @@
 				}
 			},
 			"post": {
-				"tags": ["sanksi-controller"],
+				"tags": ["Master Data — Sanksi"],
+				"summary": "Simpan data baru",
 				"operationId": "save_12",
 				"requestBody": {
 					"content": {
@@ -1699,8 +1750,9 @@
 		},
 		"/master/rumah-dinas": {
 			"get": {
-				"tags": ["rumah-dinas-controller"],
-				"operationId": "index_21",
+				"tags": ["Master Data — Rumah Dinas"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_22",
 				"parameters": [
 					{
 						"name": "nama",
@@ -1763,7 +1815,8 @@
 				}
 			},
 			"post": {
-				"tags": ["rumah-dinas-controller"],
+				"tags": ["Master Data — Rumah Dinas"],
+				"summary": "Simpan data baru",
 				"operationId": "save_13",
 				"requestBody": {
 					"content": {
@@ -1791,8 +1844,9 @@
 		},
 		"/master/profesi": {
 			"get": {
-				"tags": ["profesi-controller"],
-				"operationId": "index_22",
+				"tags": ["Master Data — Profesi"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_23",
 				"parameters": [
 					{
 						"name": "organisasiId",
@@ -1891,7 +1945,8 @@
 				}
 			},
 			"post": {
-				"tags": ["profesi-controller"],
+				"tags": ["Master Data — Profesi"],
+				"summary": "Simpan data baru",
 				"operationId": "save_14",
 				"requestBody": {
 					"content": {
@@ -1919,7 +1974,8 @@
 		},
 		"/master/profesi/{profesiId}/apd": {
 			"post": {
-				"tags": ["apd-controller"],
+				"tags": ["Master Data — APD"],
+				"summary": "Tambah APD baru",
 				"operationId": "save_15",
 				"parameters": [
 					{
@@ -1958,7 +2014,8 @@
 		},
 		"/master/profesi/{profesiId}/alat-kerja": {
 			"post": {
-				"tags": ["alat-kerja-controller"],
+				"tags": ["Master Data — Alat Kerja"],
+				"summary": "Tambah alat kerja baru",
 				"operationId": "save_16",
 				"parameters": [
 					{
@@ -1997,8 +2054,9 @@
 		},
 		"/master/organisasi": {
 			"get": {
-				"tags": ["organisasi-controller"],
-				"operationId": "index_23",
+				"tags": ["Master Data — Organisasi"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_24",
 				"parameters": [
 					{
 						"name": "kode",
@@ -2036,6 +2094,14 @@
 					},
 					{
 						"name": "category",
+						"in": "query",
+						"required": false,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"name": "group",
 						"in": "query",
 						"required": false,
 						"schema": {
@@ -2095,7 +2161,8 @@
 				}
 			},
 			"post": {
-				"tags": ["organisasi-controller"],
+				"tags": ["Master Data — Organisasi"],
+				"summary": "Simpan data baru",
 				"operationId": "save_17",
 				"requestBody": {
 					"content": {
@@ -2123,8 +2190,9 @@
 		},
 		"/master/level": {
 			"get": {
-				"tags": ["level-controller"],
-				"operationId": "index_24",
+				"tags": ["Master Data — Level"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_25",
 				"parameters": [
 					{
 						"name": "nama",
@@ -2187,7 +2255,8 @@
 				}
 			},
 			"post": {
-				"tags": ["level-controller"],
+				"tags": ["Master Data — Level"],
+				"summary": "Simpan data baru",
 				"operationId": "save_18",
 				"requestBody": {
 					"content": {
@@ -2215,7 +2284,8 @@
 		},
 		"/master/level/batch": {
 			"post": {
-				"tags": ["level-controller"],
+				"tags": ["Master Data — Level"],
+				"summary": "save batch",
 				"operationId": "saveBatch_1",
 				"requestBody": {
 					"content": {
@@ -2246,8 +2316,9 @@
 		},
 		"/master/jenjang-pendidikan": {
 			"get": {
-				"tags": ["jenjang-pendidikan-controller"],
-				"operationId": "index_25",
+				"tags": ["Master Data — Jenjang Pendidikan"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_26",
 				"parameters": [
 					{
 						"name": "nama",
@@ -2310,7 +2381,8 @@
 				}
 			},
 			"post": {
-				"tags": ["jenjang-pendidikan-controller"],
+				"tags": ["Master Data — Jenjang Pendidikan"],
+				"summary": "Simpan data baru",
 				"operationId": "save_19",
 				"requestBody": {
 					"content": {
@@ -2338,7 +2410,8 @@
 		},
 		"/master/jenjang-pendidikan/batch": {
 			"post": {
-				"tags": ["jenjang-pendidikan-controller"],
+				"tags": ["Master Data — Jenjang Pendidikan"],
+				"summary": "save batch",
 				"operationId": "saveBatch_2",
 				"requestBody": {
 					"content": {
@@ -2369,8 +2442,9 @@
 		},
 		"/master/jenis-sp": {
 			"get": {
-				"tags": ["jenis-sp-controller"],
-				"operationId": "index_26",
+				"tags": ["Master Data — Jenis Sp"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_27",
 				"parameters": [
 					{
 						"name": "kode",
@@ -2441,7 +2515,8 @@
 				}
 			},
 			"post": {
-				"tags": ["jenis-sp-controller"],
+				"tags": ["Master Data — Jenis Sp"],
+				"summary": "Simpan data baru",
 				"operationId": "save_20",
 				"requestBody": {
 					"content": {
@@ -2469,8 +2544,9 @@
 		},
 		"/master/jenis-pelatihan": {
 			"get": {
-				"tags": ["jenis-pelatihan-controller"],
-				"operationId": "index_27",
+				"tags": ["Master Data — Jenis Pelatihan"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_28",
 				"parameters": [
 					{
 						"name": "nama",
@@ -2533,7 +2609,8 @@
 				}
 			},
 			"post": {
-				"tags": ["jenis-pelatihan-controller"],
+				"tags": ["Master Data — Jenis Pelatihan"],
+				"summary": "Simpan data baru",
 				"operationId": "save_21",
 				"requestBody": {
 					"content": {
@@ -2561,8 +2638,9 @@
 		},
 		"/master/jenis-kitas": {
 			"get": {
-				"tags": ["jenis-kitas-controller"],
-				"operationId": "index_28",
+				"tags": ["Master Data — Jenis Kitas"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_29",
 				"parameters": [
 					{
 						"name": "nama",
@@ -2625,7 +2703,8 @@
 				}
 			},
 			"post": {
-				"tags": ["jenis-kitas-controller"],
+				"tags": ["Master Data — Jenis Kitas"],
+				"summary": "Simpan data baru",
 				"operationId": "save_22",
 				"requestBody": {
 					"content": {
@@ -2653,8 +2732,9 @@
 		},
 		"/master/jenis-keahlian": {
 			"get": {
-				"tags": ["jenis-keahlian-controller"],
-				"operationId": "index_29",
+				"tags": ["Master Data — Jenis Keahlian"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_30",
 				"parameters": [
 					{
 						"name": "nama",
@@ -2717,7 +2797,8 @@
 				}
 			},
 			"post": {
-				"tags": ["jenis-keahlian-controller"],
+				"tags": ["Master Data — Jenis Keahlian"],
+				"summary": "Simpan data baru",
 				"operationId": "save_23",
 				"requestBody": {
 					"content": {
@@ -2745,8 +2826,9 @@
 		},
 		"/master/jabatan": {
 			"get": {
-				"tags": ["jabatan-controller"],
-				"operationId": "index_30",
+				"tags": ["Master Data — Jabatan"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_31",
 				"parameters": [
 					{
 						"name": "kode",
@@ -2844,7 +2926,8 @@
 				}
 			},
 			"post": {
-				"tags": ["jabatan-controller"],
+				"tags": ["Master Data — Jabatan"],
+				"summary": "Simpan data baru",
 				"operationId": "save_24",
 				"requestBody": {
 					"content": {
@@ -2872,8 +2955,9 @@
 		},
 		"/master/hari-libur": {
 			"get": {
-				"tags": ["hari-libur-controller"],
-				"operationId": "index_31",
+				"tags": ["Master Data — Hari Libur"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_32",
 				"parameters": [
 					{
 						"name": "tahun",
@@ -2954,7 +3038,8 @@
 				}
 			},
 			"post": {
-				"tags": ["hari-libur-controller"],
+				"tags": ["Master Data — Hari Libur"],
+				"summary": "Simpan data baru",
 				"operationId": "save_25",
 				"requestBody": {
 					"content": {
@@ -2982,8 +3067,9 @@
 		},
 		"/master/grade": {
 			"get": {
-				"tags": ["grade-controller"],
-				"operationId": "index_32",
+				"tags": ["Master Data — Grade"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_33",
 				"parameters": [
 					{
 						"name": "levelId",
@@ -3056,7 +3142,8 @@
 				}
 			},
 			"post": {
-				"tags": ["grade-controller"],
+				"tags": ["Master Data — Grade"],
+				"summary": "Simpan data baru",
 				"operationId": "save_26",
 				"requestBody": {
 					"content": {
@@ -3084,8 +3171,9 @@
 		},
 		"/master/golongan": {
 			"get": {
-				"tags": ["golongan-controller"],
-				"operationId": "index_33",
+				"tags": ["Master Data — Golongan"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_34",
 				"parameters": [
 					{
 						"name": "golongan",
@@ -3156,7 +3244,8 @@
 				}
 			},
 			"post": {
-				"tags": ["golongan-controller"],
+				"tags": ["Master Data — Golongan"],
+				"summary": "Simpan data baru",
 				"operationId": "save_27",
 				"requestBody": {
 					"content": {
@@ -3184,8 +3273,9 @@
 		},
 		"/master/alasan-berhenti": {
 			"get": {
-				"tags": ["alasan-berhenti-controller"],
-				"operationId": "index_34",
+				"tags": ["Master Data — Alasan Berhenti"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_35",
 				"parameters": [
 					{
 						"name": "nama",
@@ -3248,7 +3338,8 @@
 				}
 			},
 			"post": {
-				"tags": ["alasan-berhenti-controller"],
+				"tags": ["Master Data — Alasan Berhenti"],
+				"summary": "Simpan data baru",
 				"operationId": "save_28",
 				"requestBody": {
 					"content": {
@@ -3276,7 +3367,8 @@
 		},
 		"/master/sanksi/{id}/jenis-sp": {
 			"patch": {
-				"tags": ["sanksi-controller"],
+				"tags": ["Master Data — Sanksi"],
+				"summary": "update jenis sp",
 				"operationId": "updateJenisSp",
 				"parameters": [
 					{
@@ -3315,8 +3407,9 @@
 		},
 		"/master/status-pegawai/list": {
 			"get": {
-				"tags": ["status-pegawai-controller"],
-				"operationId": "index_43",
+				"tags": ["Master Data — Status Pegawai"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_50",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3333,8 +3426,9 @@
 		},
 		"/master/status-kerja/list": {
 			"get": {
-				"tags": ["status-kerja-controller"],
-				"operationId": "index_44",
+				"tags": ["Master Data — Status Kerja"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_51",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3351,8 +3445,9 @@
 		},
 		"/master/sanksi/list": {
 			"get": {
-				"tags": ["sanksi-controller"],
-				"operationId": "list_10",
+				"tags": ["Master Data — Sanksi"],
+				"summary": "Daftar semua data",
+				"operationId": "list_11",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3369,7 +3464,8 @@
 		},
 		"/master/sanksi/jenis-sp/{id}": {
 			"get": {
-				"tags": ["sanksi-controller"],
+				"tags": ["Master Data — Sanksi"],
+				"summary": "find by jenis sp id",
 				"operationId": "findByJenisSpId",
 				"parameters": [
 					{
@@ -3398,8 +3494,9 @@
 		},
 		"/master/rumah-dinas/list": {
 			"get": {
-				"tags": ["rumah-dinas-controller"],
-				"operationId": "list_11",
+				"tags": ["Master Data — Rumah Dinas"],
+				"summary": "Daftar semua data",
+				"operationId": "list_12",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3416,8 +3513,9 @@
 		},
 		"/master/profesi/list": {
 			"get": {
-				"tags": ["profesi-controller"],
-				"operationId": "list_12",
+				"tags": ["Master Data — Profesi"],
+				"summary": "Daftar semua data",
+				"operationId": "list_13",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3434,7 +3532,8 @@
 		},
 		"/master/profesi/jabatan/{id}": {
 			"get": {
-				"tags": ["profesi-controller"],
+				"tags": ["Master Data — Profesi"],
+				"summary": "find by jabatan id",
 				"operationId": "findByJabatanId",
 				"parameters": [
 					{
@@ -3463,7 +3562,8 @@
 		},
 		"/master/organisasi/{id}/parent": {
 			"get": {
-				"tags": ["organisasi-controller"],
+				"tags": ["Master Data — Organisasi"],
+				"summary": "find by parent id",
 				"operationId": "findByParentId",
 				"parameters": [
 					{
@@ -3492,8 +3592,9 @@
 		},
 		"/master/organisasi/list": {
 			"get": {
-				"tags": ["organisasi-controller"],
-				"operationId": "list_13",
+				"tags": ["Master Data — Organisasi"],
+				"summary": "Daftar semua data",
+				"operationId": "list_14",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3510,8 +3611,9 @@
 		},
 		"/master/level/list": {
 			"get": {
-				"tags": ["level-controller"],
-				"operationId": "list_14",
+				"tags": ["Master Data — Level"],
+				"summary": "Daftar semua data",
+				"operationId": "list_15",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3528,8 +3630,9 @@
 		},
 		"/master/jenjang-pendidikan/list": {
 			"get": {
-				"tags": ["jenjang-pendidikan-controller"],
-				"operationId": "list_15",
+				"tags": ["Master Data — Jenjang Pendidikan"],
+				"summary": "Daftar semua data",
+				"operationId": "list_16",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3546,8 +3649,9 @@
 		},
 		"/master/jenis-sp/list": {
 			"get": {
-				"tags": ["jenis-sp-controller"],
-				"operationId": "list_16",
+				"tags": ["Master Data — Jenis Sp"],
+				"summary": "Daftar semua data",
+				"operationId": "list_17",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3564,8 +3668,9 @@
 		},
 		"/master/jenis-sk": {
 			"get": {
-				"tags": ["jenis-sk-controller"],
-				"operationId": "index_45",
+				"tags": ["Master Data — Jenis Sk"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_52",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3582,15 +3687,16 @@
 		},
 		"/master/jenis-pelatihan/list": {
 			"get": {
-				"tags": ["jenis-pelatihan-controller"],
-				"operationId": "list_17",
+				"tags": ["Master Data — Jenis Pelatihan"],
+				"summary": "Daftar semua data",
+				"operationId": "list_18",
 				"responses": {
 					"200": {
 						"description": "OK",
 						"content": {
 							"*/*": {
 								"schema": {
-									"$ref": "#/components/schemas/ListResultJenisPelatihanListResponse"
+									"$ref": "#/components/schemas/ListResultJenisPelatihanQuery"
 								}
 							}
 						}
@@ -3600,8 +3706,9 @@
 		},
 		"/master/jenis-mutasi": {
 			"get": {
-				"tags": ["jenis-mutasi-controller"],
-				"operationId": "index_46",
+				"tags": ["Master Data — Jenis Mutasi"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_53",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3618,8 +3725,9 @@
 		},
 		"/master/jenis-kontrak": {
 			"get": {
-				"tags": ["jenis-kontrak-controller"],
-				"operationId": "index_47",
+				"tags": ["Master Data — Jenis Kontrak"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_54",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3636,15 +3744,16 @@
 		},
 		"/master/jenis-kitas/list": {
 			"get": {
-				"tags": ["jenis-kitas-controller"],
-				"operationId": "list_18",
+				"tags": ["Master Data — Jenis Kitas"],
+				"summary": "Daftar semua data",
+				"operationId": "list_19",
 				"responses": {
 					"200": {
 						"description": "OK",
 						"content": {
 							"*/*": {
 								"schema": {
-									"$ref": "#/components/schemas/ListResultJenisKitasListResponse"
+									"$ref": "#/components/schemas/ListResultJenisKitasQuery"
 								}
 							}
 						}
@@ -3654,15 +3763,16 @@
 		},
 		"/master/jenis-keahlian/list": {
 			"get": {
-				"tags": ["jenis-keahlian-controller"],
-				"operationId": "list_19",
+				"tags": ["Master Data — Jenis Keahlian"],
+				"summary": "Daftar semua data",
+				"operationId": "list_20",
 				"responses": {
 					"200": {
 						"description": "OK",
 						"content": {
 							"*/*": {
 								"schema": {
-									"$ref": "#/components/schemas/ListResultJenisKeahlianListResponse"
+									"$ref": "#/components/schemas/ListResultJenisKeahlianQuery"
 								}
 							}
 						}
@@ -3672,7 +3782,8 @@
 		},
 		"/master/jabatan/{id}/parent": {
 			"get": {
-				"tags": ["jabatan-controller"],
+				"tags": ["Master Data — Jabatan"],
+				"summary": "find by parent id",
 				"operationId": "findByParentId_1",
 				"parameters": [
 					{
@@ -3701,7 +3812,8 @@
 		},
 		"/master/jabatan/organisasi/{id}": {
 			"get": {
-				"tags": ["jabatan-controller"],
+				"tags": ["Master Data — Jabatan"],
+				"summary": "find by organisasi id",
 				"operationId": "findByOrganisasiId",
 				"parameters": [
 					{
@@ -3730,8 +3842,9 @@
 		},
 		"/master/jabatan/list": {
 			"get": {
-				"tags": ["jabatan-controller"],
-				"operationId": "list_20",
+				"tags": ["Master Data — Jabatan"],
+				"summary": "Daftar semua data",
+				"operationId": "list_21",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3748,8 +3861,9 @@
 		},
 		"/master/hari-libur/list": {
 			"get": {
-				"tags": ["hari-libur-controller"],
-				"operationId": "list_21",
+				"tags": ["Master Data — Hari Libur"],
+				"summary": "Daftar semua data",
+				"operationId": "list_22",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3766,8 +3880,9 @@
 		},
 		"/master/grade/list": {
 			"get": {
-				"tags": ["grade-controller"],
-				"operationId": "list_22",
+				"tags": ["Master Data — Grade"],
+				"summary": "Daftar semua data",
+				"operationId": "list_23",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -3784,7 +3899,8 @@
 		},
 		"/master/grade/level/{id}": {
 			"get": {
-				"tags": ["grade-controller"],
+				"tags": ["Master Data — Grade"],
+				"summary": "find by level id",
 				"operationId": "findByLevelId",
 				"parameters": [
 					{
@@ -3813,15 +3929,16 @@
 		},
 		"/master/golongan/list": {
 			"get": {
-				"tags": ["golongan-controller"],
-				"operationId": "list_23",
+				"tags": ["Master Data — Golongan"],
+				"summary": "Daftar semua data",
+				"operationId": "list_24",
 				"responses": {
 					"200": {
 						"description": "OK",
 						"content": {
 							"*/*": {
 								"schema": {
-									"$ref": "#/components/schemas/ListResultGolonganListResponse"
+									"$ref": "#/components/schemas/ListResultGolonganQuery"
 								}
 							}
 						}
@@ -3831,8 +3948,9 @@
 		},
 		"/master/alasan-berhenti/list": {
 			"get": {
-				"tags": ["alasan-berhenti-controller"],
-				"operationId": "list_24",
+				"tags": ["Master Data — Alasan Berhenti"],
+				"summary": "Daftar semua data",
+				"operationId": "list_25",
 				"responses": {
 					"200": {
 						"description": "OK",
@@ -4035,21 +4153,6 @@
 						"type": "string"
 					},
 					"nama": {
-						"type": "string"
-					}
-				}
-			},
-			"GolonganListResponse": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "integer",
-						"format": "int64"
-					},
-					"golongan": {
-						"type": "string"
-					},
-					"pangkat": {
 						"type": "string"
 					}
 				}
@@ -4322,18 +4425,6 @@
 					}
 				}
 			},
-			"JenisKeahlianListResponse": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "integer",
-						"format": "int64"
-					},
-					"nama": {
-						"type": "string"
-					}
-				}
-			},
 			"JenisKeahlianPostRequest": {
 				"type": "object",
 				"properties": {
@@ -4356,18 +4447,6 @@
 					}
 				}
 			},
-			"JenisKitasListResponse": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "integer",
-						"format": "int64"
-					},
-					"nama": {
-						"type": "string"
-					}
-				}
-			},
 			"JenisKitasPostRequest": {
 				"type": "object",
 				"properties": {
@@ -4379,18 +4458,6 @@
 				"required": ["nama"]
 			},
 			"JenisKitasQuery": {
-				"type": "object",
-				"properties": {
-					"id": {
-						"type": "integer",
-						"format": "int64"
-					},
-					"nama": {
-						"type": "string"
-					}
-				}
-			},
-			"JenisPelatihanListResponse": {
 				"type": "object",
 				"properties": {
 					"id": {
@@ -4796,7 +4863,7 @@
 					}
 				}
 			},
-			"ListResultGolonganListResponse": {
+			"ListResultGolonganQuery": {
 				"type": "object",
 				"properties": {
 					"status": {
@@ -4884,7 +4951,7 @@
 					"data": {
 						"type": "array",
 						"items": {
-							"$ref": "#/components/schemas/GolonganListResponse"
+							"$ref": "#/components/schemas/GolonganQuery"
 						}
 					},
 					"timestamp": {
@@ -5378,7 +5445,7 @@
 					}
 				}
 			},
-			"ListResultJenisKeahlianListResponse": {
+			"ListResultJenisKeahlianQuery": {
 				"type": "object",
 				"properties": {
 					"status": {
@@ -5466,7 +5533,7 @@
 					"data": {
 						"type": "array",
 						"items": {
-							"$ref": "#/components/schemas/JenisKeahlianListResponse"
+							"$ref": "#/components/schemas/JenisKeahlianQuery"
 						}
 					},
 					"timestamp": {
@@ -5475,7 +5542,7 @@
 					}
 				}
 			},
-			"ListResultJenisKitasListResponse": {
+			"ListResultJenisKitasQuery": {
 				"type": "object",
 				"properties": {
 					"status": {
@@ -5563,7 +5630,7 @@
 					"data": {
 						"type": "array",
 						"items": {
-							"$ref": "#/components/schemas/JenisKitasListResponse"
+							"$ref": "#/components/schemas/JenisKitasQuery"
 						}
 					},
 					"timestamp": {
@@ -5572,7 +5639,7 @@
 					}
 				}
 			},
-			"ListResultJenisPelatihanListResponse": {
+			"ListResultJenisPelatihanQuery": {
 				"type": "object",
 				"properties": {
 					"status": {
@@ -5660,7 +5727,7 @@
 					"data": {
 						"type": "array",
 						"items": {
-							"$ref": "#/components/schemas/JenisPelatihanListResponse"
+							"$ref": "#/components/schemas/JenisPelatihanQuery"
 						}
 					},
 					"timestamp": {
@@ -6648,6 +6715,9 @@
 					},
 					"nama": {
 						"type": "string"
+					},
+					"group": {
+						"type": "string"
 					}
 				}
 			},
@@ -6673,7 +6743,9 @@
 				"type": "object",
 				"properties": {
 					"kode": {
-						"type": "string"
+						"type": "string",
+						"maxLength": 64,
+						"minLength": 0
 					},
 					"parentId": {
 						"type": "integer",
@@ -6692,15 +6764,21 @@
 					},
 					"category": {
 						"type": "string"
+					},
+					"group": {
+						"type": "string",
+						"minLength": 1
 					}
 				},
-				"required": ["nama"]
+				"required": ["group", "kode", "nama"]
 			},
 			"OrganisasiPutRequest": {
 				"type": "object",
 				"properties": {
 					"kode": {
-						"type": "string"
+						"type": "string",
+						"maxLength": 64,
+						"minLength": 0
 					},
 					"parentId": {
 						"type": "integer",
@@ -6719,9 +6797,13 @@
 					},
 					"category": {
 						"type": "string"
+					},
+					"group": {
+						"type": "string",
+						"minLength": 1
 					}
 				},
-				"required": ["nama"]
+				"required": ["group", "kode", "nama"]
 			},
 			"OrganisasiQuery": {
 				"type": "object",
@@ -6744,6 +6826,9 @@
 						"type": "string"
 					},
 					"category": {
+						"type": "string"
+					},
+					"group": {
 						"type": "string"
 					},
 					"parent": {

@@ -228,25 +228,18 @@ Choosing a parent for a tree entity reuses the **same Combobox** as everywhere e
 ### Delete UX — reusable `<ConfirmDeleteDialog>`, type `HAPUS`, structured 409
 Deletes are guarded by a single **reusable, entity-agnostic** `<ConfirmDeleteDialog>` (an AlertDialog) used identically by every CRUD entity. It takes `title` / `itemLabel` / `onConfirm` and requires the user to type the **constant word `HAPUS`** (not the row's name, so it generalizes without knowing the entity) to enable the Hapus button. **No optimistic removal** — the row is removed only after the backend returns 200. On a **409 (referenced by other entities)** the dialog **stays open** and shows an inline red message explaining *why* — e.g. "Tidak bisa dihapus: dipakai oleh 4 Grade" — using the backend's reason where available, never a generic toast. Success → dialog closes, success toast, table refetch.
 
-### RBAC — Appwrite Labels + central per-entity×per-action permission map
-Authorization is **role-based**, but roles are defined by the user *later* — release 1 builds the **mechanism**, not a hardcoded role list. The FE never hardcodes `"admin"`; it reads roles from the session and checks a central map.
+### RBAC — Permission-Only Guard via `GET /account/me` (ADR-0050 / BE ADR-0063)
+Authorization is **strictly permission-based** (`Permission-Only`). Roles (`ADMIN`, `HRD`, `USER`, `SYSTEM`) are backend shortcut templates only — **never** used for gating or bypasses in the FE (even `ADMIN` with empty permissions is denied).
 
-- **Role source — Appwrite Labels.** A user's roles = their Appwrite `labels` array (e.g. `["hr","viewer"]`), which arrives **free inside `account.get()`** (already called by the DAL) — zero extra network. The user assigns labels per-user via the Appwrite console/API. Read behind a single helper `getRoles(session)` so the source can later swap to Teams without touching callers.
-- **Permission map — per-entity × per-action.** One central file (e.g. `lib/auth/permissions.ts`) maps `role → entity → action[]`, where action ∈ `view | create | update | delete`. A `*` entity key is the per-role default. Example:
-  ```
-  PERMISSIONS = {
-    hr:     { golongan: ['view','create','update','delete'], organisasi: ['view'], /* ... */ },
-    viewer: { '*': ['view'] },
-  }
-  ```
-- **Single check API.** Everything calls `can(roles, action, entity)` — never `role === 'admin'`. This one signature is fixed from day one so the map can grow finer without changing call sites.
-- **Enforcement (defense in depth).** UI: **unmount** (do NOT render — not CSS-hide/disable) Tambah/Edit/Hapus when `!can(...)`. Page/render: DAL calls `forbidden()` (→ `forbidden.tsx`) when a role lacks `view` on an entity. Data: `proxy.ts` is the hard gate — a request the role can't perform is rejected server-side, so an absent button is convenience, not the security boundary.
-- **UI enforcement rule (locked) — unmount, don't disable.** Unauthorized actions are **never rendered** (component returns `null`), not shown greyed-out or via `display:none`. Rationale: (1) cleanest for elderly — UI shows only what the user can actually do, zero disabled-grey clutter (disabled buttons are low-contrast, against `### Accessibility & contrast`); (2) lighter — the element, its handlers, and its state never enter the React tree, so idle cost is zero; (3) can't be "un-hidden" via inspect-element like a CSS-hidden node.
-  - **Tambah** not rendered when `!can(create)`. The row **Aksi column** is not rendered at all when the role has neither `update` nor `delete`; when it has only one, only that icon renders.
-  - **Row-click-to-Edit** (per `### List-screen anatomy`) is disabled when `!can(update)` — the row stays readable but non-interactive.
-  - An entity the role can't `view` **does not appear in the sidebar** at all (per `### App shell`) — not rendered as a sub-item; and a module group with no view-able entity is not rendered at all. Not shown-then-forbidden; DAL `forbidden()` is only the safety net for a directly-typed URL.
-  - Applied consistently across all entities via one small render helper `<Can action entity>…</Can>` that renders `null` when the check fails.
-- **Release 1 seeds no real roles** — the map ships with a sane default (e.g. a write role + a read-only `viewer` via `*`), and the user fills in the actual per-label matrix. Managing roles through a UI is deferred to the `sistem` module.
+- **Permission source — `GET /account/me`:** The server DAL (`getAccountSession()`) fetches `permissions: string[]` and `roles: string[]` from `${BACKEND_URL}/account/me` and passes them into `AuthProvider` (`useAuth()`).
+  - **Canonical format:** **Underscore** (`{DOMAIN}_{ACTION}`, e.g. `MASTER_WRITE`, `PEGAWAI_READ`, `SYSTEM_MANAGE_USER`) — 20 official constants in `src/lib/auth/permissions.ts` matching BE `AppPermission` enum 1:1. Zero colons (`:`), zero hardcoded Role → Permission matrices.
+  - **`roles` is display-only:** Used only for informational role badges on Beranda/Profil, never passed to `hasPermission()` or sidebar gates.
+- **Single check API:** Everything calls `hasPermission(permissions, PERMISSION.X)` (`perms.includes(p)`). No role fallback, no `ADMIN` shortcut.
+- **Self-service (login + ownership only):** Personal features (`/kepegawaian/dashboard`, `/cuti/pengajuan`, `/profil` self) require only `verifySession()` (login) + BE ownership checks, with no special permission gate.
+- **Enforcement (defense in depth):**
+  - **Server `page.tsx`:** Every protected route calls `verifySession()` + `getAccountSession()` and invokes `forbidden()` when `hasPermission()` fails.
+  - **Sidebar (`app-shell.tsx`):** Every protected nav item declares a `Permission` gate (or array of `Permission`s); items the user lacks are omitted, and empty module groups are omitted completely.
+  - **UI enforcement rule (locked) — unmount, don't disable:** Unauthorized actions (Tambah/Edit/Hapus/Proses/Approve) are **never rendered** (return `null`), not greyed-out or hidden via CSS. Row-click-to-Edit is disabled when the user lacks the write permission, and the Aksi column is omitted when the user lacks all row actions. Backend remains the hard security boundary (`401`/`403`/`404`).
 
 ### App shell — single-tier sidebar (collapsible-to-icon; modules as collapsible groups, entities as sub-items)
 The dashboard frame is a **single-tier collapsible-to-icon left sidebar** — the shadcn **sidebar-07** pattern on Base UI. It **replaces** the earlier two-tier sidebar-09 (rationale for the reversal: [ADR 0005](docs/adr/0005-sidebar-07-collapsible.md)). Install via `npx shadcn add sidebar` (Base UI) — **do not hand-write it**; that install also pulls in the `collapsible` + `tooltip` primitives. Full detail in [`docs/design/app-shell.md`](docs/design/app-shell.md) §6.

@@ -8,7 +8,7 @@
  * Endpoint : DELETE /profil/keluarga/lampiran/{id}, DELETE /profil/keluarga/{id}, GET /profil/keluarga, GET /profil/keluarga/lampiran/{id}, GET /profil/keluarga/lampiran/{id}/file, GET /profil/keluarga/{id}, GET /profil/keluarga/{id}/lampiran, POST /profil/keluarga, POST /profil/keluarga/lampiran, PUT /profil/keluarga/{id}
  */
 
-import type { Envelope, JenjangPendidikanResponse, LampiranRow, Page, PageEnvelope, PageQuery } from "../_shared";
+import type { PageQuery } from "../_shared";
 
 export interface KeluargaSearchParams extends PageQuery {
 	biodataId: string; // minLength 1
@@ -17,40 +17,6 @@ export interface KeluargaSearchParams extends PageQuery {
 	isDeleted?: boolean;
 }
 
-export interface ProfilKeluargaQuery {
-	id?: number; // int64
-	biodataId?: string;
-	biodataNik?: string;
-	biodataNama?: string;
-	nik?: string;
-	nama?: string;
-	jenisKelamin?: string;
-	agama?: string;
-	hubunganKeluarga?: string;
-	tempatLahir?: string;
-	tanggalLahir?: string; // date
-	tanggungan?: boolean;
-	pendidikanId?: number; // int64
-	jenjangPendidikan?: JenjangPendidikanResponse;
-	statusPendidikan?: string;
-	statusKawin?: boolean;
-	notes?: string;
-	version?: number; // int32
-	isDeleted?: boolean;
-	changedStatus?: boolean;
-}
-
-export interface ProfilKeluargaDetail {
-	query?: ProfilKeluargaQuery;
-	lampiran?: LampiranRow[];
-}
-
-export type SingleResultProfilKeluargaDetail = Envelope<ProfilKeluargaDetail>;
-
-export type PageProfilKeluargaQuery = Page<ProfilKeluargaQuery>;
-
-export type PageResultPageProfilKeluargaQuery = PageEnvelope<ProfilKeluargaQuery>;
-
 export type {
 	DeletedResult,
 	JenjangPendidikanResponse,
@@ -58,10 +24,15 @@ export type {
 	LampiranRow,
 	ListResultLampiranProfilQuery,
 	PageableObject,
+	PageProfilKeluargaQuery,
+	PageResultPageProfilKeluargaQuery,
+	ProfilKeluargaDetail,
 	ProfilKeluargaLampiranPostRequest,
 	ProfilKeluargaPostRequest,
 	ProfilKeluargaPutRequest,
+	ProfilKeluargaQuery,
 	SavedResultLong,
 	SingleResultLampiranProfilQuery,
+	SingleResultProfilKeluargaDetail,
 	SortObject,
 } from "../_shared";

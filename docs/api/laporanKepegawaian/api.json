@@ -3,12 +3,27 @@
 	"info": {
 		"title": "Kepegawaian Rest API",
 		"description": "Need JWT Token for execute this API",
-		"contact": { "name": "Kent-Os", "email": "kentoes.pdam@gmail.com" },
-		"license": { "name": "License of API", "url": "API license URL" },
+		"contact": {
+			"name": "Kent-Os",
+			"email": "kentoes.pdam@gmail.com"
+		},
+		"license": {
+			"name": "License of API",
+			"url": "API license URL"
+		},
 		"version": "1.0.0"
 	},
-	"servers": [{ "url": "http://192.168.1.211:8080", "description": "Generated server url" }],
-	"security": [{ "BearerAuthentication": [] }],
+	"servers": [
+		{
+			"url": "http://192.168.1.211:8080",
+			"description": "Generated server url"
+		}
+	],
+	"security": [
+		{
+			"BearerAuthentication": []
+		}
+	],
 	"paths": {
 		"/laporan/kepegawaian/mutasi/export/{from_date}/{to_date}": {
 			"post": {
@@ -16,8 +31,24 @@
 				"summary": "Async export mutasi excel (Claim Order)",
 				"operationId": "exportMutasi",
 				"parameters": [
-					{ "name": "from_date", "in": "path", "required": true, "schema": { "type": "string", "format": "date" } },
-					{ "name": "to_date", "in": "path", "required": true, "schema": { "type": "string", "format": "date" } },
+					{
+						"name": "from_date",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "date"
+						}
+					},
+					{
+						"name": "to_date",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "date"
+						}
+					},
 					{
 						"name": "jenis_mutasi",
 						"in": "query",
@@ -39,7 +70,13 @@
 				"responses": {
 					"200": {
 						"description": "OK",
-						"content": { "*/*": { "schema": { "$ref": "#/components/schemas/SingleResultReportJobResponse" } } }
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultReportJobResponse"
+								}
+							}
+						}
 					}
 				}
 			}
@@ -52,7 +89,13 @@
 				"responses": {
 					"200": {
 						"description": "OK",
-						"content": { "*/*": { "schema": { "$ref": "#/components/schemas/SingleResultReportJobResponse" } } }
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultReportJobResponse"
+								}
+							}
+						}
 					}
 				}
 			}
@@ -65,7 +108,13 @@
 				"responses": {
 					"200": {
 						"description": "OK",
-						"content": { "*/*": { "schema": { "$ref": "#/components/schemas/SingleResultReportJobResponse" } } }
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultReportJobResponse"
+								}
+							}
+						}
 					}
 				}
 			}
@@ -79,7 +128,11 @@
 					"200": {
 						"description": "OK",
 						"content": {
-							"*/*": { "schema": { "$ref": "#/components/schemas/SingleResultStatistikUmurCombinedResponse" } }
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultStatistikUmurCombinedResponse"
+								}
+							}
 						}
 					}
 				}
@@ -94,7 +147,11 @@
 					"200": {
 						"description": "OK",
 						"content": {
-							"*/*": { "schema": { "$ref": "#/components/schemas/SingleResultListStatistikStatusPegawaiResponse" } }
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultListStatistikStatusPegawaiResponse"
+								}
+							}
 						}
 					}
 				}
@@ -106,14 +163,34 @@
 				"summary": "lap statistik pendidikan2",
 				"operationId": "lapStatistikPendidikan2",
 				"parameters": [
-					{ "name": "tahun", "in": "path", "required": true, "schema": { "type": "integer", "format": "int32" } },
-					{ "name": "bulan", "in": "path", "required": true, "schema": { "type": "integer", "format": "int32" } }
+					{
+						"name": "tahun",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer",
+							"format": "int32"
+						}
+					},
+					{
+						"name": "bulan",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer",
+							"format": "int32"
+						}
+					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK",
 						"content": {
-							"*/*": { "schema": { "$ref": "#/components/schemas/SingleResultListStatistikPendidikan2Response" } }
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultListStatistikPendidikan2Response"
+								}
+							}
 						}
 					}
 				}
@@ -125,10 +202,37 @@
 				"summary": "lap statistik pendidikan2 excel",
 				"operationId": "lapStatistikPendidikan2Excel",
 				"parameters": [
-					{ "name": "tahun", "in": "path", "required": true, "schema": { "type": "integer", "format": "int32" } },
-					{ "name": "bulan", "in": "path", "required": true, "schema": { "type": "integer", "format": "int32" } }
+					{
+						"name": "tahun",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer",
+							"format": "int32"
+						}
+					},
+					{
+						"name": "bulan",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "integer",
+							"format": "int32"
+						}
+					}
 				],
-				"responses": { "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "object" } } } } }
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"type": "object"
+								}
+							}
+						}
+					}
+				}
 			}
 		},
 		"/laporan/kepegawaian/statistik/pendidikan1": {
@@ -140,7 +244,11 @@
 					"200": {
 						"description": "OK",
 						"content": {
-							"*/*": { "schema": { "$ref": "#/components/schemas/SingleResultListStatistikPendidikan1Response" } }
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultListStatistikPendidikan1Response"
+								}
+							}
 						}
 					}
 				}
@@ -155,7 +263,11 @@
 					"200": {
 						"description": "OK",
 						"content": {
-							"*/*": { "schema": { "$ref": "#/components/schemas/SingleResultListStatistikJenisKelaminResponse" } }
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultListStatistikJenisKelaminResponse"
+								}
+							}
 						}
 					}
 				}
@@ -170,7 +282,11 @@
 					"200": {
 						"description": "OK",
 						"content": {
-							"*/*": { "schema": { "$ref": "#/components/schemas/SingleResultListStatistikGolonganResponse" } }
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultListStatistikGolonganResponse"
+								}
+							}
 						}
 					}
 				}
@@ -185,7 +301,11 @@
 					"200": {
 						"description": "OK",
 						"content": {
-							"*/*": { "schema": { "$ref": "#/components/schemas/SingleResultListStatistikGelarResponse" } }
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultListStatistikGelarResponse"
+								}
+							}
 						}
 					}
 				}
@@ -200,7 +320,11 @@
 					"200": {
 						"description": "OK",
 						"content": {
-							"*/*": { "schema": { "$ref": "#/components/schemas/SingleResultListStatistikAgamaResponse" } }
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultListStatistikAgamaResponse"
+								}
+							}
 						}
 					}
 				}
@@ -217,7 +341,10 @@
 						"in": "query",
 						"description": "Maksimal level jabatan (opsional, default null/seluruh level hingga staf)",
 						"required": false,
-						"schema": { "type": "integer", "format": "int32" },
+						"schema": {
+							"type": "integer",
+							"format": "int32"
+						},
 						"example": 7
 					},
 					{
@@ -225,14 +352,23 @@
 						"in": "query",
 						"description": "Format output: 'flat' (d3-org-chart) atau 'tree'",
 						"required": false,
-						"schema": { "type": "string", "default": "flat" },
+						"schema": {
+							"type": "string",
+							"default": "flat"
+						},
 						"example": "flat"
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK",
-						"content": { "*/*": { "schema": { "$ref": "#/components/schemas/ListResultSoResponse" } } }
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/ListResultSoResponse"
+								}
+							}
+						}
 					}
 				}
 			}
@@ -243,8 +379,24 @@
 				"summary": "lap mutasi",
 				"operationId": "lapMutasi",
 				"parameters": [
-					{ "name": "from_date", "in": "path", "required": true, "schema": { "type": "string", "format": "date" } },
-					{ "name": "to_date", "in": "path", "required": true, "schema": { "type": "string", "format": "date" } },
+					{
+						"name": "from_date",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "date"
+						}
+					},
+					{
+						"name": "to_date",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "date"
+						}
+					},
 					{
 						"name": "jenis_mutasi",
 						"in": "query",
@@ -266,7 +418,13 @@
 				"responses": {
 					"200": {
 						"description": "OK",
-						"content": { "*/*": { "schema": { "$ref": "#/components/schemas/SingleResultListMutasiResponse" } } }
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultListMutasiResponse"
+								}
+							}
+						}
 					}
 				}
 			}
@@ -277,8 +435,24 @@
 				"summary": "lap mutasi excel",
 				"operationId": "lapMutasiExcel",
 				"parameters": [
-					{ "name": "from_date", "in": "path", "required": true, "schema": { "type": "string", "format": "date" } },
-					{ "name": "to_date", "in": "path", "required": true, "schema": { "type": "string", "format": "date" } },
+					{
+						"name": "from_date",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "date"
+						}
+					},
+					{
+						"name": "to_date",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string",
+							"format": "date"
+						}
+					},
 					{
 						"name": "jenis_mutasi",
 						"in": "query",
@@ -297,7 +471,18 @@
 						}
 					}
 				],
-				"responses": { "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "object" } } } } }
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"type": "object"
+								}
+							}
+						}
+					}
+				}
 			}
 		},
 		"/laporan/kepegawaian/lepas_tanggungan_anak": {
@@ -310,13 +495,23 @@
 						"name": "filter",
 						"in": "query",
 						"required": false,
-						"schema": { "type": "string", "default": "BULAN_INI", "enum": ["BULAN_INI", "GTE_1", "GTE_2"] }
+						"schema": {
+							"type": "string",
+							"default": "BULAN_INI",
+							"enum": ["BULAN_INI", "GTE_1", "GTE_2"]
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK",
-						"content": { "*/*": { "schema": { "$ref": "#/components/schemas/SingleResultListLtaResponse" } } }
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultListLtaResponse"
+								}
+							}
+						}
 					}
 				}
 			}
@@ -331,10 +526,25 @@
 						"name": "filter",
 						"in": "query",
 						"required": false,
-						"schema": { "type": "string", "default": "BULAN_INI", "enum": ["BULAN_INI", "GTE_1", "GTE_2"] }
+						"schema": {
+							"type": "string",
+							"default": "BULAN_INI",
+							"enum": ["BULAN_INI", "GTE_1", "GTE_2"]
+						}
 					}
 				],
-				"responses": { "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "object" } } } } }
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"type": "object"
+								}
+							}
+						}
+					}
+				}
 			}
 		},
 		"/laporan/kepegawaian/lepas_tanggungan_anak/count": {
@@ -347,13 +557,23 @@
 						"name": "filter",
 						"in": "query",
 						"required": false,
-						"schema": { "type": "string", "default": "BULAN_INI", "enum": ["BULAN_INI", "GTE_1", "GTE_2"] }
+						"schema": {
+							"type": "string",
+							"default": "BULAN_INI",
+							"enum": ["BULAN_INI", "GTE_1", "GTE_2"]
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK",
-						"content": { "*/*": { "schema": { "$ref": "#/components/schemas/SingleResultLtaCountResponse" } } }
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultLtaCountResponse"
+								}
+							}
+						}
 					}
 				}
 			}
@@ -378,7 +598,13 @@
 				"responses": {
 					"200": {
 						"description": "OK",
-						"content": { "*/*": { "schema": { "$ref": "#/components/schemas/SingleResultListKontrakResponse" } } }
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultListKontrakResponse"
+								}
+							}
+						}
 					}
 				}
 			}
@@ -400,7 +626,18 @@
 						}
 					}
 				],
-				"responses": { "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "object" } } } } }
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"type": "object"
+								}
+							}
+						}
+					}
+				}
 			}
 		},
 		"/laporan/kepegawaian/kenaikan_berkala": {
@@ -413,20 +650,31 @@
 						"name": "filter",
 						"in": "query",
 						"required": false,
-						"schema": { "type": "string", "default": "BULAN_INI", "enum": ["BULAN_INI", "GTE_1", "GTE_2", "TAHUN_INI"] }
+						"schema": {
+							"type": "string",
+							"default": "BULAN_INI",
+							"enum": ["BULAN_INI", "GTE_1", "GTE_2", "TAHUN_INI"]
+						}
 					},
 					{
 						"name": "jenisSk",
 						"in": "query",
 						"required": true,
-						"schema": { "type": "string", "enum": ["SK_KENAIKAN_PANGKAT_GOLONGAN", "SK_KENAIKAN_GAJI_BERKALA"] }
+						"schema": {
+							"type": "string",
+							"enum": ["SK_KENAIKAN_PANGKAT_GOLONGAN", "SK_KENAIKAN_GAJI_BERKALA"]
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK",
 						"content": {
-							"*/*": { "schema": { "$ref": "#/components/schemas/SingleResultListKenaikanBerkalaResponse" } }
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultListKenaikanBerkalaResponse"
+								}
+							}
 						}
 					}
 				}
@@ -442,16 +690,34 @@
 						"name": "filter",
 						"in": "query",
 						"required": false,
-						"schema": { "type": "string", "default": "BULAN_INI", "enum": ["BULAN_INI", "GTE_1", "GTE_2", "TAHUN_INI"] }
+						"schema": {
+							"type": "string",
+							"default": "BULAN_INI",
+							"enum": ["BULAN_INI", "GTE_1", "GTE_2", "TAHUN_INI"]
+						}
 					},
 					{
 						"name": "jenisSk",
 						"in": "query",
 						"required": true,
-						"schema": { "type": "string", "enum": ["SK_KENAIKAN_PANGKAT_GOLONGAN", "SK_KENAIKAN_GAJI_BERKALA"] }
+						"schema": {
+							"type": "string",
+							"enum": ["SK_KENAIKAN_PANGKAT_GOLONGAN", "SK_KENAIKAN_GAJI_BERKALA"]
+						}
 					}
 				],
-				"responses": { "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "object" } } } } }
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"type": "object"
+								}
+							}
+						}
+					}
+				}
 			}
 		},
 		"/laporan/kepegawaian/kenaikan_berkala/count": {
@@ -464,19 +730,32 @@
 						"name": "filter",
 						"in": "query",
 						"required": false,
-						"schema": { "type": "string", "default": "BULAN_INI", "enum": ["BULAN_INI", "GTE_1", "GTE_2", "TAHUN_INI"] }
+						"schema": {
+							"type": "string",
+							"default": "BULAN_INI",
+							"enum": ["BULAN_INI", "GTE_1", "GTE_2", "TAHUN_INI"]
+						}
 					},
 					{
 						"name": "jenisSk",
 						"in": "query",
 						"required": true,
-						"schema": { "type": "string", "enum": ["SK_KENAIKAN_PANGKAT_GOLONGAN", "SK_KENAIKAN_GAJI_BERKALA"] }
+						"schema": {
+							"type": "string",
+							"enum": ["SK_KENAIKAN_PANGKAT_GOLONGAN", "SK_KENAIKAN_GAJI_BERKALA"]
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK",
-						"content": { "*/*": { "schema": { "$ref": "#/components/schemas/SingleResultLong" } } }
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultLong"
+								}
+							}
+						}
 					}
 				}
 			}
@@ -486,11 +765,26 @@
 				"tags": ["Laporan — Report Jobs (Claim Order)"],
 				"summary": "Get report job status",
 				"operationId": "getJobStatus",
-				"parameters": [{ "name": "jobId", "in": "path", "required": true, "schema": { "type": "string" } }],
+				"parameters": [
+					{
+						"name": "jobId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"description": "OK",
-						"content": { "*/*": { "schema": { "$ref": "#/components/schemas/SingleResultReportJobResponse" } } }
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultReportJobResponse"
+								}
+							}
+						}
 					}
 				}
 			}
@@ -500,9 +794,28 @@
 				"tags": ["Laporan — Report Jobs (Claim Order)"],
 				"summary": "Download completed report file",
 				"operationId": "downloadJobFile",
-				"parameters": [{ "name": "jobId", "in": "path", "required": true, "schema": { "type": "string" } }],
+				"parameters": [
+					{
+						"name": "jobId",
+						"in": "path",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
-					"200": { "description": "OK", "content": { "*/*": { "schema": { "type": "string", "format": "binary" } } } }
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"type": "string",
+									"format": "binary"
+								}
+							}
+						}
+					}
 				}
 			}
 		},
@@ -514,7 +827,13 @@
 				"responses": {
 					"200": {
 						"description": "OK",
-						"content": { "*/*": { "schema": { "$ref": "#/components/schemas/SingleResultListDukResponse" } } }
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultListDukResponse"
+								}
+							}
+						}
 					}
 				}
 			}
@@ -524,7 +843,18 @@
 				"tags": ["Laporan — Laporan Duk"],
 				"summary": "lap duk excel",
 				"operationId": "lapDukExcel",
-				"responses": { "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "object" } } } } }
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"type": "object"
+								}
+							}
+						}
+					}
+				}
 			}
 		},
 		"/laporan/kepegawaian/dnp": {
@@ -535,7 +865,13 @@
 				"responses": {
 					"200": {
 						"description": "OK",
-						"content": { "*/*": { "schema": { "$ref": "#/components/schemas/SingleResultListDnpResponse" } } }
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultListDnpResponse"
+								}
+							}
+						}
 					}
 				}
 			}
@@ -545,7 +881,18 @@
 				"tags": ["Laporan — Laporan Dnp"],
 				"summary": "lap dnp excel",
 				"operationId": "lapDnpExcel",
-				"responses": { "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "object" } } } } }
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"type": "object"
+								}
+							}
+						}
+					}
+				}
 			}
 		},
 		"/laporan/kepegawaian/daftar_pensiun": {
@@ -558,13 +905,23 @@
 						"name": "filter",
 						"in": "query",
 						"required": false,
-						"schema": { "type": "string", "default": "BULAN_INI", "enum": ["BULAN_INI", "GTE_1", "GTE_2"] }
+						"schema": {
+							"type": "string",
+							"default": "BULAN_INI",
+							"enum": ["BULAN_INI", "GTE_1", "GTE_2"]
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK",
-						"content": { "*/*": { "schema": { "$ref": "#/components/schemas/SingleResultListDaftarPensiunResponse" } } }
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultListDaftarPensiunResponse"
+								}
+							}
+						}
 					}
 				}
 			}
@@ -579,10 +936,25 @@
 						"name": "filter",
 						"in": "query",
 						"required": false,
-						"schema": { "type": "string", "default": "BULAN_INI", "enum": ["BULAN_INI", "GTE_1", "GTE_2"] }
+						"schema": {
+							"type": "string",
+							"default": "BULAN_INI",
+							"enum": ["BULAN_INI", "GTE_1", "GTE_2"]
+						}
 					}
 				],
-				"responses": { "200": { "description": "OK", "content": { "*/*": { "schema": { "type": "object" } } } } }
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"type": "object"
+								}
+							}
+						}
+					}
+				}
 			}
 		},
 		"/laporan/kepegawaian/daftar_pensiun/count": {
@@ -595,14 +967,22 @@
 						"name": "filter",
 						"in": "query",
 						"required": false,
-						"schema": { "type": "string", "default": "BULAN_INI", "enum": ["BULAN_INI", "GTE_1", "GTE_2"] }
+						"schema": {
+							"type": "string",
+							"default": "BULAN_INI",
+							"enum": ["BULAN_INI", "GTE_1", "GTE_2"]
+						}
 					}
 				],
 				"responses": {
 					"200": {
 						"description": "OK",
 						"content": {
-							"*/*": { "schema": { "$ref": "#/components/schemas/SingleResultDaftarPensiunCountResponse" } }
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultDaftarPensiunCountResponse"
+								}
+							}
 						}
 					}
 				}
@@ -611,832 +991,343 @@
 	},
 	"components": {
 		"schemas": {
-			"ReportJobResponse": {
+			"DaftarPensiunCountResponse": {
 				"type": "object",
 				"properties": {
-					"jobId": { "type": "string" },
-					"status": { "type": "string", "enum": ["PENDING", "PROCESSING", "COMPLETED", "FAILED"] },
-					"downloadUrl": { "type": "string" },
-					"createdAt": { "type": "string", "format": "date-time" },
-					"completedAt": { "type": "string", "format": "date-time" },
-					"errorMessage": { "type": "string" }
+					"count": {
+						"type": "integer",
+						"format": "int64"
+					}
 				}
 			},
-			"SingleResultReportJobResponse": {
+			"DaftarPensiunResponse": {
 				"type": "object",
 				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
-						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
+					"id": {
+						"type": "integer",
+						"format": "int64"
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "$ref": "#/components/schemas/ReportJobResponse" },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"SingleResultStatistikUmurCombinedResponse": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
-						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
+					"nama": {
+						"type": "string"
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "$ref": "#/components/schemas/StatistikUmurCombinedResponse" },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"StatistikUmurCombinedResponse": {
-				"type": "object",
-				"properties": {
-					"umur": { "type": "array", "items": { "$ref": "#/components/schemas/StatistikUmurResponse" } },
-					"range": { "type": "array", "items": { "$ref": "#/components/schemas/StatistikUmurRangeResponse" } }
-				}
-			},
-			"StatistikUmurRangeResponse": {
-				"type": "object",
-				"properties": {
-					"range": { "type": "string" },
-					"total": { "type": "integer", "format": "int32" },
-					"persen": { "type": "number", "format": "double" }
-				}
-			},
-			"StatistikUmurResponse": {
-				"type": "object",
-				"properties": {
-					"umur": { "type": "integer", "format": "int32" },
-					"total": { "type": "integer", "format": "int32" },
-					"persen": { "type": "number", "format": "double" }
-				}
-			},
-			"SingleResultListStatistikStatusPegawaiResponse": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
-						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
+					"nipam": {
+						"type": "string"
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/StatistikStatusPegawaiResponse" } },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"StatistikStatusPegawaiResponse": {
-				"type": "object",
-				"properties": {
-					"statusPegawai": { "type": "string" },
-					"total": { "type": "integer", "format": "int32" },
-					"persen": { "type": "number", "format": "double" }
-				}
-			},
-			"SingleResultListStatistikPendidikan2Response": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
-						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
+					"namaJabatan": {
+						"type": "string"
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/StatistikPendidikan2Response" } },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"StatistikPendidikan2Response": {
-				"type": "object",
-				"properties": {
-					"id": { "type": "integer", "format": "int64" },
-					"pendidikan": { "type": "string" },
-					"nonGolongan": { "type": "integer", "format": "int32" },
-					"golonganA": { "type": "integer", "format": "int32" },
-					"golonganB": { "type": "integer", "format": "int32" },
-					"golonganC": { "type": "integer", "format": "int32" },
-					"golonganD": { "type": "integer", "format": "int32" },
-					"jmlGolongan": { "type": "integer", "format": "int32" },
-					"kontrak": { "type": "integer", "format": "int32" },
-					"capeg": { "type": "integer", "format": "int32" },
-					"honorer": { "type": "integer", "format": "int32" },
-					"tetap": { "type": "integer", "format": "int32" },
-					"jmlStatusPegawai": { "type": "integer", "format": "int32" },
-					"adm": { "type": "integer", "format": "int32" },
-					"pelayanan": { "type": "integer", "format": "int32" },
-					"teknik": { "type": "integer", "format": "int32" },
-					"jmlUnitKerja": { "type": "integer", "format": "int32" },
-					"pria": { "type": "integer", "format": "int32" },
-					"wanita": { "type": "integer", "format": "int32" },
-					"jmlJenisKelamin": { "type": "integer", "format": "int32" }
-				}
-			},
-			"SingleResultListStatistikPendidikan1Response": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
+					"tmtJabatan": {
 						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
+						"format": "date"
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/StatistikPendidikan1Response" } },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"StatistikPendidikan1Response": {
-				"type": "object",
-				"properties": {
-					"nama": { "type": "string" },
-					"total": { "type": "integer", "format": "int32" },
-					"persen": { "type": "number", "format": "double" }
-				}
-			},
-			"SingleResultListStatistikJenisKelaminResponse": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
+					"pangkat": {
+						"type": "string"
+					},
+					"golongan": {
+						"type": "string"
+					},
+					"tmtGolongan": {
 						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
+						"format": "date"
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/StatistikJenisKelaminResponse" } },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"StatistikJenisKelaminResponse": {
-				"type": "object",
-				"properties": {
-					"jenisKelamin": { "type": "string" },
-					"total": { "type": "integer", "format": "int32" },
-					"persen": { "type": "number", "format": "double" }
-				}
-			},
-			"SingleResultListStatistikGolonganResponse": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
+					"mkgTahun": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"mkgBulan": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"tmtKerja": {
 						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
+						"format": "date"
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/StatistikGolonganResponse" } },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"StatistikGolonganResponse": {
-				"type": "object",
-				"properties": {
-					"golongan": { "type": "string" },
-					"pangkat": { "type": "string" },
-					"jmlL": { "type": "integer", "format": "int32" },
-					"jmlP": { "type": "integer", "format": "int32" },
-					"total": { "type": "integer", "format": "int32" },
-					"persen": { "type": "number", "format": "double" }
-				}
-			},
-			"SingleResultListStatistikGelarResponse": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
+					"mkTahun": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"mkBulan": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"jenjangPendidikan": {
+						"type": "string"
+					},
+					"jurusan": {
+						"type": "string"
+					},
+					"tahunLulus": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"tempatLahir": {
+						"type": "string"
+					},
+					"tanggalLahir": {
 						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
+						"format": "date"
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/StatistikGelarResponse" } },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"StatistikGelarResponse": {
-				"type": "object",
-				"properties": {
-					"jenjang": { "type": "string" },
-					"gelar": { "type": "string" },
-					"total": { "type": "integer", "format": "int32" },
-					"persen": { "type": "number", "format": "double" }
-				}
-			},
-			"SingleResultListStatistikAgamaResponse": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
+					"tmtPensiun": {
 						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
-					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/StatistikAgamaResponse" } },
-					"timestamp": { "type": "string", "format": "date-time" }
+						"format": "date"
+					}
 				}
 			},
-			"StatistikAgamaResponse": {
+			"DnpResponse": {
 				"type": "object",
 				"properties": {
-					"agama": { "type": "string" },
-					"total": { "type": "integer", "format": "int32" },
-					"persen": { "type": "number", "format": "double" }
+					"kodeOrganisasi": {
+						"type": "string"
+					},
+					"orgGroup": {
+						"type": "string"
+					},
+					"levelJabatan": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"nama": {
+						"type": "string"
+					},
+					"nipam": {
+						"type": "string"
+					},
+					"namaJabatan": {
+						"type": "string"
+					},
+					"tmtJabatan": {
+						"type": "string",
+						"format": "date"
+					},
+					"pangkat": {
+						"type": "string"
+					},
+					"golongan": {
+						"type": "string"
+					},
+					"tmtGolongan": {
+						"type": "string",
+						"format": "date"
+					},
+					"mkgTahun": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"mkgBulan": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"tmtKerja": {
+						"type": "string",
+						"format": "date"
+					},
+					"mkTahun": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"mkBulan": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"pendidikan": {
+						"type": "string"
+					},
+					"ttl": {
+						"type": "string"
+					}
+				}
+			},
+			"DukResponse": {
+				"type": "object",
+				"properties": {
+					"nama": {
+						"type": "string"
+					},
+					"nipam": {
+						"type": "string"
+					},
+					"golongan": {
+						"type": "string"
+					},
+					"pangkat": {
+						"type": "string"
+					},
+					"tmtGolongan": {
+						"type": "string",
+						"format": "date"
+					},
+					"namaJabatan": {
+						"type": "string"
+					},
+					"tmtJabatan": {
+						"type": "string",
+						"format": "date"
+					},
+					"tmtKerja": {
+						"type": "string",
+						"format": "date"
+					},
+					"mkTahun": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"mkBulan": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"usia": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"jurusan": {
+						"type": "string"
+					},
+					"tahunLulus": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"tingkatPendidikan": {
+						"type": "string"
+					},
+					"statusPegawai": {
+						"type": "string"
+					}
+				}
+			},
+			"KenaikanBerkalaResponse": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer",
+						"format": "int64"
+					},
+					"pegawaiId": {
+						"type": "integer",
+						"format": "int64"
+					},
+					"nipam": {
+						"type": "string"
+					},
+					"nama": {
+						"type": "string"
+					},
+					"jenisSk": {
+						"type": "string",
+						"format": "byte"
+					},
+					"nomorSk": {
+						"type": "string"
+					},
+					"tmtBerlaku": {
+						"type": "string",
+						"format": "date"
+					},
+					"kenaikanBerikutnya": {
+						"type": "string",
+						"format": "date"
+					},
+					"tanggalEksekusiSanksi": {
+						"type": "string",
+						"format": "date"
+					},
+					"isPendingGaji": {
+						"type": "boolean"
+					},
+					"isPendingPangkat": {
+						"type": "boolean"
+					},
+					"namaJabatan": {
+						"type": "string"
+					},
+					"tmtJabatan": {
+						"type": "string",
+						"format": "date"
+					},
+					"golongan": {
+						"type": "string"
+					},
+					"pangkat": {
+						"type": "string"
+					},
+					"tmtGolongan": {
+						"type": "string",
+						"format": "date"
+					},
+					"mkgTahun": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"mkgBulan": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"tmtKerja": {
+						"type": "string",
+						"format": "date"
+					},
+					"mkTahun": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"mkBulan": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"pendidikanTerakhir": {
+						"type": "string"
+					},
+					"tempatLahir": {
+						"type": "string"
+					},
+					"tanggalLahir": {
+						"type": "string",
+						"format": "date"
+					}
+				}
+			},
+			"KontrakResponse": {
+				"type": "object",
+				"properties": {
+					"nipam": {
+						"type": "string"
+					},
+					"nama": {
+						"type": "string"
+					},
+					"nomorKontrak": {
+						"type": "string"
+					},
+					"namaOrganisasi": {
+						"type": "string"
+					},
+					"namaJabatan": {
+						"type": "string"
+					},
+					"tanggalMulai": {
+						"type": "string",
+						"format": "date"
+					},
+					"tanggalSelesai": {
+						"type": "string",
+						"format": "date"
+					},
+					"sisaTahun": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"sisaBulan": {
+						"type": "integer",
+						"format": "int32"
+					}
 				}
 			},
 			"ListResultSoResponse": {
 				"type": "object",
 				"properties": {
-					"status": { "type": "integer", "format": "int32" },
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
 					"statusText": {
 						"type": "string",
 						"enum": [
@@ -1506,48 +1397,71 @@
 							"511 NETWORK_AUTHENTICATION_REQUIRED"
 						]
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/SoResponse" } },
-					"timestamp": { "type": "string", "format": "date-time" }
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/SoResponse"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
 				}
 			},
-			"SoResponse": {
+			"LtaCountResponse": {
 				"type": "object",
-				"description": "Data struktur organisasi kepegawaian",
 				"properties": {
-					"id": { "type": "integer", "format": "int64", "description": "ID Jabatan", "example": 1 },
-					"parentId": {
+					"count": {
 						"type": "integer",
-						"format": "int64",
-						"description": "ID Jabatan Atasan (null untuk Dewan Pengawas)",
-						"example": null
-					},
-					"kodeJabatan": { "type": "string", "description": "Kode Jabatan", "example": "0" },
-					"namaJabatan": { "type": "string", "description": "Nama Jabatan", "example": "Kepala Dewan Pengawas" },
-					"level": {
+						"format": "int64"
+					}
+				}
+			},
+			"LtaResponse": {
+				"type": "object",
+				"properties": {
+					"id": {
 						"type": "integer",
-						"format": "int32",
-						"description": "Level Jabatan (1: Dewas s.d. 7: Staf)",
-						"example": 1
+						"format": "int64"
 					},
-					"namaPegawai": {
+					"namaAnak": {
+						"type": "string"
+					},
+					"jenisKelamin": {
+						"type": "string"
+					},
+					"tanggalLahir": {
 						"type": "string",
-						"description": "Nama Pejabat Aktif (null jika lowong)",
-						"example": "Drs. H. Suwandi, M.M."
+						"format": "date"
 					},
-					"nipam": { "type": "string", "description": "NIPAM Pejabat Aktif (null jika lowong)", "example": "8901001" },
-					"namaOrganisasi": { "type": "string", "description": "Nama Unit Organisasi", "example": "DEWAN PENGAWAS" },
-					"fotoProfil": { "type": "string", "description": "Path atau URL foto profil", "example": "foto.jpg" },
-					"isLowong": {
-						"type": "boolean",
-						"description": "Status apakah jabatan belum terisi pejabat aktif",
-						"example": false
+					"umur": {
+						"type": "integer",
+						"format": "int32"
 					},
-					"children": {
-						"type": "array",
-						"description": "Daftar bawahan langsung (hanya muncul saat format=tree)",
-						"items": { "$ref": "#/components/schemas/SoResponse" }
+					"tanggungan": {
+						"type": "boolean"
+					},
+					"statusPendidikan": {
+						"type": "string"
+					},
+					"namaKaryawan": {
+						"type": "string"
+					},
+					"nipam": {
+						"type": "string"
+					},
+					"namaJabatan": {
+						"type": "string"
 					}
 				}
 			},
@@ -1566,22 +1480,72 @@
 							"TERMINASI"
 						]
 					},
-					"nipam": { "type": "string" },
-					"nama": { "type": "string" },
-					"tmtBerlaku": { "type": "string", "format": "date" },
-					"namaOrganisasiLama": { "type": "string" },
-					"namaJabatanLama": { "type": "string" },
-					"namaGolongan": { "type": "string" },
-					"namaOrganisasi": { "type": "string" },
-					"namaJabatan": { "type": "string" },
-					"namaGolonganLama": { "type": "string" },
-					"notes": { "type": "string" }
+					"nipam": {
+						"type": "string"
+					},
+					"nama": {
+						"type": "string"
+					},
+					"tmtBerlaku": {
+						"type": "string",
+						"format": "date"
+					},
+					"namaOrganisasiLama": {
+						"type": "string"
+					},
+					"namaJabatanLama": {
+						"type": "string"
+					},
+					"namaGolongan": {
+						"type": "string"
+					},
+					"namaOrganisasi": {
+						"type": "string"
+					},
+					"namaJabatan": {
+						"type": "string"
+					},
+					"namaGolonganLama": {
+						"type": "string"
+					},
+					"notes": {
+						"type": "string"
+					}
 				}
 			},
-			"SingleResultListMutasiResponse": {
+			"ReportJobResponse": {
 				"type": "object",
 				"properties": {
-					"status": { "type": "integer", "format": "int32" },
+					"jobId": {
+						"type": "string"
+					},
+					"status": {
+						"type": "string",
+						"enum": ["PENDING", "PROCESSING", "COMPLETED", "FAILED"]
+					},
+					"downloadUrl": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"completedAt": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"errorMessage": {
+						"type": "string"
+					}
+				}
+			},
+			"SingleResultDaftarPensiunCountResponse": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
 					"statusText": {
 						"type": "string",
 						"enum": [
@@ -1651,694 +1615,31 @@
 							"511 NETWORK_AUTHENTICATION_REQUIRED"
 						]
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/MutasiResponse" } },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"LtaResponse": {
-				"type": "object",
-				"properties": {
-					"id": { "type": "integer", "format": "int64" },
-					"namaAnak": { "type": "string" },
-					"jenisKelamin": { "type": "string" },
-					"tanggalLahir": { "type": "string", "format": "date" },
-					"umur": { "type": "integer", "format": "int32" },
-					"tanggungan": { "type": "boolean" },
-					"statusPendidikan": { "type": "string" },
-					"namaKaryawan": { "type": "string" },
-					"nipam": { "type": "string" },
-					"namaJabatan": { "type": "string" }
-				}
-			},
-			"SingleResultListLtaResponse": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
-						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/LtaResponse" } },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"LtaCountResponse": { "type": "object", "properties": { "count": { "type": "integer", "format": "int64" } } },
-			"SingleResultLtaCountResponse": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
-						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
+					"message": {
+						"type": "string"
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "$ref": "#/components/schemas/LtaCountResponse" },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"KontrakResponse": {
-				"type": "object",
-				"properties": {
-					"nipam": { "type": "string" },
-					"nama": { "type": "string" },
-					"nomorKontrak": { "type": "string" },
-					"namaOrganisasi": { "type": "string" },
-					"namaJabatan": { "type": "string" },
-					"tanggalMulai": { "type": "string", "format": "date" },
-					"tanggalSelesai": { "type": "string", "format": "date" },
-					"sisaTahun": { "type": "integer", "format": "int32" },
-					"sisaBulan": { "type": "integer", "format": "int32" }
-				}
-			},
-			"SingleResultListKontrakResponse": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
-						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
+					"data": {
+						"$ref": "#/components/schemas/DaftarPensiunCountResponse"
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/KontrakResponse" } },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"KenaikanBerkalaResponse": {
-				"type": "object",
-				"properties": {
-					"id": { "type": "integer", "format": "int64" },
-					"pegawaiId": { "type": "integer", "format": "int64" },
-					"nipam": { "type": "string" },
-					"nama": { "type": "string" },
-					"jenisSk": { "type": "string", "format": "byte" },
-					"nomorSk": { "type": "string" },
-					"tmtBerlaku": { "type": "string", "format": "date" },
-					"kenaikanBerikutnya": { "type": "string", "format": "date" },
-					"tanggalEksekusiSanksi": { "type": "string", "format": "date" },
-					"isPendingGaji": { "type": "boolean" },
-					"isPendingPangkat": { "type": "boolean" },
-					"namaJabatan": { "type": "string" },
-					"tmtJabatan": { "type": "string", "format": "date" },
-					"golongan": { "type": "string" },
-					"pangkat": { "type": "string" },
-					"tmtGolongan": { "type": "string", "format": "date" },
-					"mkgTahun": { "type": "integer", "format": "int32" },
-					"mkgBulan": { "type": "integer", "format": "int32" },
-					"tmtKerja": { "type": "string", "format": "date" },
-					"mkTahun": { "type": "integer", "format": "int32" },
-					"mkBulan": { "type": "integer", "format": "int32" },
-					"pendidikanTerakhir": { "type": "string" },
-					"tempatLahir": { "type": "string" },
-					"tanggalLahir": { "type": "string", "format": "date" }
-				}
-			},
-			"SingleResultListKenaikanBerkalaResponse": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
+					"timestamp": {
 						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
-					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/KenaikanBerkalaResponse" } },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"SingleResultLong": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
-						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
-					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "integer", "format": "int64" },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"DukResponse": {
-				"type": "object",
-				"properties": {
-					"nama": { "type": "string" },
-					"nipam": { "type": "string" },
-					"golongan": { "type": "string" },
-					"pangkat": { "type": "string" },
-					"tmtGolongan": { "type": "string", "format": "date" },
-					"namaJabatan": { "type": "string" },
-					"tmtJabatan": { "type": "string", "format": "date" },
-					"tmtKerja": { "type": "string", "format": "date" },
-					"mkTahun": { "type": "integer", "format": "int32" },
-					"mkBulan": { "type": "integer", "format": "int32" },
-					"usia": { "type": "integer", "format": "int32" },
-					"jurusan": { "type": "string" },
-					"tahunLulus": { "type": "integer", "format": "int32" },
-					"tingkatPendidikan": { "type": "string" },
-					"statusPegawai": { "type": "string" }
-				}
-			},
-			"SingleResultListDukResponse": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
-						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
-					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/DukResponse" } },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"DnpResponse": {
-				"type": "object",
-				"properties": {
-					"kodeOrganisasi": { "type": "string" },
-					"orgGroup": { "type": "string" },
-					"levelJabatan": { "type": "integer", "format": "int32" },
-					"nama": { "type": "string" },
-					"nipam": { "type": "string" },
-					"namaJabatan": { "type": "string" },
-					"tmtJabatan": { "type": "string", "format": "date" },
-					"pangkat": { "type": "string" },
-					"golongan": { "type": "string" },
-					"tmtGolongan": { "type": "string", "format": "date" },
-					"mkgTahun": { "type": "integer", "format": "int32" },
-					"mkgBulan": { "type": "integer", "format": "int32" },
-					"tmtKerja": { "type": "string", "format": "date" },
-					"mkTahun": { "type": "integer", "format": "int32" },
-					"mkBulan": { "type": "integer", "format": "int32" },
-					"pendidikan": { "type": "string" },
-					"ttl": { "type": "string" }
-				}
-			},
-			"SingleResultListDnpResponse": {
-				"type": "object",
-				"properties": {
-					"status": { "type": "integer", "format": "int32" },
-					"statusText": {
-						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
-					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/DnpResponse" } },
-					"timestamp": { "type": "string", "format": "date-time" }
-				}
-			},
-			"DaftarPensiunResponse": {
-				"type": "object",
-				"properties": {
-					"id": { "type": "integer", "format": "int64" },
-					"nama": { "type": "string" },
-					"nipam": { "type": "string" },
-					"namaJabatan": { "type": "string" },
-					"tmtJabatan": { "type": "string", "format": "date" },
-					"pangkat": { "type": "string" },
-					"golongan": { "type": "string" },
-					"tmtGolongan": { "type": "string", "format": "date" },
-					"mkgTahun": { "type": "integer", "format": "int32" },
-					"mkgBulan": { "type": "integer", "format": "int32" },
-					"tmtKerja": { "type": "string", "format": "date" },
-					"mkTahun": { "type": "integer", "format": "int32" },
-					"mkBulan": { "type": "integer", "format": "int32" },
-					"jenjangPendidikan": { "type": "string" },
-					"jurusan": { "type": "string" },
-					"tahunLulus": { "type": "integer", "format": "int32" },
-					"tempatLahir": { "type": "string" },
-					"tanggalLahir": { "type": "string", "format": "date" },
-					"tmtPensiun": { "type": "string", "format": "date" }
+						"format": "date-time"
+					}
 				}
 			},
 			"SingleResultListDaftarPensiunResponse": {
 				"type": "object",
 				"properties": {
-					"status": { "type": "integer", "format": "int32" },
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
 					"statusText": {
 						"type": "string",
 						"enum": [
@@ -2408,20 +1709,34 @@
 							"511 NETWORK_AUTHENTICATION_REQUIRED"
 						]
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "type": "array", "items": { "$ref": "#/components/schemas/DaftarPensiunResponse" } },
-					"timestamp": { "type": "string", "format": "date-time" }
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/DaftarPensiunResponse"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
 				}
 			},
-			"DaftarPensiunCountResponse": {
-				"type": "object",
-				"properties": { "count": { "type": "integer", "format": "int64" } }
-			},
-			"SingleResultDaftarPensiunCountResponse": {
+			"SingleResultListDnpResponse": {
 				"type": "object",
 				"properties": {
-					"status": { "type": "integer", "format": "int32" },
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
 					"statusText": {
 						"type": "string",
 						"enum": [
@@ -2491,13 +1806,1885 @@
 							"511 NETWORK_AUTHENTICATION_REQUIRED"
 						]
 					},
-					"errors": { "type": "array", "items": { "type": "string" } },
-					"message": { "type": "string" },
-					"data": { "$ref": "#/components/schemas/DaftarPensiunCountResponse" },
-					"timestamp": { "type": "string", "format": "date-time" }
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/DnpResponse"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultListDukResponse": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/DukResponse"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultListKenaikanBerkalaResponse": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/KenaikanBerkalaResponse"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultListKontrakResponse": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/KontrakResponse"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultListLtaResponse": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/LtaResponse"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultListMutasiResponse": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/MutasiResponse"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultListStatistikAgamaResponse": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/StatistikAgamaResponse"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultListStatistikGelarResponse": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/StatistikGelarResponse"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultListStatistikGolonganResponse": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/StatistikGolonganResponse"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultListStatistikJenisKelaminResponse": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/StatistikJenisKelaminResponse"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultListStatistikPendidikan1Response": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/StatistikPendidikan1Response"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultListStatistikPendidikan2Response": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/StatistikPendidikan2Response"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultListStatistikStatusPegawaiResponse": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/StatistikStatusPegawaiResponse"
+						}
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultLong": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"type": "integer",
+						"format": "int64"
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultLtaCountResponse": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"$ref": "#/components/schemas/LtaCountResponse"
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultReportJobResponse": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"$ref": "#/components/schemas/ReportJobResponse"
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SingleResultStatistikUmurCombinedResponse": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"statusText": {
+						"type": "string",
+						"enum": [
+							"100 CONTINUE",
+							"101 SWITCHING_PROTOCOLS",
+							"102 PROCESSING",
+							"103 EARLY_HINTS",
+							"200 OK",
+							"201 CREATED",
+							"202 ACCEPTED",
+							"203 NON_AUTHORITATIVE_INFORMATION",
+							"204 NO_CONTENT",
+							"205 RESET_CONTENT",
+							"206 PARTIAL_CONTENT",
+							"207 MULTI_STATUS",
+							"208 ALREADY_REPORTED",
+							"226 IM_USED",
+							"300 MULTIPLE_CHOICES",
+							"301 MOVED_PERMANENTLY",
+							"302 FOUND",
+							"303 SEE_OTHER",
+							"304 NOT_MODIFIED",
+							"307 TEMPORARY_REDIRECT",
+							"308 PERMANENT_REDIRECT",
+							"400 BAD_REQUEST",
+							"401 UNAUTHORIZED",
+							"402 PAYMENT_REQUIRED",
+							"403 FORBIDDEN",
+							"404 NOT_FOUND",
+							"405 METHOD_NOT_ALLOWED",
+							"406 NOT_ACCEPTABLE",
+							"407 PROXY_AUTHENTICATION_REQUIRED",
+							"408 REQUEST_TIMEOUT",
+							"409 CONFLICT",
+							"410 GONE",
+							"411 LENGTH_REQUIRED",
+							"412 PRECONDITION_FAILED",
+							"413 CONTENT_TOO_LARGE",
+							"413 PAYLOAD_TOO_LARGE",
+							"414 URI_TOO_LONG",
+							"415 UNSUPPORTED_MEDIA_TYPE",
+							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
+							"417 EXPECTATION_FAILED",
+							"418 I_AM_A_TEAPOT",
+							"421 MISDIRECTED_REQUEST",
+							"422 UNPROCESSABLE_CONTENT",
+							"422 UNPROCESSABLE_ENTITY",
+							"423 LOCKED",
+							"424 FAILED_DEPENDENCY",
+							"425 TOO_EARLY",
+							"426 UPGRADE_REQUIRED",
+							"428 PRECONDITION_REQUIRED",
+							"429 TOO_MANY_REQUESTS",
+							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
+							"500 INTERNAL_SERVER_ERROR",
+							"501 NOT_IMPLEMENTED",
+							"502 BAD_GATEWAY",
+							"503 SERVICE_UNAVAILABLE",
+							"504 GATEWAY_TIMEOUT",
+							"505 HTTP_VERSION_NOT_SUPPORTED",
+							"506 VARIANT_ALSO_NEGOTIATES",
+							"507 INSUFFICIENT_STORAGE",
+							"508 LOOP_DETECTED",
+							"509 BANDWIDTH_LIMIT_EXCEEDED",
+							"510 NOT_EXTENDED",
+							"511 NETWORK_AUTHENTICATION_REQUIRED"
+						]
+					},
+					"errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"message": {
+						"type": "string"
+					},
+					"data": {
+						"$ref": "#/components/schemas/StatistikUmurCombinedResponse"
+					},
+					"timestamp": {
+						"type": "string",
+						"format": "date-time"
+					}
+				}
+			},
+			"SoResponse": {
+				"type": "object",
+				"description": "Data struktur organisasi kepegawaian",
+				"properties": {
+					"id": {
+						"type": "integer",
+						"format": "int64",
+						"description": "ID Jabatan",
+						"example": 1
+					},
+					"parentId": {
+						"type": "integer",
+						"format": "int64",
+						"description": "ID Jabatan Atasan (null untuk Dewan Pengawas)",
+						"example": null
+					},
+					"kodeJabatan": {
+						"type": "string",
+						"description": "Kode Jabatan",
+						"example": "0"
+					},
+					"namaJabatan": {
+						"type": "string",
+						"description": "Nama Jabatan",
+						"example": "Kepala Dewan Pengawas"
+					},
+					"level": {
+						"type": "integer",
+						"format": "int32",
+						"description": "Level Jabatan (1: Dewas s.d. 7: Staf)",
+						"example": 1
+					},
+					"namaPegawai": {
+						"type": "string",
+						"description": "Nama Pejabat Aktif (null jika lowong)",
+						"example": "Drs. H. Suwandi, M.M."
+					},
+					"nipam": {
+						"type": "string",
+						"description": "NIPAM Pejabat Aktif (null jika lowong)",
+						"example": "8901001"
+					},
+					"namaOrganisasi": {
+						"type": "string",
+						"description": "Nama Unit Organisasi",
+						"example": "DEWAN PENGAWAS"
+					},
+					"fotoProfil": {
+						"type": "string",
+						"description": "Path atau URL foto profil",
+						"example": "foto.jpg"
+					},
+					"isLowong": {
+						"type": "boolean",
+						"description": "Status apakah jabatan belum terisi pejabat aktif",
+						"example": false
+					},
+					"children": {
+						"type": "array",
+						"description": "Daftar bawahan langsung (hanya muncul saat format=tree)",
+						"items": {
+							"$ref": "#/components/schemas/SoResponse"
+						}
+					}
+				}
+			},
+			"StatistikAgamaResponse": {
+				"type": "object",
+				"properties": {
+					"agama": {
+						"type": "string"
+					},
+					"total": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"persen": {
+						"type": "number",
+						"format": "double"
+					}
+				}
+			},
+			"StatistikGelarResponse": {
+				"type": "object",
+				"properties": {
+					"jenjang": {
+						"type": "string"
+					},
+					"gelar": {
+						"type": "string"
+					},
+					"total": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"persen": {
+						"type": "number",
+						"format": "double"
+					}
+				}
+			},
+			"StatistikGolonganResponse": {
+				"type": "object",
+				"properties": {
+					"golongan": {
+						"type": "string"
+					},
+					"pangkat": {
+						"type": "string"
+					},
+					"jmlL": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"jmlP": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"total": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"persen": {
+						"type": "number",
+						"format": "double"
+					}
+				}
+			},
+			"StatistikJenisKelaminResponse": {
+				"type": "object",
+				"properties": {
+					"jenisKelamin": {
+						"type": "string"
+					},
+					"total": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"persen": {
+						"type": "number",
+						"format": "double"
+					}
+				}
+			},
+			"StatistikPendidikan1Response": {
+				"type": "object",
+				"properties": {
+					"nama": {
+						"type": "string"
+					},
+					"total": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"persen": {
+						"type": "number",
+						"format": "double"
+					}
+				}
+			},
+			"StatistikPendidikan2Response": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer",
+						"format": "int64"
+					},
+					"pendidikan": {
+						"type": "string"
+					},
+					"nonGolongan": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"golonganA": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"golonganB": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"golonganC": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"golonganD": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"jmlGolongan": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"kontrak": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"capeg": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"honorer": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"tetap": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"jmlStatusPegawai": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"adm": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"pelayanan": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"teknik": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"jmlUnitKerja": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"pria": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"wanita": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"jmlJenisKelamin": {
+						"type": "integer",
+						"format": "int32"
+					}
+				}
+			},
+			"StatistikStatusPegawaiResponse": {
+				"type": "object",
+				"properties": {
+					"statusPegawai": {
+						"type": "string"
+					},
+					"total": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"persen": {
+						"type": "number",
+						"format": "double"
+					}
+				}
+			},
+			"StatistikUmurCombinedResponse": {
+				"type": "object",
+				"properties": {
+					"umur": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/StatistikUmurResponse"
+						}
+					},
+					"range": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/StatistikUmurRangeResponse"
+						}
+					}
+				}
+			},
+			"StatistikUmurRangeResponse": {
+				"type": "object",
+				"properties": {
+					"range": {
+						"type": "string"
+					},
+					"total": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"persen": {
+						"type": "number",
+						"format": "double"
+					}
+				}
+			},
+			"StatistikUmurResponse": {
+				"type": "object",
+				"properties": {
+					"umur": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"total": {
+						"type": "integer",
+						"format": "int32"
+					},
+					"persen": {
+						"type": "number",
+						"format": "double"
+					}
 				}
 			}
 		},
-		"securitySchemes": { "BearerAuthentication": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" } }
+		"securitySchemes": {
+			"BearerAuthentication": {
+				"type": "http",
+				"scheme": "bearer",
+				"bearerFormat": "JWT"
+			}
+		}
 	}
 }

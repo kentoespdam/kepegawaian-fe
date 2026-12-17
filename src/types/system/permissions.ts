@@ -8,8 +8,29 @@
  * Endpoint : GET /system/permissions
  */
 
-import type { Envelope, PrefPermission } from "../_shared";
+import type { Envelope } from "../_shared";
 
-export type ListResultPrefPermission = Envelope<PrefPermission[]>;
-
-export type { PrefPermission } from "../_shared";
+export type ListResultAppPermission = Envelope<
+	(
+		| "MASTER_WRITE"
+		| "MASTER_DELETE"
+		| "PEGAWAI_READ"
+		| "PEGAWAI_WRITE"
+		| "PEGAWAI_DELETE"
+		| "KEPEGAWAIAN_READ"
+		| "KEPEGAWAIAN_WRITE"
+		| "KEPEGAWAIAN_DELETE"
+		| "PROFIL_READ"
+		| "PROFIL_APPROVE"
+		| "CUTI_READ"
+		| "CUTI_APPROVE"
+		| "CUTI_WRITE"
+		| "PENGGAJIAN_READ"
+		| "PENGGAJIAN_WRITE"
+		| "PENGGAJIAN_DELETE"
+		| "PENGGAJIAN_PROCESS"
+		| "LAPORAN_READ"
+		| "SYSTEM_MANAGE_USER"
+		| "SYSTEM_MANAGE_ROLE"
+	)[]
+>;

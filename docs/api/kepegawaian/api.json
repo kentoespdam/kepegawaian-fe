@@ -27,7 +27,8 @@
 	"paths": {
 		"/kepegawaian/riwayat/terminasi/{id}": {
 			"get": {
-				"tags": ["riwayat-terminasi-controller"],
+				"tags": ["Kepegawaian — Riwayat Terminasi"],
+				"summary": "detail",
 				"operationId": "detail_2",
 				"parameters": [
 					{
@@ -54,8 +55,9 @@
 				}
 			},
 			"put": {
-				"tags": ["riwayat-terminasi-controller"],
-				"operationId": "update_35",
+				"tags": ["Kepegawaian — Riwayat Terminasi"],
+				"summary": "Perbarui data",
+				"operationId": "update_36",
 				"parameters": [
 					{
 						"name": "id",
@@ -92,7 +94,8 @@
 		},
 		"/kepegawaian/riwayat/sp/{id}": {
 			"get": {
-				"tags": ["riwayat-sp-controller"],
+				"tags": ["Kepegawaian — Riwayat Sp"],
+				"summary": "detail",
 				"operationId": "detail_3",
 				"parameters": [
 					{
@@ -119,8 +122,9 @@
 				}
 			},
 			"put": {
-				"tags": ["riwayat-sp-controller"],
-				"operationId": "update_36",
+				"tags": ["Kepegawaian — Riwayat Sp"],
+				"summary": "Perbarui data",
+				"operationId": "update_37",
 				"parameters": [
 					{
 						"name": "id",
@@ -155,8 +159,9 @@
 				}
 			},
 			"delete": {
-				"tags": ["riwayat-sp-controller"],
-				"operationId": "delete_16",
+				"tags": ["Kepegawaian — Riwayat Sp"],
+				"summary": "Hapus data",
+				"operationId": "delete_17",
 				"parameters": [
 					{
 						"name": "id",
@@ -184,7 +189,8 @@
 		},
 		"/kepegawaian/riwayat/sk/{id}": {
 			"get": {
-				"tags": ["riwayat-sk-controller"],
+				"tags": ["Kepegawaian — Riwayat Sk"],
+				"summary": "detail",
 				"operationId": "detail_4",
 				"parameters": [
 					{
@@ -211,8 +217,9 @@
 				}
 			},
 			"put": {
-				"tags": ["riwayat-sk-controller"],
-				"operationId": "update_37",
+				"tags": ["Kepegawaian — Riwayat Sk"],
+				"summary": "Perbarui data",
+				"operationId": "update_38",
 				"parameters": [
 					{
 						"name": "id",
@@ -248,8 +255,9 @@
 				}
 			},
 			"delete": {
-				"tags": ["riwayat-sk-controller"],
-				"operationId": "delete_17",
+				"tags": ["Kepegawaian — Riwayat Sk"],
+				"summary": "Hapus data",
+				"operationId": "delete_18",
 				"parameters": [
 					{
 						"name": "id",
@@ -277,7 +285,8 @@
 		},
 		"/kepegawaian/riwayat/mutasi/{id}": {
 			"get": {
-				"tags": ["riwayat-mutasi-controller"],
+				"tags": ["Kepegawaian — Riwayat Mutasi"],
+				"summary": "detail",
 				"operationId": "detail_5",
 				"parameters": [
 					{
@@ -304,8 +313,9 @@
 				}
 			},
 			"put": {
-				"tags": ["riwayat-mutasi-controller"],
-				"operationId": "update_38",
+				"tags": ["Kepegawaian — Riwayat Mutasi"],
+				"summary": "Perbarui data",
+				"operationId": "update_39",
 				"parameters": [
 					{
 						"name": "id",
@@ -341,8 +351,9 @@
 				}
 			},
 			"delete": {
-				"tags": ["riwayat-mutasi-controller"],
-				"operationId": "delete_18",
+				"tags": ["Kepegawaian — Riwayat Mutasi"],
+				"summary": "Hapus data",
+				"operationId": "delete_19",
 				"parameters": [
 					{
 						"name": "id",
@@ -370,7 +381,8 @@
 		},
 		"/kepegawaian/riwayat/kontrak/{id}": {
 			"get": {
-				"tags": ["riwayat-kontrak-controller"],
+				"tags": ["Kepegawaian — Riwayat Kontrak"],
+				"summary": "Detail data berdasarkan ID",
 				"operationId": "findById_25",
 				"parameters": [
 					{
@@ -397,8 +409,9 @@
 				}
 			},
 			"put": {
-				"tags": ["riwayat-kontrak-controller"],
-				"operationId": "update_39",
+				"tags": ["Kepegawaian — Riwayat Kontrak"],
+				"summary": "Perbarui data",
+				"operationId": "update_40",
 				"parameters": [
 					{
 						"name": "id",
@@ -434,8 +447,9 @@
 				}
 			},
 			"delete": {
-				"tags": ["riwayat-kontrak-controller"],
-				"operationId": "delete_19",
+				"tags": ["Kepegawaian — Riwayat Kontrak"],
+				"summary": "Hapus data",
+				"operationId": "delete_20",
 				"parameters": [
 					{
 						"name": "id",
@@ -463,8 +477,9 @@
 		},
 		"/kepegawaian/riwayat/terminasi": {
 			"get": {
-				"tags": ["riwayat-terminasi-controller"],
-				"operationId": "index_35",
+				"tags": ["Kepegawaian — Riwayat Terminasi"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_36",
 				"parameters": [
 					{
 						"name": "tahunPensiun",
@@ -606,8 +621,9 @@
 				}
 			},
 			"post": {
-				"tags": ["riwayat-terminasi-controller"],
-				"operationId": "create_8",
+				"tags": ["Kepegawaian — Riwayat Terminasi"],
+				"summary": "Buat data baru",
+				"operationId": "create_9",
 				"requestBody": {
 					"content": {
 						"multipart/form-data": {
@@ -633,8 +649,9 @@
 		},
 		"/kepegawaian/riwayat/sp": {
 			"post": {
-				"tags": ["riwayat-sp-controller"],
-				"operationId": "create_9",
+				"tags": ["Kepegawaian — Riwayat Sp"],
+				"summary": "Buat data baru",
+				"operationId": "create_10",
 				"requestBody": {
 					"content": {
 						"multipart/form-data": {
@@ -660,8 +677,9 @@
 		},
 		"/kepegawaian/riwayat/sk": {
 			"get": {
-				"tags": ["riwayat-sk-controller"],
-				"operationId": "index_36",
+				"tags": ["Kepegawaian — Riwayat Sk"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_37",
 				"parameters": [
 					{
 						"name": "pegawaiId",
@@ -761,7 +779,8 @@
 				}
 			},
 			"post": {
-				"tags": ["riwayat-sk-controller"],
+				"tags": ["Kepegawaian — Riwayat Sk"],
+				"summary": "Simpan data baru",
 				"operationId": "save_29",
 				"requestBody": {
 					"content": {
@@ -789,7 +808,8 @@
 		},
 		"/kepegawaian/riwayat/mutasi": {
 			"post": {
-				"tags": ["riwayat-mutasi-controller"],
+				"tags": ["Kepegawaian — Riwayat Mutasi"],
+				"summary": "Simpan data baru",
 				"operationId": "save_30",
 				"requestBody": {
 					"content": {
@@ -817,7 +837,8 @@
 		},
 		"/kepegawaian/riwayat/kontrak": {
 			"post": {
-				"tags": ["riwayat-kontrak-controller"],
+				"tags": ["Kepegawaian — Riwayat Kontrak"],
+				"summary": "Simpan data baru",
 				"operationId": "save_31",
 				"requestBody": {
 					"content": {
@@ -845,8 +866,9 @@
 		},
 		"/kepegawaian/lampiran": {
 			"post": {
-				"tags": ["lampiran-sk-controller"],
-				"operationId": "create_10",
+				"tags": ["Kepegawaian — Lampiran Sk"],
+				"summary": "Buat data baru",
+				"operationId": "create_11",
 				"requestBody": {
 					"content": {
 						"multipart/form-data": {
@@ -872,7 +894,8 @@
 		},
 		"/kepegawaian/lampiran/accept": {
 			"post": {
-				"tags": ["lampiran-sk-controller"],
+				"tags": ["Kepegawaian — Lampiran Sk"],
+				"summary": "accept lampiran",
 				"operationId": "acceptLampiran",
 				"requestBody": {
 					"content": {
@@ -900,7 +923,8 @@
 		},
 		"/kepegawaian/riwayat/terminasi/calon-pensiun": {
 			"get": {
-				"tags": ["riwayat-terminasi-controller"],
+				"tags": ["Kepegawaian — Riwayat Terminasi"],
+				"summary": "index calon pensiun",
 				"operationId": "indexCalonPensiun",
 				"parameters": [
 					{
@@ -1045,7 +1069,8 @@
 		},
 		"/kepegawaian/riwayat/sp/{id}/file": {
 			"get": {
-				"tags": ["riwayat-sp-controller"],
+				"tags": ["Kepegawaian — Riwayat Sp"],
+				"summary": "Ambil file",
 				"operationId": "getFile_1",
 				"parameters": [
 					{
@@ -1074,8 +1099,9 @@
 		},
 		"/kepegawaian/riwayat/sp/pegawai/{id}": {
 			"get": {
-				"tags": ["riwayat-sp-controller"],
-				"operationId": "index_48",
+				"tags": ["Kepegawaian — Riwayat Sp"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_55",
 				"parameters": [
 					{
 						"name": "id",
@@ -1167,7 +1193,8 @@
 		},
 		"/kepegawaian/riwayat/sk/pegawai/{id}": {
 			"get": {
-				"tags": ["riwayat-sk-controller"],
+				"tags": ["Kepegawaian — Riwayat Sk"],
+				"summary": "find by pegawai id",
 				"operationId": "findByPegawaiId",
 				"parameters": [
 					{
@@ -1279,8 +1306,9 @@
 		},
 		"/kepegawaian/riwayat/sk/list": {
 			"get": {
-				"tags": ["riwayat-sk-controller"],
-				"operationId": "list_25",
+				"tags": ["Kepegawaian — Riwayat Sk"],
+				"summary": "Daftar semua data",
+				"operationId": "list_26",
 				"parameters": [
 					{
 						"name": "pegawaiId",
@@ -1344,8 +1372,9 @@
 		},
 		"/kepegawaian/riwayat/mutasi/pegawai/{id}": {
 			"get": {
-				"tags": ["riwayat-mutasi-controller"],
-				"operationId": "index_49",
+				"tags": ["Kepegawaian — Riwayat Mutasi"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_56",
 				"parameters": [
 					{
 						"name": "id",
@@ -1522,8 +1551,9 @@
 		},
 		"/kepegawaian/riwayat/kontrak/pegawai/{id}": {
 			"get": {
-				"tags": ["riwayat-kontrak-controller"],
-				"operationId": "index_50",
+				"tags": ["Kepegawaian — Riwayat Kontrak"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_57",
 				"parameters": [
 					{
 						"name": "id",
@@ -1606,7 +1636,8 @@
 		},
 		"/kepegawaian/lampiran/list/{ref}/{refId}": {
 			"get": {
-				"tags": ["lampiran-sk-controller"],
+				"tags": ["Kepegawaian — Lampiran Sk"],
+				"summary": "Ambil list",
 				"operationId": "getList",
 				"parameters": [
 					{
@@ -1654,7 +1685,8 @@
 		},
 		"/kepegawaian/lampiran/file/{jenis}/{id}": {
 			"get": {
-				"tags": ["lampiran-sk-controller"],
+				"tags": ["Kepegawaian — Lampiran Sk"],
+				"summary": "Ambil file",
 				"operationId": "getFile_2",
 				"parameters": [
 					{
@@ -1702,8 +1734,9 @@
 		},
 		"/kepegawaian/lampiran/{ref}/{refId}/{id}": {
 			"delete": {
-				"tags": ["lampiran-sk-controller"],
-				"operationId": "delete_31",
+				"tags": ["Kepegawaian — Lampiran Sk"],
+				"summary": "Hapus data",
+				"operationId": "delete_32",
 				"parameters": [
 					{
 						"name": "ref",

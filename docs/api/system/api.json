@@ -27,7 +27,8 @@
 	"paths": {
 		"/system/roles/{id}": {
 			"get": {
-				"tags": ["pref-role-controller"],
+				"tags": ["Sistem — Pref Role"],
+				"summary": "show",
 				"operationId": "show",
 				"parameters": [
 					{
@@ -53,7 +54,8 @@
 				}
 			},
 			"put": {
-				"tags": ["pref-role-controller"],
+				"tags": ["Sistem — Pref Role"],
+				"summary": "Perbarui data",
 				"operationId": "update",
 				"parameters": [
 					{
@@ -89,7 +91,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["pref-role-controller"],
+				"tags": ["Sistem — Pref Role"],
+				"summary": "destroy",
 				"operationId": "destroy",
 				"parameters": [
 					{
@@ -117,7 +120,8 @@
 		},
 		"/system/users": {
 			"get": {
-				"tags": ["users-controller"],
+				"tags": ["Sistem — Users"],
+				"summary": "List data dengan paginasi",
 				"operationId": "index",
 				"parameters": [
 					{
@@ -207,7 +211,8 @@
 				}
 			},
 			"post": {
-				"tags": ["users-controller"],
+				"tags": ["Sistem — Users"],
+				"summary": "Buat data baru",
 				"operationId": "create",
 				"requestBody": {
 					"content": {
@@ -235,7 +240,8 @@
 		},
 		"/system/roles": {
 			"get": {
-				"tags": ["pref-role-controller"],
+				"tags": ["Sistem — Pref Role"],
+				"summary": "List data dengan paginasi",
 				"operationId": "index_1",
 				"parameters": [
 					{
@@ -299,7 +305,8 @@
 				}
 			},
 			"post": {
-				"tags": ["pref-role-controller"],
+				"tags": ["Sistem — Pref Role"],
+				"summary": "store",
 				"operationId": "store",
 				"requestBody": {
 					"content": {
@@ -327,7 +334,8 @@
 		},
 		"/system/roles/{roleId}/permissions/{permName}": {
 			"post": {
-				"tags": ["pref-permission-controller"],
+				"tags": ["Sistem — Pref Permission"],
+				"summary": "assign",
 				"operationId": "assign",
 				"parameters": [
 					{
@@ -361,7 +369,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["pref-permission-controller"],
+				"tags": ["Sistem — Pref Permission"],
+				"summary": "revoke",
 				"operationId": "revoke",
 				"parameters": [
 					{
@@ -397,7 +406,8 @@
 		},
 		"/system/users/{id}/status": {
 			"patch": {
-				"tags": ["users-controller"],
+				"tags": ["Sistem — Users"],
+				"summary": "Perbarui sebagian status",
 				"operationId": "patchStatus",
 				"parameters": [
 					{
@@ -435,7 +445,8 @@
 		},
 		"/system/users/pref/{id}": {
 			"patch": {
-				"tags": ["users-controller"],
+				"tags": ["Sistem — Users"],
+				"summary": "update pref",
 				"operationId": "updatePref",
 				"parameters": [
 					{
@@ -476,7 +487,8 @@
 		},
 		"/system/roles/list": {
 			"get": {
-				"tags": ["pref-role-controller"],
+				"tags": ["Sistem — Pref Role"],
+				"summary": "Daftar semua data",
 				"operationId": "list",
 				"responses": {
 					"200": {
@@ -494,7 +506,8 @@
 		},
 		"/system/permissions": {
 			"get": {
-				"tags": ["pref-permission-controller"],
+				"tags": ["Sistem — Pref Permission"],
+				"summary": "Daftar semua data",
 				"operationId": "list_1",
 				"responses": {
 					"200": {
@@ -502,7 +515,7 @@
 						"content": {
 							"*/*": {
 								"schema": {
-									"$ref": "#/components/schemas/ListResultPrefPermission"
+									"$ref": "#/components/schemas/ListResultAppPermission"
 								}
 							}
 						}
@@ -677,7 +690,7 @@
 					}
 				}
 			},
-			"ListResultPrefPermission": {
+			"ListResultAppPermission": {
 				"type": "object",
 				"properties": {
 					"status": {
@@ -765,7 +778,29 @@
 					"data": {
 						"type": "array",
 						"items": {
-							"$ref": "#/components/schemas/PrefPermission"
+							"type": "string",
+							"enum": [
+								"MASTER_WRITE",
+								"MASTER_DELETE",
+								"PEGAWAI_READ",
+								"PEGAWAI_WRITE",
+								"PEGAWAI_DELETE",
+								"KEPEGAWAIAN_READ",
+								"KEPEGAWAIAN_WRITE",
+								"KEPEGAWAIAN_DELETE",
+								"PROFIL_READ",
+								"PROFIL_APPROVE",
+								"CUTI_READ",
+								"CUTI_APPROVE",
+								"CUTI_WRITE",
+								"PENGGAJIAN_READ",
+								"PENGGAJIAN_WRITE",
+								"PENGGAJIAN_DELETE",
+								"PENGGAJIAN_PROCESS",
+								"LAPORAN_READ",
+								"SYSTEM_MANAGE_USER",
+								"SYSTEM_MANAGE_ROLE"
+							]
 						}
 					},
 					"timestamp": {
@@ -1159,14 +1194,6 @@
 					}
 				}
 			},
-			"PrefPermission": {
-				"type": "object",
-				"properties": {
-					"name": {
-						"type": "string"
-					}
-				}
-			},
 			"PrefRole": {
 				"type": "object",
 				"properties": {
@@ -1180,7 +1207,29 @@
 					"permissions": {
 						"type": "array",
 						"items": {
-							"$ref": "#/components/schemas/PrefPermission"
+							"type": "string",
+							"enum": [
+								"MASTER_WRITE",
+								"MASTER_DELETE",
+								"PEGAWAI_READ",
+								"PEGAWAI_WRITE",
+								"PEGAWAI_DELETE",
+								"KEPEGAWAIAN_READ",
+								"KEPEGAWAIAN_WRITE",
+								"KEPEGAWAIAN_DELETE",
+								"PROFIL_READ",
+								"PROFIL_APPROVE",
+								"CUTI_READ",
+								"CUTI_APPROVE",
+								"CUTI_WRITE",
+								"PENGGAJIAN_READ",
+								"PENGGAJIAN_WRITE",
+								"PENGGAJIAN_DELETE",
+								"PENGGAJIAN_PROCESS",
+								"LAPORAN_READ",
+								"SYSTEM_MANAGE_USER",
+								"SYSTEM_MANAGE_ROLE"
+							]
 						},
 						"uniqueItems": true
 					}

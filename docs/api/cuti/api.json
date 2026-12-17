@@ -27,7 +27,8 @@
 	"paths": {
 		"/cuti/pengajuan/{id}": {
 			"get": {
-				"tags": ["cuti-pengajuan-controller"],
+				"tags": ["Cuti — Cuti Pengajuan"],
+				"summary": "detail",
 				"operationId": "detail_6",
 				"parameters": [
 					{
@@ -54,8 +55,9 @@
 				}
 			},
 			"put": {
-				"tags": ["cuti-pengajuan-controller"],
-				"operationId": "update_40",
+				"tags": ["Cuti — Cuti Pengajuan"],
+				"summary": "Perbarui data",
+				"operationId": "update_41",
 				"parameters": [
 					{
 						"name": "id",
@@ -91,7 +93,8 @@
 				}
 			},
 			"delete": {
-				"tags": ["cuti-pengajuan-controller"],
+				"tags": ["Cuti — Cuti Pengajuan"],
+				"summary": "pembatalan",
 				"operationId": "pembatalan",
 				"parameters": [
 					{
@@ -120,7 +123,8 @@
 		},
 		"/cuti/pengajuan/klaim/{id}": {
 			"put": {
-				"tags": ["cuti-pengajuan-controller"],
+				"tags": ["Cuti — Cuti Pengajuan"],
+				"summary": "update klaim",
 				"operationId": "updateKlaim",
 				"parameters": [
 					{
@@ -159,8 +163,9 @@
 		},
 		"/cuti/kuota/{id}": {
 			"get": {
-				"tags": ["cuti-kuota-controller"],
-				"operationId": "show_6",
+				"tags": ["Cuti — Cuti Kuota"],
+				"summary": "show",
+				"operationId": "show_7",
 				"parameters": [
 					{
 						"name": "id",
@@ -186,8 +191,9 @@
 				}
 			},
 			"put": {
-				"tags": ["cuti-kuota-controller"],
-				"operationId": "update_41",
+				"tags": ["Cuti — Cuti Kuota"],
+				"summary": "Perbarui data",
+				"operationId": "update_42",
 				"parameters": [
 					{
 						"name": "id",
@@ -223,8 +229,9 @@
 				}
 			},
 			"delete": {
-				"tags": ["cuti-kuota-controller"],
-				"operationId": "delete_20",
+				"tags": ["Cuti — Cuti Kuota"],
+				"summary": "Hapus data",
+				"operationId": "delete_21",
 				"parameters": [
 					{
 						"name": "id",
@@ -252,8 +259,9 @@
 		},
 		"/cuti/jenis/{id}": {
 			"get": {
-				"tags": ["cuti-jenis-controller"],
-				"operationId": "show_7",
+				"tags": ["Cuti — Cuti Jenis"],
+				"summary": "show",
+				"operationId": "show_8",
 				"parameters": [
 					{
 						"name": "id",
@@ -279,8 +287,9 @@
 				}
 			},
 			"put": {
-				"tags": ["cuti-jenis-controller"],
-				"operationId": "update_42",
+				"tags": ["Cuti — Cuti Jenis"],
+				"summary": "Perbarui data",
+				"operationId": "update_43",
 				"parameters": [
 					{
 						"name": "id",
@@ -316,8 +325,9 @@
 				}
 			},
 			"delete": {
-				"tags": ["cuti-jenis-controller"],
-				"operationId": "delete_21",
+				"tags": ["Cuti — Cuti Jenis"],
+				"summary": "Hapus data",
+				"operationId": "delete_22",
 				"parameters": [
 					{
 						"name": "id",
@@ -345,8 +355,9 @@
 		},
 		"/cuti/pengajuan": {
 			"get": {
-				"tags": ["cuti-pengajuan-controller"],
-				"operationId": "index_37",
+				"tags": ["Cuti — Cuti Pengajuan"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_38",
 				"parameters": [
 					{
 						"name": "id",
@@ -480,8 +491,9 @@
 				}
 			},
 			"post": {
-				"tags": ["cuti-pengajuan-controller"],
-				"operationId": "create_11",
+				"tags": ["Cuti — Cuti Pengajuan"],
+				"summary": "Buat data baru",
+				"operationId": "create_12",
 				"requestBody": {
 					"content": {
 						"application/json": {
@@ -508,7 +520,8 @@
 		},
 		"/cuti/pengajuan/klaim": {
 			"post": {
-				"tags": ["cuti-pengajuan-controller"],
+				"tags": ["Cuti — Cuti Pengajuan"],
+				"summary": "klaim",
 				"operationId": "klaim",
 				"requestBody": {
 					"content": {
@@ -536,8 +549,9 @@
 		},
 		"/cuti/kuota": {
 			"get": {
-				"tags": ["cuti-kuota-controller"],
-				"operationId": "index_38",
+				"tags": ["Cuti — Cuti Kuota"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_39",
 				"parameters": [
 					{
 						"name": "pegawaiId",
@@ -635,7 +649,8 @@
 				}
 			},
 			"post": {
-				"tags": ["cuti-kuota-controller"],
+				"tags": ["Cuti — Cuti Kuota"],
+				"summary": "store",
 				"operationId": "store_1",
 				"requestBody": {
 					"content": {
@@ -663,7 +678,8 @@
 		},
 		"/cuti/kuota/import": {
 			"post": {
-				"tags": ["cuti-kuota-controller"],
+				"tags": ["Cuti — Cuti Kuota"],
+				"summary": "import data",
 				"operationId": "importData",
 				"requestBody": {
 					"content": {
@@ -690,8 +706,9 @@
 		},
 		"/cuti/jenis": {
 			"get": {
-				"tags": ["cuti-jenis-controller"],
-				"operationId": "index_39",
+				"tags": ["Cuti — Cuti Jenis"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_40",
 				"parameters": [
 					{
 						"name": "parentId",
@@ -763,7 +780,8 @@
 				}
 			},
 			"post": {
-				"tags": ["cuti-jenis-controller"],
+				"tags": ["Cuti — Cuti Jenis"],
+				"summary": "Simpan data baru",
 				"operationId": "save_32",
 				"requestBody": {
 					"content": {
@@ -791,7 +809,8 @@
 		},
 		"/cuti/approval": {
 			"post": {
-				"tags": ["cuti-approval-controller"],
+				"tags": ["Cuti — Cuti Approval"],
+				"summary": "save approval",
 				"operationId": "saveApproval",
 				"requestBody": {
 					"content": {
@@ -819,7 +838,8 @@
 		},
 		"/cuti/approval/klaim": {
 			"post": {
-				"tags": ["cuti-approval-controller"],
+				"tags": ["Cuti — Cuti Approval"],
+				"summary": "klaim",
 				"operationId": "klaim_1",
 				"requestBody": {
 					"content": {
@@ -847,7 +867,8 @@
 		},
 		"/cuti/pengajuan/{tanggalMulai}/{tanggalSelesai}/total-hari-kerja": {
 			"get": {
-				"tags": ["cuti-pengajuan-controller"],
+				"tags": ["Cuti — Cuti Pengajuan"],
+				"summary": "find total hari kerja",
 				"operationId": "findTotalHariKerja",
 				"parameters": [
 					{
@@ -885,8 +906,9 @@
 		},
 		"/cuti/pengajuan/{pegawaiId}/pegawai": {
 			"get": {
-				"tags": ["cuti-pengajuan-controller"],
-				"operationId": "index_51",
+				"tags": ["Cuti — Cuti Pengajuan"],
+				"summary": "List data dengan paginasi",
+				"operationId": "index_58",
 				"parameters": [
 					{
 						"name": "pegawaiId",
@@ -1022,7 +1044,8 @@
 		},
 		"/cuti/pengajuan/approval": {
 			"get": {
-				"tags": ["cuti-pengajuan-controller"],
+				"tags": ["Cuti — Cuti Pengajuan"],
+				"summary": "index approval",
 				"operationId": "indexApproval",
 				"parameters": [
 					{
@@ -1048,11 +1071,10 @@
 					{
 						"name": "approvalCutiStatus",
 						"in": "query",
-						"required": false,
+						"required": true,
 						"schema": {
 							"type": "string",
-							"enum": ["PENDING", "APPROVED", "CONFIRMED", "REJECTED", "CANCELED", "RETURNED"],
-							"default": "PENDING"
+							"enum": ["PENDING", "APPROVED", "CONFIRMED", "REJECTED", "CANCELED", "RETURNED"]
 						}
 					},
 					{
@@ -1128,7 +1150,8 @@
 		},
 		"/cuti/kuota/{pegawaiId}/{tahun}/sisa": {
 			"get": {
-				"tags": ["cuti-kuota-controller"],
+				"tags": ["Cuti — Cuti Kuota"],
+				"summary": "show by pegawai",
 				"operationId": "showByPegawai",
 				"parameters": [
 					{
@@ -1166,7 +1189,8 @@
 		},
 		"/cuti/kuota/template": {
 			"get": {
-				"tags": ["cuti-kuota-controller"],
+				"tags": ["Cuti — Cuti Kuota"],
+				"summary": "template",
 				"operationId": "template",
 				"responses": {
 					"200": {
@@ -1184,8 +1208,9 @@
 		},
 		"/cuti/jenis/list": {
 			"get": {
-				"tags": ["cuti-jenis-controller"],
-				"operationId": "list_26",
+				"tags": ["Cuti — Cuti Jenis"],
+				"summary": "Daftar semua data",
+				"operationId": "list_27",
 				"parameters": [
 					{
 						"name": "parentId",
@@ -1221,7 +1246,8 @@
 		},
 		"/cuti/approval/{cutiId}": {
 			"get": {
-				"tags": ["cuti-approval-controller"],
+				"tags": ["Cuti — Cuti Approval"],
+				"summary": "find approval",
 				"operationId": "findApproval",
 				"parameters": [
 					{
@@ -2021,103 +2047,6 @@
 					},
 					"nama": {
 						"type": "string"
-					}
-				}
-			},
-			"ListResultCutiJenisResponse": {
-				"type": "object",
-				"properties": {
-					"status": {
-						"type": "integer",
-						"format": "int32"
-					},
-					"statusText": {
-						"type": "string",
-						"enum": [
-							"100 CONTINUE",
-							"101 SWITCHING_PROTOCOLS",
-							"102 PROCESSING",
-							"103 EARLY_HINTS",
-							"200 OK",
-							"201 CREATED",
-							"202 ACCEPTED",
-							"203 NON_AUTHORITATIVE_INFORMATION",
-							"204 NO_CONTENT",
-							"205 RESET_CONTENT",
-							"206 PARTIAL_CONTENT",
-							"207 MULTI_STATUS",
-							"208 ALREADY_REPORTED",
-							"226 IM_USED",
-							"300 MULTIPLE_CHOICES",
-							"301 MOVED_PERMANENTLY",
-							"302 FOUND",
-							"303 SEE_OTHER",
-							"304 NOT_MODIFIED",
-							"307 TEMPORARY_REDIRECT",
-							"308 PERMANENT_REDIRECT",
-							"400 BAD_REQUEST",
-							"401 UNAUTHORIZED",
-							"402 PAYMENT_REQUIRED",
-							"403 FORBIDDEN",
-							"404 NOT_FOUND",
-							"405 METHOD_NOT_ALLOWED",
-							"406 NOT_ACCEPTABLE",
-							"407 PROXY_AUTHENTICATION_REQUIRED",
-							"408 REQUEST_TIMEOUT",
-							"409 CONFLICT",
-							"410 GONE",
-							"411 LENGTH_REQUIRED",
-							"412 PRECONDITION_FAILED",
-							"413 CONTENT_TOO_LARGE",
-							"413 PAYLOAD_TOO_LARGE",
-							"414 URI_TOO_LONG",
-							"415 UNSUPPORTED_MEDIA_TYPE",
-							"416 REQUESTED_RANGE_NOT_SATISFIABLE",
-							"417 EXPECTATION_FAILED",
-							"418 I_AM_A_TEAPOT",
-							"421 MISDIRECTED_REQUEST",
-							"422 UNPROCESSABLE_CONTENT",
-							"422 UNPROCESSABLE_ENTITY",
-							"423 LOCKED",
-							"424 FAILED_DEPENDENCY",
-							"425 TOO_EARLY",
-							"426 UPGRADE_REQUIRED",
-							"428 PRECONDITION_REQUIRED",
-							"429 TOO_MANY_REQUESTS",
-							"431 REQUEST_HEADER_FIELDS_TOO_LARGE",
-							"451 UNAVAILABLE_FOR_LEGAL_REASONS",
-							"500 INTERNAL_SERVER_ERROR",
-							"501 NOT_IMPLEMENTED",
-							"502 BAD_GATEWAY",
-							"503 SERVICE_UNAVAILABLE",
-							"504 GATEWAY_TIMEOUT",
-							"505 HTTP_VERSION_NOT_SUPPORTED",
-							"506 VARIANT_ALSO_NEGOTIATES",
-							"507 INSUFFICIENT_STORAGE",
-							"508 LOOP_DETECTED",
-							"509 BANDWIDTH_LIMIT_EXCEEDED",
-							"510 NOT_EXTENDED",
-							"511 NETWORK_AUTHENTICATION_REQUIRED"
-						]
-					},
-					"errors": {
-						"type": "array",
-						"items": {
-							"type": "string"
-						}
-					},
-					"message": {
-						"type": "string"
-					},
-					"data": {
-						"type": "array",
-						"items": {
-							"$ref": "#/components/schemas/CutiJenisResponse"
-						}
-					},
-					"timestamp": {
-						"type": "string",
-						"format": "date-time"
 					}
 				}
 			},

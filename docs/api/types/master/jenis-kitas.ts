@@ -29,11 +29,6 @@ export type PageJenisKitasQuery = Page<JenisKitasQuery>;
 
 export type PageResultPageJenisKitasQuery = PageEnvelope<JenisKitasQuery>;
 
-export interface JenisKitasListResponse {
-	id?: number; // int64
-	nama?: string;
-}
-
-export type ListResultJenisKitasListResponse = Envelope<JenisKitasListResponse[]>;
+export type ListResultJenisKitasQuery = Envelope<JenisKitasQuery[]>;
 
 export type { DeletedResult, PageableObject, SavedResultLong, SortObject } from "../_shared";

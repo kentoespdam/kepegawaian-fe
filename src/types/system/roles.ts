@@ -31,11 +31,4 @@ export interface PrefRoleStoreRequest {
 
 export type ListResultPrefRole = Envelope<PrefRole[]>;
 
-export type {
-	DeletedResult,
-	PageableObject,
-	PrefPermission,
-	PrefRole,
-	SavedResultString,
-	SortObject,
-} from "../_shared";
+export type { DeletedResult, PageableObject, PrefRole, SavedResultString, SortObject } from "../_shared";

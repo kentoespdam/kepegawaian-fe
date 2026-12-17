@@ -75,4 +75,4 @@ export interface AppwriteUser {
 
 export type SavedResultAppwriteUser = Envelope<AppwriteUser>;
 
-export type { PageableObject, PrefPermission, PrefRole, SavedResultString, SortObject } from "../_shared";
+export type { PageableObject, PrefRole, SavedResultString, SortObject } from "../_shared";

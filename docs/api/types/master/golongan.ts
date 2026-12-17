@@ -32,12 +32,6 @@ export type PageGolonganQuery = Page<GolonganQuery>;
 
 export type PageResultPageGolonganQuery = PageEnvelope<GolonganQuery>;
 
-export interface GolonganListResponse {
-	id?: number; // int64
-	golongan?: string;
-	pangkat?: string;
-}
-
-export type ListResultGolonganListResponse = Envelope<GolonganListResponse[]>;
+export type ListResultGolonganQuery = Envelope<GolonganQuery[]>;
 
 export type { DeletedResult, PageableObject, SavedResultLong, SortObject } from "../_shared";

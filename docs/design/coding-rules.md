@@ -504,12 +504,10 @@ Review & test paling ketat. WAJIB:
 
 ## 8. RBAC
 
-- **TIDAK PERNAH** hardcode `role === 'admin'`. Selalu lewat
-  `hasPermission(permissions, PERMISSION.X, roles?)`.
-- **Sumber kebenaran = `getAccountSession()`** (`GET /account/me`) → `{ roles, permissions }`.
-  Server component: `verifySession()` + `getAccountSession()`; client: `useAuth()`.
-- Role `ADMIN` lolos otomatis (shortcut di `hasPermission` — dual-mode BE). `permissions` bisa
-  kosong untuk ADMIN — jangan hardcode ekspektasi sebaliknya.
+- **Permission-Only Guard (ADR-0050 / BE ADR-0063):** Tidak pernah cek `role === 'admin'` atau bypass berbasis role. Selalu lewat `hasPermission(permissions, PERMISSION.X)` (hanya mengecek `permissions.includes(p)`).
+- **Sumber kebenaran = `getAccountSession()`** (`GET /account/me`) → `{ roles, permissions }`. Server component: `verifySession()` + `getAccountSession()`; client: `useAuth()`.
+- **Format kanonik:** **underscore** (`{DOMAIN}_{ACTION}`, contoh `MASTER_WRITE`, `PEGAWAI_READ`) — 20 konstanta resmi di `src/lib/auth/permissions.ts`. `roles` hanya untuk tampilan badge informatif, bukan gating.
+- **Self-service:** rute mandiri (`/kepegawaian/dashboard`, `/cuti/pengajuan`, `/profil` self) cukup `verifySession()` + ownership check di BE tanpa permission khusus.
 - Akses ditolak di UI = **unmount (`return null`)**, **BUKAN** disable/CSS-hide.
 
 ```tsx
@@ -517,7 +515,7 @@ Review & test paling ketat. WAJIB:
 <Button disabled={!canEdit} className={!canEdit ? "hidden" : ""}>Edit</Button>
 
 // ✅ BENAR — unmount total
-{hasPermission(permissions, PERMISSION.EDIT) && <Button>Edit</Button>}
+{hasPermission(permissions, PERMISSION.PEGAWAI_WRITE) && <Button>Edit</Button>}
 ```
 
 ---
