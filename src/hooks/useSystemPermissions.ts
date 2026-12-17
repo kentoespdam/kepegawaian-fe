@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { systemKeys } from "@/hooks/keys/system-keys";
-import type { ListResultPrefPermission } from "@/types/system/permissions";
+import type { ListResultAppPermission } from "@/types/system/permissions";
 
 /** Fetch all available permissions (read-only catalog). */
 export function useAllPermissions() {
@@ -9,7 +9,7 @@ export function useAllPermissions() {
 		queryFn: async () => {
 			const res = await fetch("/api/proxy/system/permissions");
 			if (!res.ok) throw new Error("Gagal memuat katalog permission");
-			const body = (await res.json()) as ListResultPrefPermission;
+			const body = (await res.json()) as ListResultAppPermission;
 			return body.data ?? [];
 		},
 		staleTime: 5 * 60_000,

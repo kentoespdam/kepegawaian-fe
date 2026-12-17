@@ -46,9 +46,8 @@ describe("MASTER_GATE — sidebar menu modul Master (regresi bug app-shell role 
 	// Konstruksi sama persis dengan AppShell (src/components/app-shell.tsx)
 	const masterEntities = MASTER_ENTITIES.map((e) => ({ ...e, gate: MASTER_GATE }));
 
-	// Set permission role USER aktual dari BE (GET /system/roles, 2026-08-14):
-	// read-only, TANPA permission master sama sekali. Baca master tetap bisa via URL
-	// (GET /master/* terbuka utk semua login) — tapi menu sidebar harus disembunyikan.
+	// Set permission role USER (0 permission — ADR-0050 / BE ADR-0063):
+	// hanya self-service; menu master disembunyikan.
 	const roleUserPermissions = [
 		PERMISSION.CUTI_READ,
 		PERMISSION.KEPEGAWAIAN_READ,
@@ -56,19 +55,17 @@ describe("MASTER_GATE — sidebar menu modul Master (regresi bug app-shell role 
 		PERMISSION.PEGAWAI_READ,
 		PERMISSION.PENGGAJIAN_READ,
 		PERMISSION.PROFIL_READ,
-		PERMISSION.PROFIL_UPDATE,
 	];
 
-	it("role `user` (read-only, tanpa permission master) → menu master TIDAK tampil", () => {
-		// Gate lama any-of [READ, WRITE, DELETE] membuat menu muncul — bug.
+	it("role dengan read-only (tanpa permission master) → menu master TIDAK tampil", () => {
 		expect(filterVisibleEntities(masterEntities, roleUserPermissions)).toEqual([]);
 	});
 
-	it("MASTER:WRITE tanpa READ (admin, seed V31) → menu master tampil", () => {
+	it("MASTER_WRITE tanpa READ → menu master tampil", () => {
 		expect(filterVisibleEntities(masterEntities, [PERMISSION.MASTER_WRITE])).toHaveLength(masterEntities.length);
 	});
 
-	it("MASTER:DELETE → menu master tampil", () => {
+	it("MASTER_DELETE → menu master tampil", () => {
 		expect(filterVisibleEntities(masterEntities, [PERMISSION.MASTER_DELETE])).toHaveLength(masterEntities.length);
 	});
 
@@ -82,18 +79,12 @@ describe("MASTER_GATE — sidebar menu modul Master (regresi bug app-shell role 
 		).toHaveLength(masterEntities.length);
 	});
 
-	it("tanpa permission master → menu master tidak tampil", () => {
+	it("tanpa permission master → menu master tidak tampil (permission-only, tanpa shortcut)", () => {
 		expect(filterVisibleEntities(masterEntities, [])).toEqual([]);
-	});
-
-	it("role ADMIN tanpa permission master → menu tetap tampil (ADMIN shortcut)", () => {
-		// /account/me bisa return permissions kosong utk ADMIN (belum di-seed) —
-		// dual-mode BE tetap meloloskan; sidebar harus ikut menampilkan.
-		expect(filterVisibleEntities(masterEntities, [], ["ADMIN"])).toHaveLength(masterEntities.length);
 	});
 });
 
-describe("filterVisibleEntities — RBAC gate umum", () => {
+describe("filterVisibleEntities — RBAC gate umum (permission-only)", () => {
 	it("gate null (dashboard) → selalu tampil walau tanpa permission", () => {
 		expect(
 			filterVisibleEntities([{ id: "dashboard", label: "Dashboard", href: "/kepegawaian/dashboard", gate: null }], []),
@@ -108,52 +99,50 @@ describe("filterVisibleEntities — RBAC gate umum", () => {
 		expect(filterVisibleEntities(entities, [])).toHaveLength(0);
 	});
 
-	it("gate role names [ADMIN, HRD] → role HRD bisa lihat menu", () => {
-		// Reproduksi bug: kepegawaian entities pakai gate role names
+	it("Kepegawaian & Cuti Persetujuan gates → permission-only (tanpa role shortcut)", () => {
 		const kepegawaianEntities = [
 			{ id: "dashboard", label: "Dashboard", href: "/kepegawaian/dashboard", gate: null },
-			{ id: "pegawai", label: "Data Pegawai", href: "/kepegawaian/data", gate: ["ADMIN", "HRD"] },
-			{ id: "terminasi", label: "Terminasi", href: "/kepegawaian/terminasi", gate: ["ADMIN", "HRD"] },
+			{ id: "pegawai", label: "Data Pegawai", href: "/kepegawaian/data", gate: PERMISSION.PEGAWAI_READ },
+			{ id: "terminasi", label: "Terminasi", href: "/kepegawaian/terminasi", gate: PERMISSION.KEPEGAWAIAN_READ },
 		];
-		// HRD tanpa permission apapun → harusnya lihat semua 3
-		expect(filterVisibleEntities(kepegawaianEntities, [], ["HRD"])).toHaveLength(3);
-		// Role biasa (bukan ADMIN/HRD) → hanya dashboard
-		expect(filterVisibleEntities(kepegawaianEntities, [], ["USER"])).toHaveLength(1);
-		// ADMIN tanpa permissions → semua 3
-		expect(filterVisibleEntities(kepegawaianEntities, [], ["ADMIN"])).toHaveLength(3);
+		expect(filterVisibleEntities(kepegawaianEntities, [])).toHaveLength(1);
+		expect(filterVisibleEntities(kepegawaianEntities, [PERMISSION.PEGAWAI_READ])).toHaveLength(2);
+		expect(
+			filterVisibleEntities(kepegawaianEntities, [PERMISSION.PEGAWAI_READ, PERMISSION.KEPEGAWAIAN_READ]),
+		).toHaveLength(3);
 	});
 
-	it("Penggajian setting and proses batch sub-groups gate filtering", () => {
+	it("Penggajian setting & proses batch sub-groups gate filtering dengan PENGGAJIAN_READ", () => {
 		const settingEntities = [
 			{
 				id: "komponen-gaji",
 				label: "Setting Komponen Gaji",
 				href: "/penggajian/setup/komponen",
-				gate: PERMISSION.PENGGAJIAN_SETUP,
+				gate: PERMISSION.PENGGAJIAN_READ,
 			},
 			{
 				id: "pendapatan-non-pajak",
 				label: "Setting Pendapatan Non Pajak",
 				href: "/penggajian/setup/pendapatan-non-pajak",
-				gate: PERMISSION.PENGGAJIAN_SETUP,
+				gate: PERMISSION.PENGGAJIAN_READ,
 			},
 			{
 				id: "tunjangan",
 				label: "Setting Tunjangan",
 				href: "/penggajian/setup/tunjangan",
-				gate: PERMISSION.PENGGAJIAN_SETUP,
+				gate: PERMISSION.PENGGAJIAN_READ,
 			},
 			{
 				id: "parameter-setting",
 				label: "Setting Lain-lain",
 				href: "/penggajian/setup/lain-lain",
-				gate: PERMISSION.PENGGAJIAN_SETUP,
+				gate: PERMISSION.PENGGAJIAN_READ,
 			},
 			{
 				id: "potongan-tkk",
 				label: "Setting Ref Potongan TKK",
 				href: "/penggajian/setup/potongan-tkk",
-				gate: PERMISSION.PENGGAJIAN_SETUP,
+				gate: PERMISSION.PENGGAJIAN_READ,
 			},
 		];
 
@@ -162,44 +151,77 @@ describe("filterVisibleEntities — RBAC gate umum", () => {
 				id: "proses-gaji",
 				label: "01. Proses Gaji Bulanan",
 				href: "/penggajian/proses-gaji",
-				gate: PERMISSION.PENGGAJIAN_SETUP,
+				gate: PERMISSION.PENGGAJIAN_READ,
 			},
 			{
 				id: "verifikasi",
 				label: "02. Verifikasi Gapok, Tunjangan & Potongan",
 				href: "/penggajian/verifikasi",
-				gate: PERMISSION.PENGGAJIAN_VERIFY1,
+				gate: PERMISSION.PENGGAJIAN_READ,
 			},
 			{
 				id: "tambahan",
 				label: "03. Tambah Komponen Gaji",
 				href: "/penggajian/tambahan",
-				gate: PERMISSION.PENGGAJIAN_TAMBAHAN,
+				gate: PERMISSION.PENGGAJIAN_READ,
 			},
 			{
 				id: "persetujuan",
 				label: "04. Persetujuan Akhir",
 				href: "/penggajian/persetujuan",
-				gate: PERMISSION.PENGGAJIAN_APPROVE,
+				gate: PERMISSION.PENGGAJIAN_READ,
 			},
 		];
 
-		// Staf SDM (PENGGAJIAN_SETUP): sees all 5 setting items + proses-gaji (01)
-		expect(filterVisibleEntities(settingEntities, [PERMISSION.PENGGAJIAN_SETUP])).toHaveLength(5);
-		expect(filterVisibleEntities(prosesBatchEntities, [PERMISSION.PENGGAJIAN_SETUP])).toHaveLength(1);
+		expect(filterVisibleEntities(settingEntities, [PERMISSION.PENGGAJIAN_READ])).toHaveLength(5);
+		expect(filterVisibleEntities(prosesBatchEntities, [PERMISSION.PENGGAJIAN_READ])).toHaveLength(4);
+		expect(filterVisibleEntities(settingEntities, [])).toHaveLength(0);
+		expect(filterVisibleEntities(prosesBatchEntities, [])).toHaveLength(0);
+	});
 
-		// Manager SDM (PENGGAJIAN_VERIFY1): sees verifikasi (02)
-		expect(filterVisibleEntities(settingEntities, [PERMISSION.PENGGAJIAN_VERIFY1])).toHaveLength(0);
-		expect(filterVisibleEntities(prosesBatchEntities, [PERMISSION.PENGGAJIAN_VERIFY1])).toHaveLength(1);
+	it("matriks skenario ADR-0063 §6 (USER 0 perm, HRD 15 perm, ADMIN 20 perm, ADMIN 0 perm)", () => {
+		const navItems = [
+			{ id: "dashboard", label: "Dashboard", href: "/kepegawaian/dashboard", gate: null },
+			{ id: "pengajuan", label: "Pengajuan Cuti", href: "/cuti/pengajuan", gate: null },
+			{ id: "persetujuan", label: "Persetujuan Cuti", href: "/cuti/persetujuan", gate: PERMISSION.CUTI_APPROVE },
+			{ id: "pegawai", label: "Data Pegawai", href: "/kepegawaian/data", gate: PERMISSION.PEGAWAI_READ },
+			{ id: "terminasi", label: "Terminasi", href: "/kepegawaian/terminasi", gate: PERMISSION.KEPEGAWAIAN_READ },
+			{ id: "gaji", label: "Proses Gaji", href: "/penggajian/proses-gaji", gate: PERMISSION.PENGGAJIAN_READ },
+			{ id: "roles", label: "Manajemen Role", href: "/sistem/roles", gate: PERMISSION.SYSTEM_MANAGE_ROLE },
+			{ id: "users", label: "Manajemen User", href: "/sistem/users", gate: PERMISSION.SYSTEM_MANAGE_USER },
+		];
 
-		// Staf Keuangan (PENGGAJIAN_TAMBAHAN): sees tambahan (03)
-		expect(filterVisibleEntities(prosesBatchEntities, [PERMISSION.PENGGAJIAN_TAMBAHAN])).toHaveLength(1);
+		// USER (0 permission): hanya self-service
+		expect(filterVisibleEntities(navItems, []).map((e) => e.id)).toEqual(["dashboard", "pengajuan"]);
 
-		// Manager Keuangan (PENGGAJIAN_APPROVE): sees persetujuan (04)
-		expect(filterVisibleEntities(prosesBatchEntities, [PERMISSION.PENGGAJIAN_APPROVE])).toHaveLength(1);
+		// HRD (15 permission operasional): tanpa SYSTEM_MANAGE_*
+		const hrdPerms = [
+			PERMISSION.MASTER_WRITE,
+			PERMISSION.MASTER_DELETE,
+			PERMISSION.PEGAWAI_READ,
+			PERMISSION.PEGAWAI_WRITE,
+			PERMISSION.PEGAWAI_DELETE,
+			PERMISSION.KEPEGAWAIAN_READ,
+			PERMISSION.KEPEGAWAIAN_WRITE,
+			PERMISSION.KEPEGAWAIAN_DELETE,
+			PERMISSION.PROFIL_READ,
+			PERMISSION.PROFIL_APPROVE,
+			PERMISSION.CUTI_READ,
+			PERMISSION.CUTI_APPROVE,
+			PERMISSION.CUTI_WRITE,
+			PERMISSION.PENGGAJIAN_READ,
+			PERMISSION.LAPORAN_READ,
+		];
+		expect(filterVisibleEntities(navItems, hrdPerms).map((e) => e.id)).toEqual([
+			"dashboard",
+			"pengajuan",
+			"persetujuan",
+			"pegawai",
+			"terminasi",
+			"gaji",
+		]);
 
-		// Admin sees all
-		expect(filterVisibleEntities(settingEntities, [], ["ADMIN"])).toHaveLength(5);
-		expect(filterVisibleEntities(prosesBatchEntities, [], ["ADMIN"])).toHaveLength(4);
+		// ADMIN (20 permission lengkap): semua 8 item tampil
+		expect(filterVisibleEntities(navItems, Object.values(PERMISSION))).toHaveLength(8);
 	});
 });

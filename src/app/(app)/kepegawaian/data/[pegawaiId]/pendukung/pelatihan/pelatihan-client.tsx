@@ -116,15 +116,15 @@ function PelatihanToolbar({
 
 export default function PelatihanPage() {
 	const { permissions } = useAuth();
-	if (!hasPermission(permissions, PERMISSION.PEGAWAI_READ)) forbidden();
+	if (!hasPermission(permissions, PERMISSION.PROFIL_READ)) forbidden();
 
 	const params = useParams<{ pegawaiId: string }>();
 	const sp = useSearchParams();
 	const pegawaiId = params.pegawaiId;
 
-	const canCreate = hasPermission(permissions, PERMISSION.PEGAWAI_WRITE);
-	const canUpdate = hasPermission(permissions, PERMISSION.PEGAWAI_WRITE);
-	const canDelete = hasPermission(permissions, PERMISSION.PEGAWAI_DELETE);
+	const canCreate = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
+	const canUpdate = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
+	const canDelete = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
 
 	const jenisPelatihanOpts = useFkOptions("jenis-pelatihan");
 
@@ -161,7 +161,7 @@ export default function PelatihanPage() {
 			if (jenisPelatihanId) params.jenisPelatihanId = jenisPelatihanId;
 			if (lembaga) params.lembaga = lembaga;
 			const qs = new URLSearchParams(params).toString();
-			const res = await fetch(`/api/proxy/profil/pelatihan?${qs}`);
+			const res = await fetch(`/api/proxy/admin/profil/pelatihan?${qs}`);
 			throwIfNotOk(res, "Gagal memuat data pelatihan");
 			const body = (await res.json()) as PageResultPagePelatihanQuery;
 			return body.data;
@@ -234,10 +234,10 @@ export default function PelatihanPage() {
 						ref="PROFIL_PELATIHAN"
 						refId={selectedRow.id ?? ""}
 						queryKey={["lampiran"]}
-						listUrl={`/api/proxy/profil/pelatihan/${selectedRow.id}/lampiran`}
+						listUrl={`/api/proxy/admin/profil/pelatihan/${selectedRow.id}/lampiran`}
 						uploadUrl="/api/proxy/admin/profil/pelatihan/lampiran"
 						deleteUrl={(id) => `/api/proxy/admin/profil/pelatihan/lampiran/${id}`}
-						viewUrl={(id) => `/api/proxy/profil/pelatihan/lampiran/${id}/file`}
+						viewUrl={(id) => `/api/proxy/admin/profil/pelatihan/lampiran/${id}/file`}
 						hideUpload={!canUpdate}
 						hideDelete={!canDelete}
 					/>

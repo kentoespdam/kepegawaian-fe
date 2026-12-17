@@ -23,7 +23,7 @@ interface SanksiManagerProps {
 	items: SanksiRow[];
 }
 export function SanksiManager({ jenisSpId, items }: SanksiManagerProps) {
-	const { roles, permissions } = useAuth();
+	const { permissions } = useAuth();
 	const { create, update, remove } = useSanksiMutations(jenisSpId);
 	const [dialogOpen, setDialogOpen] = useState(false);
 	const [editingItem, setEditingItem] = useState<SanksiRow | null>(null);
@@ -31,8 +31,8 @@ export function SanksiManager({ jenisSpId, items }: SanksiManagerProps) {
 	const [error, setError] = useState<string | null>(null);
 	const [delErr, setDelErr] = useState<string | null>(null);
 	const [isSubmitting, setIsSubmitting] = useState(false);
-	const canUpdate = hasPermission(permissions, PERMISSION.MASTER_WRITE, roles);
-	const canDelete = hasPermission(permissions, PERMISSION.MASTER_DELETE, roles);
+	const canUpdate = hasPermission(permissions, PERMISSION.MASTER_WRITE);
+	const canDelete = hasPermission(permissions, PERMISSION.MASTER_DELETE);
 
 	const dClose = () => {
 		setDialogOpen(false);

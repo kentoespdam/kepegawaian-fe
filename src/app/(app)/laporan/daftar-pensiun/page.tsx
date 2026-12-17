@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default async function DaftarPensiunReportPage() {
-	const [, { permissions, roles }] = await Promise.all([verifySession(), getAccountSession()]);
-	if (!hasPermission(permissions, PERMISSION.LAPORAN_READ, roles)) forbidden();
+	const [, { permissions }] = await Promise.all([verifySession(), getAccountSession()]);
+	if (!hasPermission(permissions, PERMISSION.LAPORAN_READ)) forbidden();
 
 	return (
 		<Suspense fallback={<div className="p-6 text-muted-foreground">Memuat...</div>}>

@@ -92,15 +92,15 @@ function PengalamanToolbar({
 
 export default function PengalamanKerjaPage() {
 	const { permissions } = useAuth();
-	if (!hasPermission(permissions, PERMISSION.PEGAWAI_READ)) forbidden();
+	if (!hasPermission(permissions, PERMISSION.PROFIL_READ)) forbidden();
 
 	const params = useParams<{ pegawaiId: string }>();
 	const sp = useSearchParams();
 	const pegawaiId = params.pegawaiId;
 
-	const canCreate = hasPermission(permissions, PERMISSION.PEGAWAI_WRITE);
-	const canUpdate = hasPermission(permissions, PERMISSION.PEGAWAI_WRITE);
-	const canDelete = hasPermission(permissions, PERMISSION.PEGAWAI_DELETE);
+	const canCreate = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
+	const canUpdate = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
+	const canDelete = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
 
 	const sessionQuery = usePegawaiSession(pegawaiId);
 	const nik = sessionQuery.data?.nik;
@@ -132,7 +132,7 @@ export default function PengalamanKerjaPage() {
 			if (namaPerusahaan) params.namaPerusahaan = namaPerusahaan;
 			if (jabatan) params.jabatan = jabatan;
 			const qs = new URLSearchParams(params).toString();
-			const res = await fetch(`/api/proxy/profil/pengalaman-kerja?${qs}`);
+			const res = await fetch(`/api/proxy/admin/profil/pengalaman-kerja?${qs}`);
 			throwIfNotOk(res, "Gagal memuat data pengalaman kerja");
 			const body = (await res.json()) as PageResultPagePengalamanKerjaQuery;
 			return body.data;
@@ -203,10 +203,10 @@ export default function PengalamanKerjaPage() {
 						ref="PROFIL_PENGALAMAN_KERJA"
 						refId={selectedRow.id ?? ""}
 						queryKey={["lampiran"]}
-						listUrl={`/api/proxy/profil/pengalaman-kerja/lampiran/${selectedRow.id}/list`}
+						listUrl={`/api/proxy/admin/profil/pengalaman-kerja/lampiran/${selectedRow.id}/list`}
 						uploadUrl="/api/proxy/admin/profil/pengalaman-kerja/lampiran"
 						deleteUrl={(id) => `/api/proxy/admin/profil/pengalaman-kerja/lampiran/${id}`}
-						viewUrl={(id) => `/api/proxy/profil/pengalaman-kerja/lampiran/${id}/file`}
+						viewUrl={(id) => `/api/proxy/admin/profil/pengalaman-kerja/lampiran/${id}/file`}
 						hideUpload={!canUpdate}
 						hideDelete={!canDelete}
 					/>

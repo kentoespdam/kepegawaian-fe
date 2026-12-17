@@ -50,6 +50,8 @@ export function DataPegawaiClient() {
 	const router = useRouter();
 	const { permissions } = useAuth();
 	const canWrite = hasPermission(permissions, PERMISSION.PEGAWAI_WRITE);
+	const canReadProfil = hasPermission(permissions, PERMISSION.PROFIL_READ);
+	const visibleTabs = canReadProfil ? TABS : TABS.filter((t) => t.id !== "nonpegawai");
 	const [editProfilId, setEditProfilId] = useState<string | null>(null);
 	const [editGajiId, setEditGajiId] = useState<string | null>(null);
 
@@ -77,7 +79,7 @@ export function DataPegawaiClient() {
 	return (
 		<div>
 			<div className="flex gap-1 mb-4 border-b">
-				{TABS.map((t) => (
+				{visibleTabs.map((t) => (
 					<button
 						key={t.id}
 						type="button"

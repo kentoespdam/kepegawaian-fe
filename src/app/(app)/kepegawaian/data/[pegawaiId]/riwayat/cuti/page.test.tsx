@@ -109,7 +109,7 @@ function mockDefaultFetch(kuota: typeof MOCK_KUOTA_PAGE_CONTENT = MOCK_KUOTA_PAG
 function renderPage() {
 	const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 	return render(
-		<RolesProvider roles={["admin"]} permissions={[PERMISSION.PEGAWAI_READ]}>
+		<RolesProvider roles={["admin"]} permissions={[PERMISSION.CUTI_READ]}>
 			<QueryClientProvider client={qc}>
 				<CutiPage />
 			</QueryClientProvider>

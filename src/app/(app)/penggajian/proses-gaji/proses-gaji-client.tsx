@@ -188,12 +188,9 @@ interface ProsesGajiClientProps {
 }
 
 export function ProsesGajiClient({ userName }: ProsesGajiClientProps) {
-	const { permissions, roles } = useAuth();
-	const canDelete = hasPermission(permissions, PERMISSION.PENGGAJIAN_DELETE, roles);
-	const canProcess =
-		hasPermission(permissions, PERMISSION.PENGGAJIAN_PROCESS, roles) ||
-		hasPermission(permissions, PERMISSION.PENGGAJIAN_WRITE, roles) ||
-		hasPermission(permissions, PERMISSION.PENGGAJIAN_SETUP, roles);
+	const { permissions } = useAuth();
+	const canDelete = hasPermission(permissions, PERMISSION.PENGGAJIAN_DELETE);
+	const canProcess = hasPermission(permissions, PERMISSION.PENGGAJIAN_PROCESS);
 
 	const { page, size, sortBy, sortDir, filters, setP, setFilter, resetAll } = useMasterSearchParams(ENTITY, BASE);
 	const [createOpen, setCreateOpen] = useState(false);
@@ -264,9 +261,9 @@ export function ProsesGajiClient({ userName }: ProsesGajiClientProps) {
 					const isReprocessEligible = canProcess && (b.status === "PENDING" || b.status === "FAILED");
 					const isDeleteEligible = canDelete && b.status !== "FINISHED" && b.status !== "PROSES";
 
-					const canVerify1 = hasPermission(permissions, PERMISSION.PENGGAJIAN_VERIFY1, roles);
-					const canTambahan = hasPermission(permissions, PERMISSION.PENGGAJIAN_TAMBAHAN, roles);
-					const canApprove = hasPermission(permissions, PERMISSION.PENGGAJIAN_APPROVE, roles);
+					const canVerify1 = hasPermission(permissions, PERMISSION.PENGGAJIAN_PROCESS);
+					const canTambahan = hasPermission(permissions, PERMISSION.PENGGAJIAN_PROCESS);
+					const canApprove = hasPermission(permissions, PERMISSION.PENGGAJIAN_PROCESS);
 
 					// Next step navigation target with period query parameters
 					const nextStep = (() => {
@@ -341,7 +338,7 @@ export function ProsesGajiClient({ userName }: ProsesGajiClientProps) {
 				},
 			},
 		];
-	}, [canProcess, canDelete, permissions, roles, list]);
+	}, [canProcess, canDelete, permissions, list]);
 
 	return (
 		<div className="flex flex-col gap-6">

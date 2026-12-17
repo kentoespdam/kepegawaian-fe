@@ -27,9 +27,9 @@ export function PotonganTkkClient() {
 	const cfg = potonganTkkConfig;
 	const { page, size, sortBy, sortDir, filters, setP, setFilter, resetAll } = useMasterSearchParams(ENTITY, BASE);
 
-	const { roles, permissions } = useAuth();
-	const canWrite = hasPermission(permissions, PERMISSION.PENGGAJIAN_SETUP, roles);
-	const canDelete = hasPermission(permissions, PERMISSION.PENGGAJIAN_SETUP, roles);
+	const { permissions } = useAuth();
+	const canWrite = hasPermission(permissions, PERMISSION.PENGGAJIAN_WRITE);
+	const canDelete = hasPermission(permissions, PERMISSION.PENGGAJIAN_DELETE);
 
 	const [editing, setEditing] = useState<GajiPotonganTkkResponse | null>(null);
 	const [deleting, setDeleting] = useState<Record<string, unknown> | null>(null);

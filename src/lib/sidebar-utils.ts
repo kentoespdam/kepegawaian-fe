@@ -30,18 +30,13 @@ export interface SidebarEntity {
 	gate?: string | string[] | null;
 } /**
  * Filter entities per RBAC gate — `null` = selalu tampil, string = satu permission,
- * string[] = any-of. `roles` diteruskan ke hasPermission utk ADMIN shortcut
- * (ADMIN lolos walau list permissions kosong — FE-GUIDE §7). Dipakai AppShell.
+ * string[] = any-of. Permission-only (ADR-0050 / BE ADR-0063): tanpa role bypass.
  */
-export function filterVisibleEntities(
-	entities: readonly SidebarEntity[],
-	permissions: string[],
-	roles?: string[],
-): SidebarEntity[] {
+export function filterVisibleEntities(entities: readonly SidebarEntity[], permissions: string[]): SidebarEntity[] {
 	return entities.filter((e) => {
 		const gate = entityGate(e);
 		if (gate === null) return true;
 		const gates = Array.isArray(gate) ? gate : [gate];
-		return gates.some((g) => hasPermission(permissions, g as Permission, roles));
+		return gates.some((g) => hasPermission(permissions, g as Permission));
 	});
 }

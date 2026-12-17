@@ -10,7 +10,6 @@ import { Input } from "@/components/ui/input";
 import { systemKeys } from "@/hooks/keys/system-keys";
 import { useRoleManagement } from "@/hooks/sistem/useRoleManagement";
 import { cn } from "@/lib/utils";
-import type { PrefPermission } from "@/types/system/permissions";
 import type { PrefRole } from "@/types/system/roles";
 import {
 	filterGroups,
@@ -24,7 +23,7 @@ interface RolePermissionDialogProps {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 	role: PrefRole | null;
-	allPermissions: PrefPermission[];
+	allPermissions: string[];
 	isLoadingPermissions?: boolean;
 }
 
@@ -43,7 +42,7 @@ export function RolePermissionDialog({
 	const [pendingKeys, _setPendingKeys] = useState<Set<string>>(new Set());
 	const [isBatchPending, setIsBatchPending] = useState(false);
 
-	const activePermSet = new Set((role?.permissions ?? []).map((p) => p.name).filter(Boolean) as string[]);
+	const activePermSet = new Set((role?.permissions ?? []).filter(Boolean) as string[]);
 	const parsedPermissions = parsePermissions(allPermissions);
 	const groupedModules = groupByModule(parsedPermissions);
 	const filteredGroups = filterGroups(groupedModules, activePermSet, searchQuery, statusFilter, selectedModule);

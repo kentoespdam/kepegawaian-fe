@@ -6,7 +6,10 @@ import { useState } from "react";
 import { DataTable } from "@/components/data-table";
 import { DataTablePagination } from "@/components/data-table-pagination";
 import { Button } from "@/components/ui/button";
+import { useAuth } from "@/hooks/useAuth";
 import { TERMINASI_TABS, useTerminasiTable } from "@/hooks/useTerminasiTable";
+import { hasPermission } from "@/lib/auth/can";
+import { PERMISSION } from "@/lib/auth/permissions";
 import { formatDate } from "@/lib/utils";
 import type { PegawaiResponse, RiwayatTerminasiQuery } from "@/types/kepegawaian/riwayat";
 import { TerminasiFormSheet } from "./terminasi-form-sheet";
@@ -27,6 +30,8 @@ export function TerminasiClient() {
 		nav,
 	} = useTerminasiTable();
 
+	const { permissions } = useAuth();
+	const canWrite = hasPermission(permissions, PERMISSION.KEPEGAWAIAN_WRITE);
 	const [sheetOpen, setSheetOpen] = useState(false);
 	const [prefillPegawai, setPrefillPegawai] = useState<PegawaiResponse | null>(null);
 
@@ -73,23 +78,27 @@ export function TerminasiClient() {
 				</span>
 			),
 		},
-		{
-			id: "aksi",
-			header: "Aksi",
-			sticky: true,
-			cell: (i: PegawaiResponse) => (
-				<Button
-					type="button"
-					variant="outline"
-					size="xs"
-					onClick={() => handleOpenForm(i)}
-					title="Proses Terminasi Pegawai Ini"
-				>
-					<UserMinus className="size-3.5 mr-1 text-destructive" />
-					Terminasi
-				</Button>
-			),
-		},
+		...(canWrite
+			? [
+					{
+						id: "aksi",
+						header: "Aksi",
+						sticky: true,
+						cell: (i: PegawaiResponse) => (
+							<Button
+								type="button"
+								variant="outline"
+								size="xs"
+								onClick={() => handleOpenForm(i)}
+								title="Proses Terminasi Pegawai Ini"
+							>
+								<UserMinus className="size-3.5 mr-1 text-destructive" />
+								Terminasi
+							</Button>
+						),
+					},
+				]
+			: []),
 	] as const;
 
 	const sudahTerminasiColumns = [
@@ -237,12 +246,14 @@ export function TerminasiClient() {
 					)}
 				</div>
 
-				<div>
-					<Button type="button" onClick={() => handleOpenForm()}>
-						<Plus className="size-4 mr-1.5" />
-						Tambah Terminasi
-					</Button>
-				</div>
+				{canWrite && (
+					<div>
+						<Button type="button" onClick={() => handleOpenForm()}>
+							<Plus className="size-4 mr-1.5" />
+							Tambah Terminasi
+						</Button>
+					</div>
+				)}
 			</div>
 
 			{/* Main Data Table */}

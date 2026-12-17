@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default async function StrukturOrganisasiReportPage() {
-	const [, { permissions, roles }] = await Promise.all([verifySession(), getAccountSession()]);
-	if (!hasPermission(permissions, PERMISSION.LAPORAN_READ, roles)) {
+	const [, { permissions }] = await Promise.all([verifySession(), getAccountSession()]);
+	if (!hasPermission(permissions, PERMISSION.LAPORAN_READ)) {
 		forbidden();
 	}
 

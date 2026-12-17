@@ -84,8 +84,8 @@ const ICON_TILE = "flex size-11 items-center justify-center rounded-lg bg-muted 
 export default async function Home() {
 	const [user, { roles, permissions }] = await Promise.all([verifySession(), getAccountSession()]);
 
-	const canReadPegawai = hasPermission(permissions, PERMISSION.PEGAWAI_READ, roles);
-	const canApproveProfil = hasPermission(permissions, PERMISSION.PROFIL_APPROVE, roles);
+	const canReadPegawai = hasPermission(permissions, PERMISSION.PEGAWAI_READ);
+	const canApproveProfil = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
 
 	const initial = user.name?.charAt(0).toUpperCase() ?? "P";
 	const formattedDate = new Intl.DateTimeFormat("id-ID", {

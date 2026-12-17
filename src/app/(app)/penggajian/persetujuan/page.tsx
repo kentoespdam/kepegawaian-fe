@@ -2,13 +2,13 @@ import { forbidden, getAccountSession, getPegawaiSession, hasPermission, PERMISS
 import { PersetujuanClient } from "./persetujuan-client";
 
 export default async function PersetujuanPage() {
-	const [{ user, pegawai }, { roles, permissions }] = await Promise.all([
+	const [{ user, pegawai }, { permissions }] = await Promise.all([
 		getPegawaiSession(),
 		getAccountSession(),
 		verifySession(),
 	]);
 
-	if (!hasPermission(permissions, PERMISSION.PENGGAJIAN_APPROVE, roles)) {
+	if (!hasPermission(permissions, PERMISSION.PENGGAJIAN_READ)) {
 		forbidden();
 	}
 

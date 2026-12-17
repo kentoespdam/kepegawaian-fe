@@ -18,7 +18,7 @@ function renderWithProviders() {
 		defaultOptions: { queries: { retry: false } },
 	});
 	return render(
-		<AuthProvider roles={["admin"]} permissions={["PENGGAJIAN:SETUP"]}>
+		<AuthProvider roles={["admin"]} permissions={["PENGGAJIAN_WRITE", "PENGGAJIAN_DELETE"]}>
 			<QueryClientProvider client={qc}>
 				<KomponenClient />
 			</QueryClientProvider>

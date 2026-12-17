@@ -90,7 +90,7 @@ export function PendidikanFormSheet({ pegawaiId: _pegawaiId, nik, editingId, isO
 	const detailQuery = useQuery({
 		queryKey: profilKeys.pendidikan.detail(editingId),
 		queryFn: async () => {
-			const res = await fetch(`/api/proxy/profil/pendidikan/${editingId}`);
+			const res = await fetch(`/api/proxy/admin/profil/pendidikan/${editingId}`);
 			if (!res.ok) throw new Error("Gagal memuat data pendidikan");
 			const body = (await res.json()) as SingleResultPendidikanQuery;
 			return body.data;

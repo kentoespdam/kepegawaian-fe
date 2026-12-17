@@ -50,7 +50,7 @@ function asPage<T>(items: T[]) {
 
 function createWrapper(
 	roles = ["admin"],
-	permissions = ["PENGGAJIAN:SETUP", "PENGGAJIAN:DELETE", "PENGGAJIAN:PROCESS"],
+	permissions = ["PENGGAJIAN_READ", "PENGGAJIAN_DELETE", "PENGGAJIAN_PROCESS"],
 ) {
 	return function Wrapper({ children }: { children: ReactNode }) {
 		const qc = new QueryClient({
@@ -233,7 +233,7 @@ describe("ProsesGajiClient", () => {
 		});
 
 		render(<ProsesGajiClient userName="Budi" />, {
-			wrapper: createWrapper(["admin"], ["PENGGAJIAN:VERIFY1", "PENGGAJIAN:TAMBAHAN", "PENGGAJIAN:APPROVE"]),
+			wrapper: createWrapper(["admin"], ["PENGGAJIAN_PROCESS"]),
 		});
 
 		await waitFor(() => {
@@ -255,9 +255,9 @@ describe("ProsesGajiClient", () => {
 			"/penggajian/batch": asPage(batches),
 		});
 
-		// User without admin role and without PENGGAJIAN:VERIFY1
+		// User without PENGGAJIAN_PROCESS
 		render(<ProsesGajiClient userName="Budi" />, {
-			wrapper: createWrapper(["user"], ["PENGGAJIAN:SETUP"]),
+			wrapper: createWrapper(["user"], ["PENGGAJIAN_READ"]),
 		});
 
 		await waitFor(() => {

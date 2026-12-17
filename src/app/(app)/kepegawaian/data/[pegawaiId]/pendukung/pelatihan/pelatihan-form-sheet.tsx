@@ -81,7 +81,7 @@ export function PelatihanFormSheet({ pegawaiId: _pegawaiId, nik, editingId, isOp
 	const detailQuery = useQuery({
 		queryKey: profilKeys.pelatihan.detail(editingId),
 		queryFn: async () => {
-			const res = await fetch(`/api/proxy/profil/pelatihan/${editingId}`);
+			const res = await fetch(`/api/proxy/admin/profil/pelatihan/${editingId}`);
 			if (!res.ok) throw new Error("Gagal memuat data pelatihan");
 			const body = (await res.json()) as SingleResultPelatihanDetail;
 			return body.data;

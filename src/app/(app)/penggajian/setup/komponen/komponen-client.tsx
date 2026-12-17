@@ -44,9 +44,9 @@ export function KomponenClient() {
 		ENTITY,
 		KOMPONEN_BASE,
 	);
-	const { roles, permissions } = useAuth();
-	const canWrite = hasPermission(permissions, PERMISSION.PENGGAJIAN_SETUP, roles);
-	const canDelete = hasPermission(permissions, PERMISSION.PENGGAJIAN_SETUP, roles);
+	const { permissions } = useAuth();
+	const canWrite = hasPermission(permissions, PERMISSION.PENGGAJIAN_WRITE);
+	const canDelete = hasPermission(permissions, PERMISSION.PENGGAJIAN_DELETE);
 
 	const [selectedProfilId, setSelectedProfilId] = useState<number | null>(() => {
 		const urlProfilId = sp.get("profilId");

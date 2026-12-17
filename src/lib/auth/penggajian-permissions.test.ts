@@ -2,31 +2,24 @@ import { describe, expect, it } from "vitest";
 import { hasPermission } from "./can";
 import { PERMISSION } from "./permissions";
 
-describe("Penggajian permissions", () => {
-	it("has 4 granular penggajian permissions", () => {
-		expect(PERMISSION.PENGGAJIAN_SETUP).toBe("PENGGAJIAN:SETUP");
-		expect(PERMISSION.PENGGAJIAN_VERIFY1).toBe("PENGGAJIAN:VERIFY1");
-		expect(PERMISSION.PENGGAJIAN_TAMBAHAN).toBe("PENGGAJIAN:TAMBAHAN");
-		expect(PERMISSION.PENGGAJIAN_APPROVE).toBe("PENGGAJIAN:APPROVE");
+describe("Penggajian permissions (ADR-0050 / BE ADR-0063)", () => {
+	it("has 4 official underscore penggajian permissions", () => {
+		expect(PERMISSION.PENGGAJIAN_READ).toBe("PENGGAJIAN_READ");
+		expect(PERMISSION.PENGGAJIAN_WRITE).toBe("PENGGAJIAN_WRITE");
+		expect(PERMISSION.PENGGAJIAN_PROCESS).toBe("PENGGAJIAN_PROCESS");
+		expect(PERMISSION.PENGGAJIAN_DELETE).toBe("PENGGAJIAN_DELETE");
 	});
 
-	it("has legacy broad permissions", () => {
-		expect(PERMISSION.PENGGAJIAN_READ).toBe("PENGGAJIAN:READ");
-		expect(PERMISSION.PENGGAJIAN_WRITE).toBe("PENGGAJIAN:WRITE");
-		expect(PERMISSION.PENGGAJIAN_PROCESS).toBe("PENGGAJIAN:PROCESS");
-		expect(PERMISSION.PENGGAJIAN_DELETE).toBe("PENGGAJIAN:DELETE");
+	it("permission-only: empty permissions always denied", () => {
+		expect(hasPermission([], PERMISSION.PENGGAJIAN_READ)).toBe(false);
+		expect(hasPermission([], PERMISSION.PENGGAJIAN_WRITE)).toBe(false);
+		expect(hasPermission([], PERMISSION.PENGGAJIAN_PROCESS)).toBe(false);
+		expect(hasPermission([], PERMISSION.PENGGAJIAN_DELETE)).toBe(false);
 	});
 
-	it("ADMIN bypasses all permissions", () => {
-		expect(hasPermission([], PERMISSION.PENGGAJIAN_SETUP, ["ADMIN"])).toBe(true);
-		expect(hasPermission([], PERMISSION.PENGGAJIAN_VERIFY1, ["admin"])).toBe(true);
-		expect(hasPermission([], PERMISSION.PENGGAJIAN_TAMBAHAN, ["ADMIN"])).toBe(true);
-		expect(hasPermission([], PERMISSION.PENGGAJIAN_APPROVE, ["ADMIN"])).toBe(true);
-	});
-
-	it("non-ADMIN requires matching permission", () => {
-		expect(hasPermission(["PENGGAJIAN:SETUP"], PERMISSION.PENGGAJIAN_SETUP)).toBe(true);
-		expect(hasPermission(["PENGGAJIAN:SETUP"], PERMISSION.PENGGAJIAN_VERIFY1)).toBe(false);
-		expect(hasPermission(["PENGGAJIAN:VERIFY1"], PERMISSION.PENGGAJIAN_SETUP)).toBe(false);
+	it("requires exact matching permission", () => {
+		expect(hasPermission([PERMISSION.PENGGAJIAN_READ], PERMISSION.PENGGAJIAN_READ)).toBe(true);
+		expect(hasPermission([PERMISSION.PENGGAJIAN_READ], PERMISSION.PENGGAJIAN_PROCESS)).toBe(false);
+		expect(hasPermission([PERMISSION.PENGGAJIAN_WRITE], PERMISSION.PENGGAJIAN_DELETE)).toBe(false);
 	});
 });

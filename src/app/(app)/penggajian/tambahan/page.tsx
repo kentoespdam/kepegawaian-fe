@@ -2,13 +2,13 @@ import { forbidden, getAccountSession, getPegawaiSession, hasPermission, PERMISS
 import { TambahanClient } from "./tambahan-client";
 
 export default async function TambahanPage() {
-	const [{ user, pegawai }, { roles, permissions }] = await Promise.all([
+	const [{ user, pegawai }, { permissions }] = await Promise.all([
 		getPegawaiSession(),
 		getAccountSession(),
 		verifySession(),
 	]);
 
-	if (!hasPermission(permissions, PERMISSION.PENGGAJIAN_TAMBAHAN, roles)) {
+	if (!hasPermission(permissions, PERMISSION.PENGGAJIAN_READ)) {
 		forbidden();
 	}
 

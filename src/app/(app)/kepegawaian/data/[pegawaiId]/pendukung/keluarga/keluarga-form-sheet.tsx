@@ -69,7 +69,7 @@ export function KeluargaFormSheet({ pegawaiId: _pegawaiId, nik, editingId, isOpe
 	const detailQuery = useQuery({
 		queryKey: profilKeys.keluarga.detail(editingId),
 		queryFn: async () => {
-			const res = await fetch(`/api/proxy/profil/keluarga/${editingId}`);
+			const res = await fetch(`/api/proxy/admin/profil/keluarga/${editingId}`);
 			if (!res.ok) throw new Error("Gagal memuat data keluarga");
 			const body = (await res.json()) as SingleResultProfilKeluargaDetail;
 			return body.data;

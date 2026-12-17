@@ -24,7 +24,7 @@ interface BadgeManagerProps {
 	items: BadgeItem[];
 }
 export function BadgeManager({ entity, profesiId, items }: BadgeManagerProps) {
-	const { roles, permissions } = useAuth();
+	const { permissions } = useAuth();
 	const { create, update, remove } = useBadgeMutations(entity, profesiId);
 	const [dialogOpen, setDialogOpen] = useState(false);
 	const [editingItem, setEditingItem] = useState<BadgeItem | null>(null);
@@ -32,8 +32,8 @@ export function BadgeManager({ entity, profesiId, items }: BadgeManagerProps) {
 	const [error, setError] = useState<string | null>(null);
 	const [delErr, setDelErr] = useState<string | null>(null);
 	const label = entity === "apd" ? "APD" : "Alat Kerja";
-	const canUpdate = hasPermission(permissions, PERMISSION.MASTER_WRITE, roles);
-	const canDelete = hasPermission(permissions, PERMISSION.MASTER_DELETE, roles);
+	const canUpdate = hasPermission(permissions, PERMISSION.MASTER_WRITE);
+	const canDelete = hasPermission(permissions, PERMISSION.MASTER_DELETE);
 
 	const handleSubmit = async (data: { nama: string }) => {
 		setError(null);

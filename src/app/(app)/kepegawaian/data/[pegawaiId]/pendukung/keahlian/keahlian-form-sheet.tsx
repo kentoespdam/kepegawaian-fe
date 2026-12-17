@@ -74,7 +74,7 @@ export function KeahlianFormSheet({ pegawaiId: _pegawaiId, nik, editingId, isOpe
 	const detailQuery = useQuery({
 		queryKey: profilKeys.keahlian.detail(editingId),
 		queryFn: async () => {
-			const res = await fetch(`/api/proxy/profil/keahlian/${editingId}`);
+			const res = await fetch(`/api/proxy/admin/profil/keahlian/${editingId}`);
 			if (!res.ok) throw new Error("Gagal memuat data keahlian");
 			const body = (await res.json()) as SingleResultKeahlianDetail;
 			return body.data;

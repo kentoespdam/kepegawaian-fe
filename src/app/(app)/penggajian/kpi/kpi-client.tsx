@@ -12,8 +12,11 @@ import { Input } from "@/components/ui/input";
 import { KPI_COLUMNS } from "@/config/penggajian/kpi.config";
 import { useKpiList } from "@/hooks/penggajian/useKpiList";
 import { useDeleteKpi } from "@/hooks/penggajian/useKpiMutations";
+import { useAuth } from "@/hooks/useAuth";
 import { useFkOptions } from "@/hooks/useFkOptions";
 import { penggajianApi } from "@/lib/api/penggajian-client";
+import { hasPermission } from "@/lib/auth/can";
+import { PERMISSION } from "@/lib/auth/permissions";
 import type { GajiKpiResponse } from "@/types/penggajian/kpi";
 import { KpiFormDialog } from "./_components/kpi-form-dialog";
 import { UploadKpiDialog } from "./_components/upload-kpi-dialog";
@@ -36,6 +39,9 @@ export function KpiClient() {
 		pageView,
 	} = useKpiList();
 
+	const { permissions } = useAuth();
+	const canWrite = hasPermission(permissions, PERMISSION.PENGGAJIAN_WRITE);
+	const canDelete = hasPermission(permissions, PERMISSION.PENGGAJIAN_DELETE);
 	const organisasiOpts = useFkOptions("organisasi");
 
 	const [formOpen, setFormOpen] = useState(false);
@@ -107,20 +113,24 @@ export function KpiClient() {
 						<FileDown className="size-3.5" />
 						Unduh Template
 					</Button>
-					<Button
-						type="button"
-						variant="outline"
-						size="sm"
-						onClick={() => setUploadOpen(true)}
-						className="gap-1.5 h-9 text-xs"
-					>
-						<Upload className="size-3.5" />
-						Upload Excel
-					</Button>
-					<Button type="button" size="sm" onClick={handleOpenCreate} className="gap-1.5 h-9 text-xs">
-						<Plus className="size-3.5" />
-						Tambah Data
-					</Button>
+					{canWrite && (
+						<>
+							<Button
+								type="button"
+								variant="outline"
+								size="sm"
+								onClick={() => setUploadOpen(true)}
+								className="gap-1.5 h-9 text-xs"
+							>
+								<Upload className="size-3.5" />
+								Upload Excel
+							</Button>
+							<Button type="button" size="sm" onClick={handleOpenCreate} className="gap-1.5 h-9 text-xs">
+								<Plus className="size-3.5" />
+								Tambah Data
+							</Button>
+						</>
+					)}
 				</div>
 			</div>
 
@@ -142,8 +152,8 @@ export function KpiClient() {
 						nav({ sortBy: key, sortDirection: "asc" });
 					}
 				}}
-				onEdit={handleOpenEdit}
-				onDelete={(item) => setDeletingItem(item)}
+				onEdit={canWrite ? handleOpenEdit : undefined}
+				onDelete={canDelete ? (item) => setDeletingItem(item) : undefined}
 				getRowId={(item) => String(item.id ?? item.nipam ?? "")}
 				pagination={
 					<DataTablePagination

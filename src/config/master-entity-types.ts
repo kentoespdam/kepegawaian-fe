@@ -13,21 +13,13 @@ import type {
 	AlasanBerhentiPostRequest,
 	AlasanBerhentiQuery,
 } from "@/types/master/alasan-berhenti";
-import type { GolonganListResponse, GolonganPostRequest, GolonganQuery } from "@/types/master/golongan";
+import type { GolonganPostRequest, GolonganQuery } from "@/types/master/golongan";
 import type { GradeListResponse, GradePostRequest, GradeQuery } from "@/types/master/grade";
 import type { HariLiburListResponse, HariLiburPostRequest, HariLiburQuery } from "@/types/master/hari-libur";
 import type { JabatanListResponse, JabatanPostRequest, JabatanQuery } from "@/types/master/jabatan";
-import type {
-	JenisKeahlianListResponse,
-	JenisKeahlianPostRequest,
-	JenisKeahlianQuery,
-} from "@/types/master/jenis-keahlian";
-import type { JenisKitasListResponse, JenisKitasPostRequest, JenisKitasQuery } from "@/types/master/jenis-kitas";
-import type {
-	JenisPelatihanListResponse,
-	JenisPelatihanPostRequest,
-	JenisPelatihanQuery,
-} from "@/types/master/jenis-pelatihan";
+import type { JenisKeahlianPostRequest, JenisKeahlianQuery } from "@/types/master/jenis-keahlian";
+import type { JenisKitasPostRequest, JenisKitasQuery } from "@/types/master/jenis-kitas";
+import type { JenisPelatihanPostRequest, JenisPelatihanQuery } from "@/types/master/jenis-pelatihan";
 import type { JenisSpListResponse, JenisSpPostRequest, JenisSpQuery } from "@/types/master/jenis-sp";
 import type { JenjangPendidikanPostRequest, JenjangPendidikanResponse } from "@/types/master/jenjang-pendidikan";
 import type { LevelPostRequest, LevelResponse } from "@/types/master/level";
@@ -49,7 +41,7 @@ export interface MasterEntityTypes {
 		TItem: GolonganQuery;
 		TPage: Page<GolonganQuery>;
 		TReq: GolonganPostRequest;
-		TList: GolonganListResponse[];
+		TList: GolonganQuery[];
 	};
 	level: { TItem: LevelResponse; TPage: Page<LevelResponse>; TReq: LevelPostRequest; TList: LevelResponse[] };
 	"jenjang-pendidikan": {
@@ -62,19 +54,19 @@ export interface MasterEntityTypes {
 		TItem: JenisKeahlianQuery;
 		TPage: Page<JenisKeahlianQuery>;
 		TReq: JenisKeahlianPostRequest;
-		TList: JenisKeahlianListResponse[];
+		TList: JenisKeahlianQuery[];
 	};
 	"jenis-pelatihan": {
 		TItem: JenisPelatihanQuery;
 		TPage: Page<JenisPelatihanQuery>;
 		TReq: JenisPelatihanPostRequest;
-		TList: JenisPelatihanListResponse[];
+		TList: JenisPelatihanQuery[];
 	};
 	"jenis-kitas": {
 		TItem: JenisKitasQuery;
 		TPage: Page<JenisKitasQuery>;
 		TReq: JenisKitasPostRequest;
-		TList: JenisKitasListResponse[];
+		TList: JenisKitasQuery[];
 	};
 	"jenis-sp": {
 		TItem: JenisSpQuery;

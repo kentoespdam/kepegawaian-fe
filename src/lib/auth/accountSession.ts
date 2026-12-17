@@ -6,14 +6,13 @@ import { readSession, resolveToken } from "./appwriteSession";
 const BACKEND_URL = process.env.BACKEND_URL ?? "";
 
 /** Roles + permissions user login (union semua role) — single source of truth utk gating UI. */
-export type AccountSession = { roles: string[]; permissions: string[]; isCutiApprover: boolean };
+export type AccountSession = { roles: string[]; permissions: string[] };
 
 /**
- * Roles + permissions + isCutiApprover (CU-18/ADR-0041) — single source of truth utk gating UI.
- * isCutiApprover: posisional (principal ada dalam rantai approval cuti / punya anak buah).
+ * Ambil roles + permissions dari `GET /account/me` (ADR-0050).
  */
 export const getAccountSession = cache(async (): Promise<AccountSession> => {
-	const fallback: AccountSession = { roles: [], permissions: [], isCutiApprover: false };
+	const fallback: AccountSession = { roles: [], permissions: [] };
 	try {
 		const cookieStore = await cookies();
 		const session = readSession((name) => cookieStore.get(name)?.value);
@@ -28,7 +27,6 @@ export const getAccountSession = cache(async (): Promise<AccountSession> => {
 		return {
 			roles: body.data?.roles ?? [],
 			permissions: body.data?.permissions ?? [],
-			isCutiApprover: body.data?.isCutiApprover ?? false,
 		};
 	} catch {
 		return fallback;

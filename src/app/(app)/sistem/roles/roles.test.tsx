@@ -17,32 +17,32 @@ function createTestQueryClient() {
 }
 
 const mockPermissions = [
-	{ name: "PEGAWAI:READ" },
-	{ name: "PEGAWAI:WRITE" },
-	{ name: "PEGAWAI:DELETE" },
-	{ name: "CUTI:READ" },
-	{ name: "CUTI:WRITE" },
-	{ name: "CUTI:APPROVE" },
-	{ name: "SYSTEM:MANAGE_USER" },
-	{ name: "SYSTEM:MANAGE_ROLE" },
+	"PEGAWAI_READ",
+	"PEGAWAI_WRITE",
+	"PEGAWAI_DELETE",
+	"CUTI_READ",
+	"CUTI_WRITE",
+	"CUTI_APPROVE",
+	"SYSTEM_MANAGE_USER",
+	"SYSTEM_MANAGE_ROLE",
 ];
 
 const mockRole = {
 	id: "HRD",
 	description: "Divisi Kepegawaian & HR",
-	permissions: [{ name: "PEGAWAI:READ" }, { name: "CUTI:READ" }, { name: "CUTI:APPROVE" }],
+	permissions: ["PEGAWAI_READ", "CUTI_READ", "CUTI_APPROVE"] as const,
 };
 
 describe("permission-config helpers", () => {
 	it("resolves known permissions with accurate metadata", () => {
-		const meta = resolvePermissionMeta("PEGAWAI:READ");
+		const meta = resolvePermissionMeta("PEGAWAI_READ");
 		expect(meta.name).toBe("Lihat Data Pegawai");
 		expect(meta.actionType).toBe("read");
 		expect(meta.moduleKey).toBe("PEGAWAI");
 	});
 
 	it("resolves unknown permissions with graceful fallback", () => {
-		const meta = resolvePermissionMeta("INVENTORY:CREATE");
+		const meta = resolvePermissionMeta("INVENTORY_CREATE");
 		expect(meta.moduleKey).toBe("INVENTORY");
 		expect(meta.actionType).toBe("write");
 		expect(meta.name).toContain("INVENTORY");
@@ -80,7 +80,12 @@ describe("RolePermissionDialog", () => {
 	it("renders role info, metric stats, and grouped permissions", () => {
 		render(
 			<QueryClientProvider client={queryClient}>
-				<RolePermissionDialog open={true} onOpenChange={vi.fn()} role={mockRole} allPermissions={mockPermissions} />
+				<RolePermissionDialog
+					open={true}
+					onOpenChange={vi.fn()}
+					role={{ ...mockRole, permissions: [...mockRole.permissions] }}
+					allPermissions={mockPermissions}
+				/>
 			</QueryClientProvider>,
 		);
 
@@ -99,7 +104,12 @@ describe("RolePermissionDialog", () => {
 	it("filters permissions by search query", () => {
 		render(
 			<QueryClientProvider client={queryClient}>
-				<RolePermissionDialog open={true} onOpenChange={vi.fn()} role={mockRole} allPermissions={mockPermissions} />
+				<RolePermissionDialog
+					open={true}
+					onOpenChange={vi.fn()}
+					role={{ ...mockRole, permissions: [...mockRole.permissions] }}
+					allPermissions={mockPermissions}
+				/>
 			</QueryClientProvider>,
 		);
 
@@ -120,11 +130,16 @@ describe("RolePermissionDialog", () => {
 
 		render(
 			<QueryClientProvider client={queryClient}>
-				<RolePermissionDialog open={true} onOpenChange={vi.fn()} role={mockRole} allPermissions={mockPermissions} />
+				<RolePermissionDialog
+					open={true}
+					onOpenChange={vi.fn()}
+					role={{ ...mockRole, permissions: [...mockRole.permissions] }}
+					allPermissions={mockPermissions}
+				/>
 			</QueryClientProvider>,
 		);
 
-		// PEGAWAI:WRITE is currently inactive, clicking it should send POST
+		// PEGAWAI_WRITE is currently inactive, clicking it should send POST
 		const switchInput = document.getElementById("perm-switch-PEGAWAI-WRITE");
 		expect(switchInput).not.toBeNull();
 
@@ -134,7 +149,7 @@ describe("RolePermissionDialog", () => {
 
 		await waitFor(() => {
 			expect(fetchMock).toHaveBeenCalledWith(
-				"/api/proxy/system/roles/HRD/permissions/PEGAWAI:WRITE",
+				"/api/proxy/system/roles/HRD/permissions/PEGAWAI_WRITE",
 				expect.objectContaining({ method: "POST" }),
 			);
 		});
@@ -162,7 +177,7 @@ describe("RolesClient", () => {
 						statusCode: 200,
 						data: [
 							{ id: "ADMIN", description: "Administrator Utama", permissions: [] },
-							{ id: "HRD", description: "Bagian Kepegawaian", permissions: [{ name: "PEGAWAI:READ" }] },
+							{ id: "HRD", description: "Bagian Kepegawaian", permissions: ["PEGAWAI_READ"] },
 						],
 					}),
 				});

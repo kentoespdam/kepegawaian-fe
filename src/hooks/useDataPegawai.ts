@@ -11,7 +11,12 @@ import type { PegawaiResponseRingkasan } from "@/types/pegawai/pegawai";
 export const TABS = [
 	{ id: "aktif", label: "Aktif", endpoint: "/api/proxy/pegawai", filter: { statusKerja: "KARYAWAN_AKTIF" } },
 	{ id: "nonaktif", label: "Non-aktif", endpoint: "/api/proxy/pegawai", filter: { statusKerja: "BERHENTI_OR_KELUAR" } },
-	{ id: "nonpegawai", label: "Non-pegawai", endpoint: "/api/proxy/profil/biodata", filter: { isPegawai: "false" } },
+	{
+		id: "nonpegawai",
+		label: "Non-pegawai",
+		endpoint: "/api/proxy/admin/profil/biodata",
+		filter: { isPegawai: "false" },
+	},
 ] as const;
 
 export const FILTER_PARAMS = [

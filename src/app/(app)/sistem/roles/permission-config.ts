@@ -91,19 +91,19 @@ export const MODULE_REGISTRY: Record<string, ModuleConfig> = {
 
 export const PERMISSION_DEFINITIONS: Record<string, Omit<PermissionDefinition, "code">> = {
 	// Pegawai
-	"PEGAWAI:READ": {
+	PEGAWAI_READ: {
 		name: "Lihat Data Pegawai",
 		description: "Melihat daftar pegawai, biodata lengkap, dan ringkasan profil",
 		actionType: "read",
 		moduleKey: "PEGAWAI",
 	},
-	"PEGAWAI:WRITE": {
+	PEGAWAI_WRITE: {
 		name: "Tambah & Ubah Pegawai",
 		description: "Menambah pegawai baru dan memperbarui informasi biodata",
 		actionType: "write",
 		moduleKey: "PEGAWAI",
 	},
-	"PEGAWAI:DELETE": {
+	PEGAWAI_DELETE: {
 		name: "Hapus Data Pegawai",
 		description: "Menghapus data pegawai dari database sistem",
 		actionType: "delete",
@@ -111,59 +111,53 @@ export const PERMISSION_DEFINITIONS: Record<string, Omit<PermissionDefinition, "
 	},
 
 	// Kepegawaian (Riwayat)
-	"KEPEGAWAIAN:READ": {
+	KEPEGAWAIAN_READ: {
 		name: "Lihat Riwayat Kepegawaian",
 		description: "Melihat dokumen SK, riwayat mutasi, kontrak, dan surat peringatan",
 		actionType: "read",
 		moduleKey: "KEPEGAWAIAN",
 	},
-	"KEPEGAWAIAN:WRITE": {
+	KEPEGAWAIAN_WRITE: {
 		name: "Tambah & Ubah Riwayat",
 		description: "Menginput mutasi baru, upload SK kenaikan pangkat/jabatan",
 		actionType: "write",
 		moduleKey: "KEPEGAWAIAN",
 	},
-	"KEPEGAWAIAN:DELETE": {
+	KEPEGAWAIAN_DELETE: {
 		name: "Hapus Dokumen Riwayat",
 		description: "Menghapus entri riwayat mutasi, SK, atau dokumen kepegawaian",
 		actionType: "delete",
 		moduleKey: "KEPEGAWAIAN",
 	},
 
-	// Profil Mandiri
-	"PROFIL:READ": {
-		name: "Lihat Profil Mandiri",
-		description: "Mengakses halaman profil pribadi dan riwayat pengajuan mandiri",
+	// Profil
+	PROFIL_READ: {
+		name: "Lihat Profil Semua Pegawai",
+		description: "Mengakses data profil pengelolaan seluruh pegawai via endpoint admin",
 		actionType: "read",
 		moduleKey: "PROFIL",
 	},
-	"PROFIL:UPDATE": {
-		name: "Pengajuan Update Profil",
-		description: "Mengajukan perubahan biodata, data keluarga, atau riwayat pendidikan",
-		actionType: "write",
-		moduleKey: "PROFIL",
-	},
-	"PROFIL:APPROVE": {
-		name: "Verifikasi & Approval Profil",
-		description: "Menyetujui atau menolak permohonan pembaruan profil dari pegawai",
+	PROFIL_APPROVE: {
+		name: "Verifikasi & Kelola Profil Pegawai",
+		description: "Menyetujui/menolak pembaruan profil serta mengelola data pendukung pegawai",
 		actionType: "approve",
 		moduleKey: "PROFIL",
 	},
 
 	// Cuti
-	"CUTI:READ": {
+	CUTI_READ: {
 		name: "Lihat Data & Rekap Cuti",
-		description: "Melihat riwayat pengajuan cuti, sisa kuota tahunan, dan rekapitulasi",
+		description: "Melihat riwayat pengajuan cuti semua pegawai, sisa kuota tahunan, dan rekapitulasi",
 		actionType: "read",
 		moduleKey: "CUTI",
 	},
-	"CUTI:WRITE": {
+	CUTI_WRITE: {
 		name: "Kelola Jenis & Kuota Cuti",
 		description: "Mengelola jenis cuti dan kuota cuti tahunan (HRD/Admin)",
 		actionType: "write",
 		moduleKey: "CUTI",
 	},
-	"CUTI:APPROVE": {
+	CUTI_APPROVE: {
 		name: "Persetujuan / Approval Cuti",
 		description: "Menyetujui atau menolak pengajuan cuti pegawai yang masuk antrean",
 		actionType: "approve",
@@ -171,64 +165,39 @@ export const PERMISSION_DEFINITIONS: Record<string, Omit<PermissionDefinition, "
 	},
 
 	// Penggajian
-	"PENGGAJIAN:READ": {
+	PENGGAJIAN_READ: {
 		name: "Lihat Data & Slip Gaji",
-		description: "Melihat rekapitulasi penggajian, slip gaji bulanan, dan histori",
+		description: "Melihat rekapitulasi penggajian, setup payroll, dan unduh slip gaji semua pegawai",
 		actionType: "read",
 		moduleKey: "PENGGAJIAN",
 	},
-	"PENGGAJIAN:WRITE": {
-		name: "Kelola Komponen Gaji",
-		description: "Menginput dan mengubah komponen tunjangan, bonus, dan potongan",
+	PENGGAJIAN_WRITE: {
+		name: "Kelola Komponen & Setup Gaji",
+		description: "Menginput dan mengubah komponen tunjangan, KPI, setup gaji, dan potongan",
 		actionType: "write",
 		moduleKey: "PENGGAJIAN",
 	},
-	"PENGGAJIAN:PROCESS": {
-		name: "Proses & Hitung Payroll",
-		description: "Menjalankan kalkulasi penggajian bulanan dan finalisasi payroll",
+	PENGGAJIAN_PROCESS: {
+		name: "Proses, Verifikasi & Approval Payroll",
+		description: "Menjalankan kalkulasi penggajian bulanan, verifikasi, tambahan, dan persetujuan akhir",
 		actionType: "approve",
 		moduleKey: "PENGGAJIAN",
 	},
-	"PENGGAJIAN:DELETE": {
-		name: "Hapus Draft Penggajian",
-		description: "Menghapus catatan draft payroll atau perhitungan gaji",
+	PENGGAJIAN_DELETE: {
+		name: "Hapus Draft & Setup Penggajian",
+		description: "Menghapus catatan draft payroll atau data setup penggajian",
 		actionType: "delete",
-		moduleKey: "PENGGAJIAN",
-	},
-	"PENGGAJIAN:SETUP": {
-		name: "Setup Komponen Gaji",
-		description:
-			"Mengelola komponen gaji, pendapatan non pajak, tunjangan, parameter setting, dan referensi potongan TKK",
-		actionType: "write",
-		moduleKey: "PENGGAJIAN",
-	},
-	"PENGGAJIAN:VERIFY1": {
-		name: "Verifikasi Tahap 1",
-		description: "Verifikasi gapok, tunjangan, dan potongan oleh Manager SDM",
-		actionType: "approve",
-		moduleKey: "PENGGAJIAN",
-	},
-	"PENGGAJIAN:TAMBAHAN": {
-		name: "Tambahan Komponen Gaji",
-		description: "Menambah komponen gaji tambahan oleh Staf Keuangan",
-		actionType: "write",
-		moduleKey: "PENGGAJIAN",
-	},
-	"PENGGAJIAN:APPROVE": {
-		name: "Persetujuan Akhir Payroll",
-		description: "Verifikasi tahap 2 dan persetujuan akhir slip gaji oleh Manager Keuangan",
-		actionType: "approve",
 		moduleKey: "PENGGAJIAN",
 	},
 
 	// Master
-	"MASTER:WRITE": {
+	MASTER_WRITE: {
 		name: "Kelola Data Master",
 		description: "Menambah dan mengubah data referensi unit kerja, jabatan, profesi",
 		actionType: "write",
 		moduleKey: "MASTER",
 	},
-	"MASTER:DELETE": {
+	MASTER_DELETE: {
 		name: "Hapus Data Master",
 		description: "Menghapus data referensi master yang sudah tidak digunakan",
 		actionType: "delete",
@@ -236,7 +205,7 @@ export const PERMISSION_DEFINITIONS: Record<string, Omit<PermissionDefinition, "
 	},
 
 	// Laporan
-	"LAPORAN:READ": {
+	LAPORAN_READ: {
 		name: "Akses & Ekspor Laporan",
 		description: "Melihat dan mengunduh laporan rekapitulasi kepegawaian",
 		actionType: "read",
@@ -244,13 +213,13 @@ export const PERMISSION_DEFINITIONS: Record<string, Omit<PermissionDefinition, "
 	},
 
 	// System
-	"SYSTEM:MANAGE_USER": {
+	SYSTEM_MANAGE_USER: {
 		name: "Kelola Pengguna (User)",
 		description: "Membuat akun pengguna baru, reset password, dan aktivasi akun",
 		actionType: "manage",
 		moduleKey: "SYSTEM",
 	},
-	"SYSTEM:MANAGE_ROLE": {
+	SYSTEM_MANAGE_ROLE: {
 		name: "Kelola Hak Akses (Role)",
 		description: "Menambah role dan mengonfigurasi mapping permission sistem",
 		actionType: "manage",
@@ -306,8 +275,8 @@ export function resolvePermissionMeta(rawCode: string): PermissionDefinition {
 		};
 	}
 
-	// Fallback heuristic: MODULE:ACTION
-	const parts = code.split(":");
+	// Fallback heuristic: MODULE_ACTION
+	const parts = code.split("_");
 	const moduleKey = parts[0]?.toUpperCase() || "LAINNYA";
 	const actionKey = parts.slice(1).join(" ").toUpperCase() || "ACCESS";
 

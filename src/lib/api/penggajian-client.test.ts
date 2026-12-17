@@ -46,4 +46,25 @@ describe("penggajianApi self-service methods", () => {
 
 		await expect(penggajianApi.downloadSlipGaji(999)).rejects.toThrow("Gagal mengunduh slip gaji (404)");
 	});
+
+	it("downloadSlipGajiAdmin memanggil endpoint admin dan mengembalikan blob PDF", async () => {
+		const mockBlob = new Blob(["admin-pdf"], { type: "application/pdf" });
+		fetchMock.mockResolvedValueOnce({
+			ok: true,
+			blob: async () => mockBlob,
+		});
+
+		const blob = await penggajianApi.downloadSlipGajiAdmin(456);
+		expect(fetchMock).toHaveBeenCalledWith("/api/proxy/penggajian/batch/master/admin/456/slip-gaji");
+		expect(blob).toEqual(mockBlob);
+	});
+
+	it("downloadSlipGajiAdmin melempar error saat respons tidak ok", async () => {
+		fetchMock.mockResolvedValueOnce({
+			ok: false,
+			status: 403,
+		});
+
+		await expect(penggajianApi.downloadSlipGajiAdmin(999)).rejects.toThrow("Gagal mengunduh slip gaji (403)");
+	});
 });

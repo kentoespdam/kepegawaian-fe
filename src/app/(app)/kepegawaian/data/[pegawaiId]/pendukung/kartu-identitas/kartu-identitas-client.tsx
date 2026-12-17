@@ -108,15 +108,15 @@ function KartuToolbar({
 
 export default function KartuIdentitasPage() {
 	const { permissions } = useAuth();
-	if (!hasPermission(permissions, PERMISSION.PEGAWAI_READ)) forbidden();
+	if (!hasPermission(permissions, PERMISSION.PROFIL_READ)) forbidden();
 
 	const params = useParams<{ pegawaiId: string }>();
 	const sp = useSearchParams();
 	const pegawaiId = params.pegawaiId;
 
-	const canCreate = hasPermission(permissions, PERMISSION.PEGAWAI_WRITE);
-	const canUpdate = hasPermission(permissions, PERMISSION.PEGAWAI_WRITE);
-	const canDelete = hasPermission(permissions, PERMISSION.PEGAWAI_DELETE);
+	const canCreate = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
+	const canUpdate = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
+	const canDelete = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
 
 	const jenisKartuOpts = useFkOptions("jenis-kitas");
 
@@ -150,7 +150,7 @@ export default function KartuIdentitasPage() {
 			if (jenisKartuId) params.jenisKartuId = jenisKartuId;
 			if (nomorKartu) params.nomorKartu = nomorKartu;
 			const qs = new URLSearchParams(params).toString();
-			const res = await fetch(`/api/proxy/profil/kartu-identitas?${qs}`);
+			const res = await fetch(`/api/proxy/admin/profil/kartu-identitas?${qs}`);
 			throwIfNotOk(res, "Gagal memuat data kartu identitas");
 			const body = (await res.json()) as PageResultPageKartuIdentitasQuery;
 			return body.data;
@@ -222,10 +222,10 @@ export default function KartuIdentitasPage() {
 						ref="KARTU_IDENTITAS"
 						refId={selectedRow.id ?? ""}
 						queryKey={["lampiran"]}
-						listUrl={`/api/proxy/profil/kartu-identitas/${selectedRow.id}/lampiran`}
+						listUrl={`/api/proxy/admin/profil/kartu-identitas/${selectedRow.id}/lampiran`}
 						uploadUrl="/api/proxy/admin/profil/kartu-identitas/lampiran"
 						deleteUrl={(id) => `/api/proxy/admin/profil/kartu-identitas/lampiran/${id}`}
-						viewUrl={(id) => `/api/proxy/profil/kartu-identitas/lampiran/${id}/file`}
+						viewUrl={(id) => `/api/proxy/admin/profil/kartu-identitas/lampiran/${id}/file`}
 						hideUpload={!canUpdate}
 						hideDelete={!canDelete}
 					/>

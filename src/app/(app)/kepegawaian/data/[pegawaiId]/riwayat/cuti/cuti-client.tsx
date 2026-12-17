@@ -191,7 +191,7 @@ const CUTI_COLUMNS: Column<CutiPengajuanResponse>[] = [
 
 export default function CutiPage() {
 	const { permissions } = useAuth();
-	if (!hasPermission(permissions, PERMISSION.PEGAWAI_READ)) forbidden();
+	if (!hasPermission(permissions, PERMISSION.CUTI_READ)) forbidden();
 
 	const params = useParams<{ pegawaiId: string }>();
 	const sp = useSearchParams();

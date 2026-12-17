@@ -59,7 +59,7 @@ export function KartuIdentitasFormSheet({ pegawaiId: _pegawaiId, nik, editingId,
 	const detailQuery = useQuery({
 		queryKey: profilKeys.kartuIdentitas.detail(editingId),
 		queryFn: async () => {
-			const res = await fetch(`/api/proxy/profil/kartu-identitas/${editingId}`);
+			const res = await fetch(`/api/proxy/admin/profil/kartu-identitas/${editingId}`);
 			if (!res.ok) throw new Error("Gagal memuat data kartu identitas");
 			const body = (await res.json()) as SingleResultKartuIdentitasDetail;
 			return body.data;

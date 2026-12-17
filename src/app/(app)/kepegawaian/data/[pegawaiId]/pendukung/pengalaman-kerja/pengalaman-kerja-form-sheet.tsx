@@ -73,7 +73,7 @@ export function PengalamanKerjaFormSheet({ pegawaiId: _pegawaiId, nik, editingId
 	const detailQuery = useQuery({
 		queryKey: profilKeys.pengalamanKerja.detail(editingId),
 		queryFn: async () => {
-			const res = await fetch(`/api/proxy/profil/pengalaman-kerja/${editingId}`);
+			const res = await fetch(`/api/proxy/admin/profil/pengalaman-kerja/${editingId}`);
 			if (!res.ok) throw new Error("Gagal memuat data pengalaman kerja");
 			const body = (await res.json()) as SingleResultPengalamanKerjaDetail;
 			return body.data;

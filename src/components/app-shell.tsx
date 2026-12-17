@@ -75,11 +75,9 @@ const MODULES: SidebarModule[] = [
 		label: "Cuti",
 		icon: CalendarRange,
 		entities: [
-			// ponytail: kuota di-gate CUTI:WRITE (hanya Admin/HRD) — page tetap di-guard forbidden() juga;
-			// pengajuan & persetujuan selalu tampil (CU-1/CU-2)
 			{ id: "kuota", label: "Kuota Cuti", href: "/cuti/kuota", gate: PERMISSION.CUTI_WRITE },
 			{ id: "pengajuan", label: "Pengajuan Cuti", href: "/cuti/pengajuan", gate: null },
-			{ id: "persetujuan", label: "Persetujuan Cuti", href: "/cuti/persetujuan", gate: null },
+			{ id: "persetujuan", label: "Persetujuan Cuti", href: "/cuti/persetujuan", gate: PERMISSION.CUTI_APPROVE },
 		],
 	},
 	{
@@ -103,9 +101,9 @@ const MODULES: SidebarModule[] = [
 				id: "pegawai",
 				label: "Data Pegawai",
 				href: "/kepegawaian/data",
-				gate: ["ADMIN", "HRD"],
+				gate: PERMISSION.PEGAWAI_READ,
 			},
-			{ id: "terminasi", label: "Terminasi", href: "/kepegawaian/terminasi", gate: ["ADMIN", "HRD"] },
+			{ id: "terminasi", label: "Terminasi", href: "/kepegawaian/terminasi", gate: PERMISSION.KEPEGAWAIAN_READ },
 		],
 	},
 	{
@@ -161,31 +159,31 @@ const MODULES: SidebarModule[] = [
 						id: "kpi",
 						label: "00. Input Data KPI",
 						href: "/penggajian/kpi",
-						gate: PERMISSION.PENGGAJIAN_SETUP,
+						gate: PERMISSION.PENGGAJIAN_READ,
 					},
 					{
 						id: "proses-gaji",
 						label: "01. Proses Gaji Bulanan",
 						href: "/penggajian/proses-gaji",
-						gate: PERMISSION.PENGGAJIAN_SETUP,
+						gate: PERMISSION.PENGGAJIAN_READ,
 					},
 					{
 						id: "verifikasi",
 						label: "02. Verifikasi Gapok, Tunjangan & Potongan",
 						href: "/penggajian/verifikasi",
-						gate: PERMISSION.PENGGAJIAN_VERIFY1,
+						gate: PERMISSION.PENGGAJIAN_READ,
 					},
 					{
 						id: "tambahan",
 						label: "03. Tambah Komponen Gaji",
 						href: "/penggajian/tambahan",
-						gate: PERMISSION.PENGGAJIAN_TAMBAHAN,
+						gate: PERMISSION.PENGGAJIAN_READ,
 					},
 					{
 						id: "persetujuan",
 						label: "04. Persetujuan Akhir",
 						href: "/penggajian/persetujuan",
-						gate: PERMISSION.PENGGAJIAN_APPROVE,
+						gate: PERMISSION.PENGGAJIAN_READ,
 					},
 				],
 			},
@@ -198,31 +196,31 @@ const MODULES: SidebarModule[] = [
 						id: "komponen-gaji",
 						label: "Setting Komponen Gaji",
 						href: "/penggajian/setup/komponen",
-						gate: PERMISSION.PENGGAJIAN_SETUP,
+						gate: PERMISSION.PENGGAJIAN_READ,
 					},
 					{
 						id: "pendapatan-non-pajak",
 						label: "Setting Pendapatan Non Pajak",
 						href: "/penggajian/setup/pendapatan-non-pajak",
-						gate: PERMISSION.PENGGAJIAN_SETUP,
+						gate: PERMISSION.PENGGAJIAN_READ,
 					},
 					{
 						id: "tunjangan",
 						label: "Setting Tunjangan",
 						href: "/penggajian/setup/tunjangan",
-						gate: PERMISSION.PENGGAJIAN_SETUP,
+						gate: PERMISSION.PENGGAJIAN_READ,
 					},
 					{
 						id: "parameter-setting",
 						label: "Setting Lain-lain",
 						href: "/penggajian/setup/lain-lain",
-						gate: PERMISSION.PENGGAJIAN_SETUP,
+						gate: PERMISSION.PENGGAJIAN_READ,
 					},
 					{
 						id: "potongan-tkk",
 						label: "Setting Ref Potongan TKK",
 						href: "/penggajian/setup/potongan-tkk",
-						gate: PERMISSION.PENGGAJIAN_SETUP,
+						gate: PERMISSION.PENGGAJIAN_READ,
 					},
 				],
 			},
@@ -233,8 +231,8 @@ const MODULES: SidebarModule[] = [
 		label: "Sistem",
 		icon: Settings,
 		entities: [
-			{ id: "roles", label: "Manajemen Role", href: "/sistem/roles", gate: ["SYSTEM"] },
-			{ id: "users", label: "Manajemen User", href: "/sistem/users", gate: ["SYSTEM"] },
+			{ id: "roles", label: "Manajemen Role", href: "/sistem/roles", gate: PERMISSION.SYSTEM_MANAGE_ROLE },
+			{ id: "users", label: "Manajemen User", href: "/sistem/users", gate: PERMISSION.SYSTEM_MANAGE_USER },
 		],
 	},
 ];
@@ -475,12 +473,12 @@ export function AppShell({
 
 	// Filter modules by RBAC — only show groups with at least one viewable entity
 	const visibleModules = MODULES.map((mod) => {
-		const visibleEntities = mod.entities ? filterVisibleEntities(mod.entities, permissions, roles) : [];
+		const visibleEntities = mod.entities ? filterVisibleEntities(mod.entities, permissions) : [];
 		const visibleSubGroups = mod.subGroups
 			? mod.subGroups
 					.map((sg) => ({
 						...sg,
-						visibleEntities: filterVisibleEntities(sg.entities, permissions, roles),
+						visibleEntities: filterVisibleEntities(sg.entities, permissions),
 					}))
 					.filter((sg) => sg.visibleEntities.length > 0)
 			: undefined;

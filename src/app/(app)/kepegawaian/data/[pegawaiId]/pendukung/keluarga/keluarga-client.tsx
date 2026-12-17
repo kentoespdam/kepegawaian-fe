@@ -113,15 +113,15 @@ function KeluargaToolbar({
 
 export default function KeluargaPage() {
 	const { permissions } = useAuth();
-	if (!hasPermission(permissions, PERMISSION.PEGAWAI_READ)) forbidden();
+	if (!hasPermission(permissions, PERMISSION.PROFIL_READ)) forbidden();
 
 	const params = useParams<{ pegawaiId: string }>();
 	const sp = useSearchParams();
 	const pegawaiId = params.pegawaiId;
 
-	const canCreate = hasPermission(permissions, PERMISSION.PEGAWAI_WRITE);
-	const canUpdate = hasPermission(permissions, PERMISSION.PEGAWAI_WRITE);
-	const canDelete = hasPermission(permissions, PERMISSION.PEGAWAI_DELETE);
+	const canCreate = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
+	const canUpdate = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
+	const canDelete = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
 
 	const sessionQuery = usePegawaiSession(pegawaiId);
 	const nik = sessionQuery.data?.nik;
@@ -145,7 +145,7 @@ export default function KeluargaPage() {
 			};
 			if (hubunganKeluarga) params.hubunganKeluarga = hubunganKeluarga; // angka (spike fnfh.5)
 			const qs = new URLSearchParams(params).toString();
-			const res = await fetch(`/api/proxy/profil/keluarga?${qs}`);
+			const res = await fetch(`/api/proxy/admin/profil/keluarga?${qs}`);
 			throwIfNotOk(res, "Gagal memuat data keluarga");
 			const body = (await res.json()) as PageResultPageProfilKeluargaQuery;
 			return body.data;
@@ -215,10 +215,10 @@ export default function KeluargaPage() {
 						ref="PROFIL_KELUARGA"
 						refId={selectedRow.id ?? ""}
 						queryKey={["lampiran"]}
-						listUrl={`/api/proxy/profil/keluarga/${selectedRow.id}/lampiran`}
+						listUrl={`/api/proxy/admin/profil/keluarga/${selectedRow.id}/lampiran`}
 						uploadUrl="/api/proxy/admin/profil/keluarga/lampiran"
 						deleteUrl={(id) => `/api/proxy/admin/profil/keluarga/lampiran/${id}`}
-						viewUrl={(id) => `/api/proxy/profil/keluarga/lampiran/${id}/file`}
+						viewUrl={(id) => `/api/proxy/admin/profil/keluarga/lampiran/${id}/file`}
 						hideUpload={!canUpdate}
 						hideDelete={!canDelete}
 					/>

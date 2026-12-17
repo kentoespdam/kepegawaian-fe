@@ -31,13 +31,12 @@ export function useCutiPengajuanList(params: {
 				page: String(params.page - 1),
 				size: String(params.size),
 				tahun: String(params.tahun),
-				pegawaiId: String(params.pegawaiId),
 			};
 			if (params.tahunMasuk) queryParams.tahunMasuk = String(params.tahunMasuk);
 			if (params.jenisPengajuanCuti) queryParams.jenisPengajuanCuti = params.jenisPengajuanCuti;
 			if (params.approvalCutiStatus) queryParams.approvalCutiStatus = params.approvalCutiStatus;
 			const qs = new URLSearchParams(queryParams).toString();
-			const res = await fetch(`/api/proxy/cuti/pengajuan?${qs}`);
+			const res = await fetch(`/api/proxy/cuti/pengajuan/${params.pegawaiId}/pegawai?${qs}`);
 			throwIfNotOk(res, "Gagal memuat data pengajuan cuti");
 			const body = (await res.json()) as PageResultPageCutiPengajuanResponse;
 			return body.data;

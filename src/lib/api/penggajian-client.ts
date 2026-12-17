@@ -40,9 +40,16 @@ export const penggajianApi = {
 		return fetch(url).then(handle<PageResultPageGajiBatchMasterResponse>);
 	},
 
-	/** GET /penggajian/batch/master/{id}/slip-gaji — download slip gaji PDF */
+	/** GET /penggajian/batch/master/{id}/slip-gaji — download slip gaji PDF milik sendiri (self-service) */
 	downloadSlipGaji: async (id: number | string) => {
 		const res = await fetch(`${BASE}/batch/master/${id}/slip-gaji`);
+		if (!res.ok) throw new Error(`Gagal mengunduh slip gaji (${res.status})`);
+		return res.blob();
+	},
+
+	/** GET /penggajian/batch/master/admin/{id}/slip-gaji — download slip gaji PDF semua pegawai (PENGGAJIAN_READ) */
+	downloadSlipGajiAdmin: async (id: number | string) => {
+		const res = await fetch(`${BASE}/batch/master/admin/${id}/slip-gaji`);
 		if (!res.ok) throw new Error(`Gagal mengunduh slip gaji (${res.status})`);
 		return res.blob();
 	},

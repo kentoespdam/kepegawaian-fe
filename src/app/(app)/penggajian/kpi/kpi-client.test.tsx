@@ -4,6 +4,7 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { AuthProvider } from "@/hooks/useAuth";
 import { KpiClient } from "./kpi-client";
 
 let mockSearchParams = new URLSearchParams("periode=202609&page=1&size=10");
@@ -33,7 +34,11 @@ function createWrapper() {
 		defaultOptions: { queries: { retry: false } },
 	});
 	return function Wrapper({ children }: { children: ReactNode }) {
-		return <QueryClientProvider client={qc}>{children}</QueryClientProvider>;
+		return (
+			<AuthProvider roles={["ADMIN"]} permissions={["PENGGAJIAN_READ", "PENGGAJIAN_WRITE", "PENGGAJIAN_DELETE"]}>
+				<QueryClientProvider client={qc}>{children}</QueryClientProvider>
+			</AuthProvider>
+		);
 	};
 }
 

@@ -2,7 +2,6 @@ import { Loader2, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { PrefPermission } from "@/types/system/permissions";
 import type { PrefRole } from "@/types/system/roles";
 import { getActionBadgeInfo, resolveModuleConfig, resolvePermissionMeta } from "./permission-config";
 
@@ -10,8 +9,8 @@ type FilterStatus = "all" | "active" | "inactive";
 
 // ── Derived data ──
 
-export function parsePermissions(allPermissions: PrefPermission[]) {
-	return allPermissions.map((p) => resolvePermissionMeta(p.name ?? "")).filter((p) => p.code.length > 0);
+export function parsePermissions(allPermissions: string[]) {
+	return allPermissions.map((p) => resolvePermissionMeta(p)).filter((p) => p.code.length > 0);
 }
 
 export function groupByModule(parsed: ReturnType<typeof parsePermissions>) {

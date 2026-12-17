@@ -56,7 +56,7 @@ export function useKartuIdentitasList(pegawaiId: string, queryParams: Record<str
 			if (jenisKartuId) params.jenisKartuId = String(jenisKartuId);
 			if (queryParams.nomorKartu) params.nomorKartu = String(queryParams.nomorKartu);
 			const qs = new URLSearchParams(params).toString();
-			const res = await fetch(`/api/proxy/profil/kartu-identitas?${qs}`);
+			const res = await fetch(`/api/proxy/admin/profil/kartu-identitas?${qs}`);
 			throwIfNotOk(res, "Gagal memuat data kartu identitas");
 			const body = (await res.json()) as PageResultPageKartuIdentitasQuery;
 			return body.data;
@@ -71,7 +71,7 @@ export function useKartuIdentitasDetail(editingId: string | null) {
 		queryKey: profilKeys.kartuIdentitas.detail(editingId),
 		queryFn: async () => {
 			if (!editingId) return null;
-			const res = await fetch(`/api/proxy/profil/kartu-identitas/${editingId}`);
+			const res = await fetch(`/api/proxy/admin/profil/kartu-identitas/${editingId}`);
 			throwIfNotOk(res, "Gagal memuat detail kartu identitas");
 			const body = (await res.json()) as SingleResultKartuIdentitasDetail;
 			return body.data;
@@ -91,7 +91,7 @@ export function usePendidikanList(pegawaiId: string, queryParams: Record<string,
 			if (queryParams.institusi) params.institusi = String(queryParams.institusi);
 			if (queryParams.jenjangId) params.jenjangId = String(queryParams.jenjangId);
 			const qs = new URLSearchParams(params).toString();
-			const res = await fetch(`/api/proxy/profil/pendidikan?${qs}`);
+			const res = await fetch(`/api/proxy/admin/profil/pendidikan?${qs}`);
 			throwIfNotOk(res, "Gagal memuat data pendidikan");
 			const body = (await res.json()) as PageResultPagePendidikanQuery;
 			return body.data;
@@ -106,7 +106,7 @@ export function usePendidikanDetail(editingId: string | null) {
 		queryKey: profilKeys.pendidikan.detail(editingId),
 		queryFn: async () => {
 			if (!editingId) return null;
-			const res = await fetch(`/api/proxy/profil/pendidikan/${editingId}`);
+			const res = await fetch(`/api/proxy/admin/profil/pendidikan/${editingId}`);
 			throwIfNotOk(res, "Gagal memuat detail pendidikan");
 			const body = (await res.json()) as SingleResultPendidikanQuery;
 			return body.data;
@@ -127,7 +127,7 @@ export function usePengalamanKerjaList(pegawaiId: string, queryParams: Record<st
 			if (namaPerusahaan) params.namaPerusahaan = String(namaPerusahaan);
 			if (queryParams.jabatan) params.jabatan = String(queryParams.jabatan);
 			const qs = new URLSearchParams(params).toString();
-			const res = await fetch(`/api/proxy/profil/pengalaman-kerja?${qs}`);
+			const res = await fetch(`/api/proxy/admin/profil/pengalaman-kerja?${qs}`);
 			throwIfNotOk(res, "Gagal memuat data pengalaman kerja");
 			const body = (await res.json()) as PageResultPagePengalamanKerjaQuery;
 			return body.data;
@@ -142,7 +142,7 @@ export function usePengalamanKerjaDetail(editingId: string | null) {
 		queryKey: profilKeys.pengalamanKerja.detail(editingId),
 		queryFn: async () => {
 			if (!editingId) return null;
-			const res = await fetch(`/api/proxy/profil/pengalaman-kerja/${editingId}`);
+			const res = await fetch(`/api/proxy/admin/profil/pengalaman-kerja/${editingId}`);
 			throwIfNotOk(res, "Gagal memuat detail pengalaman kerja");
 			const body = (await res.json()) as SingleResultPengalamanKerjaDetail;
 			return body.data;
@@ -164,7 +164,7 @@ export function usePelatihanList(pegawaiId: string, queryParams: Record<string, 
 			if (queryParams.jenisPelatihanId) params.jenisPelatihanId = String(queryParams.jenisPelatihanId);
 			if (queryParams.lembaga) params.lembaga = String(queryParams.lembaga);
 			const qs = new URLSearchParams(params).toString();
-			const res = await fetch(`/api/proxy/profil/pelatihan?${qs}`);
+			const res = await fetch(`/api/proxy/admin/profil/pelatihan?${qs}`);
 			throwIfNotOk(res, "Gagal memuat data pelatihan");
 			const body = (await res.json()) as PageResultPagePelatihanQuery;
 			return body.data;
@@ -179,7 +179,7 @@ export function usePelatihanDetail(editingId: string | null) {
 		queryKey: profilKeys.pelatihan.detail(editingId),
 		queryFn: async () => {
 			if (!editingId) return null;
-			const res = await fetch(`/api/proxy/profil/pelatihan/${editingId}`);
+			const res = await fetch(`/api/proxy/admin/profil/pelatihan/${editingId}`);
 			throwIfNotOk(res, "Gagal memuat detail pelatihan");
 			const body = (await res.json()) as SingleResultPelatihanDetail;
 			return body.data;
@@ -199,7 +199,7 @@ export function useKeahlianList(pegawaiId: string, queryParams: Record<string, u
 			const jenisKeahlianId = queryParams.jenisKeahlianId ?? queryParams.keahlian;
 			if (jenisKeahlianId) params.jenisKeahlianId = String(jenisKeahlianId);
 			const qs = new URLSearchParams(params).toString();
-			const res = await fetch(`/api/proxy/profil/keahlian?${qs}`);
+			const res = await fetch(`/api/proxy/admin/profil/keahlian?${qs}`);
 			throwIfNotOk(res, "Gagal memuat data keahlian");
 			const body = (await res.json()) as PageResultPageKeahlianQuery;
 			return body.data;
@@ -214,7 +214,7 @@ export function useKeahlianDetail(editingId: string | null) {
 		queryKey: profilKeys.keahlian.detail(editingId),
 		queryFn: async () => {
 			if (!editingId) return null;
-			const res = await fetch(`/api/proxy/profil/keahlian/${editingId}`);
+			const res = await fetch(`/api/proxy/admin/profil/keahlian/${editingId}`);
 			throwIfNotOk(res, "Gagal memuat detail keahlian");
 			const body = (await res.json()) as SingleResultKeahlianDetail;
 			return body.data;
@@ -234,7 +234,7 @@ export function useKeluargaList(pegawaiId: string, queryParams: Record<string, u
 			const hubunganKeluarga = queryParams.hubunganKeluarga ?? queryParams.hubunganId;
 			if (hubunganKeluarga) params.hubunganKeluarga = String(hubunganKeluarga);
 			const qs = new URLSearchParams(params).toString();
-			const res = await fetch(`/api/proxy/profil/keluarga?${qs}`);
+			const res = await fetch(`/api/proxy/admin/profil/keluarga?${qs}`);
 			throwIfNotOk(res, "Gagal memuat data keluarga");
 			const body = (await res.json()) as PageResultPageProfilKeluargaQuery;
 			return body.data;
@@ -249,7 +249,7 @@ export function useKeluargaDetail(editingId: string | null) {
 		queryKey: profilKeys.keluarga.detail(editingId),
 		queryFn: async () => {
 			if (!editingId) return null;
-			const res = await fetch(`/api/proxy/profil/keluarga/${editingId}`);
+			const res = await fetch(`/api/proxy/admin/profil/keluarga/${editingId}`);
 			throwIfNotOk(res, "Gagal memuat detail keluarga");
 			const body = (await res.json()) as SingleResultProfilKeluargaDetail;
 			return body.data;

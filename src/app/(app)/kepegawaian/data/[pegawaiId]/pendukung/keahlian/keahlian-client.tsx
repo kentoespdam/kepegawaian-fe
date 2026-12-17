@@ -103,15 +103,15 @@ function KeahlianToolbar({
 
 export default function KeahlianPage() {
 	const { permissions } = useAuth();
-	if (!hasPermission(permissions, PERMISSION.PEGAWAI_READ)) forbidden();
+	if (!hasPermission(permissions, PERMISSION.PROFIL_READ)) forbidden();
 
 	const params = useParams<{ pegawaiId: string }>();
 	const sp = useSearchParams();
 	const pegawaiId = params.pegawaiId;
 
-	const canCreate = hasPermission(permissions, PERMISSION.PEGAWAI_WRITE);
-	const canUpdate = hasPermission(permissions, PERMISSION.PEGAWAI_WRITE);
-	const canDelete = hasPermission(permissions, PERMISSION.PEGAWAI_DELETE);
+	const canCreate = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
+	const canUpdate = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
+	const canDelete = hasPermission(permissions, PERMISSION.PROFIL_APPROVE);
 
 	const jenisKeahlianOpts = useFkOptions("jenis-keahlian");
 
@@ -137,7 +137,7 @@ export default function KeahlianPage() {
 			};
 			if (jenisKeahlianId) params.jenisKeahlianId = jenisKeahlianId;
 			const qs = new URLSearchParams(params).toString();
-			const res = await fetch(`/api/proxy/profil/keahlian?${qs}`);
+			const res = await fetch(`/api/proxy/admin/profil/keahlian?${qs}`);
 			throwIfNotOk(res, "Gagal memuat data keahlian");
 			const body = (await res.json()) as PageResultPageKeahlianQuery;
 			return body.data;
@@ -208,10 +208,10 @@ export default function KeahlianPage() {
 						ref="PROFIL_KEAHLIAN"
 						refId={selectedRow.id ?? ""}
 						queryKey={["lampiran"]}
-						listUrl={`/api/proxy/profil/keahlian/${selectedRow.id}/lampiran`}
+						listUrl={`/api/proxy/admin/profil/keahlian/${selectedRow.id}/lampiran`}
 						uploadUrl="/api/proxy/admin/profil/keahlian/lampiran"
 						deleteUrl={(id) => `/api/proxy/admin/profil/keahlian/lampiran/${id}`}
-						viewUrl={(id) => `/api/proxy/profil/keahlian/lampiran/${id}/file`}
+						viewUrl={(id) => `/api/proxy/admin/profil/keahlian/lampiran/${id}/file`}
 						hideUpload={!canUpdate}
 						hideDelete={!canDelete}
 					/>

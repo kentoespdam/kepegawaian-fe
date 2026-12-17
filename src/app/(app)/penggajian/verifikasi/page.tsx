@@ -2,13 +2,13 @@ import { forbidden, getAccountSession, getPegawaiSession, hasPermission, PERMISS
 import { VerifikasiClient } from "./verifikasi-client";
 
 export default async function VerifikasiPage() {
-	const [{ user, pegawai }, { roles, permissions }] = await Promise.all([
+	const [{ user, pegawai }, { permissions }] = await Promise.all([
 		getPegawaiSession(),
 		getAccountSession(),
 		verifySession(),
 	]);
 
-	if (!hasPermission(permissions, PERMISSION.PENGGAJIAN_VERIFY1, roles)) {
+	if (!hasPermission(permissions, PERMISSION.PENGGAJIAN_READ)) {
 		forbidden();
 	}
 

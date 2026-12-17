@@ -10,7 +10,7 @@ interface AuthState {
 const AuthContext = createContext<AuthState>({ roles: [], permissions: [] });
 
 export function AuthProvider({ roles, permissions, children }: AuthState & { children: React.ReactNode }) {
-	return <AuthContext.Provider value={{ roles, permissions }}>{children}</AuthContext.Provider>;
+	return <AuthContext value={{ roles, permissions }}>{children}</AuthContext>;
 }
 
 export function useAuth(): AuthState {
