@@ -133,20 +133,24 @@ function TahunToolbar({
 	onReset: () => void;
 }) {
 	return (
-		<DataTableToolbar hasActive={hasActive} onReset={onReset}>
-			<Select value={String(tahun)} onValueChange={(v) => onYearChange(Number(v))}>
-				<SelectTrigger className="h-11 w-36" aria-label="Tahun">
-					<SelectValue placeholder="Pilih Tahun" />
-				</SelectTrigger>
-				<SelectContent>
-					{YEAR_OPTIONS.map((y) => (
-						<SelectItem key={y} value={String(y)}>
-							{y}
-						</SelectItem>
-					))}
-				</SelectContent>
-			</Select>
-		</DataTableToolbar>
+		<DataTableToolbar
+			hasActive={hasActive}
+			onReset={onReset}
+			filters={
+				<Select value={String(tahun)} onValueChange={(v) => onYearChange(Number(v))}>
+					<SelectTrigger className="h-11 w-full" aria-label="Tahun">
+						<SelectValue placeholder="Pilih Tahun" />
+					</SelectTrigger>
+					<SelectContent>
+						{YEAR_OPTIONS.map((y) => (
+							<SelectItem key={y} value={String(y)}>
+								{y}
+							</SelectItem>
+						))}
+					</SelectContent>
+				</Select>
+			}
+		/>
 	);
 }
 

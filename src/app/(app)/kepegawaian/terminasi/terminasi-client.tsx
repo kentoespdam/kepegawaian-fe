@@ -195,9 +195,9 @@ export function TerminasiClient() {
 			</div>
 
 			{/* Filter & Toolbar Bar */}
-			<div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-4 shadow-xs">
-				<div className="flex flex-wrap items-center gap-4">
-					<div className="flex items-center gap-2">
+			<div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 shadow-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+				<div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+					<div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
 						<label
 							htmlFor="tahun-filter"
 							className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
@@ -209,7 +209,7 @@ export function TerminasiClient() {
 							id="tahun-filter"
 							value={tahunPensiun}
 							onChange={(e) => nav({ tahunPensiun: e.target.value, page: "1" })}
-							className="h-10 rounded-lg border border-input bg-background px-3 text-sm font-medium text-foreground shadow-xs focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40"
+							className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm font-medium text-foreground shadow-xs focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40 sm:w-auto"
 						>
 							{Array.from({ length: 10 }, (_, i) => String(new Date().getFullYear() - 2 + i)).map((y) => (
 								<option key={y} value={y}>
@@ -220,7 +220,7 @@ export function TerminasiClient() {
 					</div>
 
 					{tab === "terminasi" && (
-						<div className="flex items-center gap-2">
+						<div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
 							<label
 								htmlFor="alasan-filter"
 								className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
@@ -233,7 +233,7 @@ export function TerminasiClient() {
 								value={alasanTerminasiId ?? ""}
 								onChange={(e) => nav({ alasanTerminasiId: e.target.value || undefined, page: "1" })}
 								disabled={alasanLoading}
-								className="h-10 rounded-lg border border-input bg-background px-3 text-sm font-medium text-foreground shadow-xs min-w-44 focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:opacity-50"
+								className="h-11 w-full rounded-lg border border-input bg-background px-3 text-sm font-medium text-foreground shadow-xs focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/40 disabled:opacity-50 sm:min-w-44"
 							>
 								<option value="">{alasanLoading ? "Memuat..." : "Semua Alasan"}</option>
 								{alasanOptions.map((a) => (
@@ -247,8 +247,8 @@ export function TerminasiClient() {
 				</div>
 
 				{canWrite && (
-					<div>
-						<Button type="button" onClick={() => handleOpenForm()}>
+					<div className="w-full sm:w-auto">
+						<Button type="button" className="h-11 w-full sm:w-auto" onClick={() => handleOpenForm()}>
 							<Plus className="size-4 mr-1.5" />
 							Tambah Terminasi
 						</Button>

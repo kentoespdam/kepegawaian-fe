@@ -126,23 +126,25 @@ function MutasiToolbar({
 			onFilterChange={onFilterChange}
 			hasActive={hasActive}
 			onReset={onReset}
+			filters={
+				<Select
+					value={jenisMutasi}
+					onValueChange={(val) => onFilterChange("jenisMutasi", val === "__all__" ? undefined : (val ?? undefined))}
+				>
+					<SelectTrigger className="h-11 w-full" aria-label="Jenis Mutasi">
+						<SelectValue placeholder="Pilih Jenis Mutasi" />
+					</SelectTrigger>
+					<SelectContent>
+						<SelectItem value="__all__">Semua Jenis Mutasi</SelectItem>
+						{JENIS_MUTASI_OPTIONS.map((o) => (
+							<SelectItem key={o.value} value={o.value}>
+								{o.label}
+							</SelectItem>
+						))}
+					</SelectContent>
+				</Select>
+			}
 		>
-			<Select
-				value={jenisMutasi}
-				onValueChange={(val) => onFilterChange("jenisMutasi", val === "__all__" ? undefined : (val ?? undefined))}
-			>
-				<SelectTrigger className="h-11 w-48">
-					<SelectValue placeholder="Pilih Jenis Mutasi" />
-				</SelectTrigger>
-				<SelectContent>
-					<SelectItem value="__all__">Semua Jenis Mutasi</SelectItem>
-					{JENIS_MUTASI_OPTIONS.map((o) => (
-						<SelectItem key={o.value} value={o.value}>
-							{o.label}
-						</SelectItem>
-					))}
-				</SelectContent>
-			</Select>
 			{onTambah && (
 				<Button onClick={onTambah}>
 					<Plus />

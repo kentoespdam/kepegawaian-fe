@@ -96,13 +96,15 @@ function SpToolbar({
 			onFilterChange={onFilterChange}
 			hasActive={hasActive}
 			onReset={onReset}
+			filters={
+				<FKComboboxFilter
+					label="Jenis SP"
+					options={jenisSpOptions}
+					value={jenisSpId}
+					onChange={(v) => onFilterChange("jenisSpId", v)}
+				/>
+			}
 		>
-			<FKComboboxFilter
-				label="Jenis SP"
-				options={jenisSpOptions}
-				value={jenisSpId}
-				onChange={(v) => onFilterChange("jenisSpId", v)}
-			/>
 			{onTambah && (
 				<Button onClick={onTambah}>
 					<Plus />
