@@ -52,7 +52,7 @@ export function useCutiKuotaByPegawai(pegawaiId: number | null, tahun: number) {
 	return useQuery({
 		queryKey: cutiKeys.kuota.detail(pegawaiId, tahun),
 		queryFn: async () => {
-			const res = await fetch(`/api/proxy/cuti/kuota/pegawai/${pegawaiId}/${tahun}/sisa`);
+			const res = await fetch(`/api/proxy/cuti/kuota/${pegawaiId}/${tahun}/sisa`);
 			if (!res.ok) throw new Error("Gagal memuat kuota cuti");
 			const body = (await res.json()) as { data?: CutiKuotaSisa };
 			return body.data;

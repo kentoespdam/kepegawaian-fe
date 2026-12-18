@@ -5,7 +5,7 @@
  * JANGAN diedit manual — jalankan ulang script bila spec berubah.
  *
  * Sumber: docs/api/{modul}/api.json
- * Endpoint : DELETE /kepegawaian/lampiran/{ref}/{refId}/{id}, DELETE /profil/lampiran/delete/{id}, GET /kepegawaian/lampiran/file/{jenis}/{id}, GET /kepegawaian/lampiran/list/{ref}/{refId}, GET /profil/lampiran/file/{jenis}/{id}, POST /kepegawaian/lampiran, POST /kepegawaian/lampiran/accept
+ * Endpoint : DELETE /kepegawaian/lampiran/{ref}/{refId}/{id}, DELETE /profil/lampiran/delete/{id}, GET /kepegawaian/lampiran/file/{jenis}/{id}, GET /kepegawaian/lampiran/list/{ref}/{refId}, GET /kepegawaian/lampiran/self/file/{id}, GET /kepegawaian/lampiran/self/list/{ref}/{refId}, GET /profil/lampiran/file/{jenis}/{id}, POST /kepegawaian/lampiran, POST /kepegawaian/lampiran/accept
  */
 
 import type { Envelope, JenisSk, LampiranSkQuery } from "../_shared";

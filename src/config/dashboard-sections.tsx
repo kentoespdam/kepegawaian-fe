@@ -82,7 +82,7 @@ export const SECTIONS: SectionConf[] = [
 	{
 		id: "mutasi",
 		label: "Riwayat Mutasi",
-		buildUrl: (id, _, p) => `/api/proxy/kepegawaian/riwayat/mutasi/pegawai/${id}?${new URLSearchParams(p)}`,
+		buildUrl: (_, __, p) => `/api/proxy/kepegawaian/riwayat/mutasi/self?${new URLSearchParams(p)}`,
 		columns: [
 			{ id: "jenisMutasi", header: "Jenis", primary: true, cell: (r) => jenisMutasi(r.jenisMutasi) },
 			{ id: "namaOrganisasi", header: "Organisasi" },
@@ -93,7 +93,7 @@ export const SECTIONS: SectionConf[] = [
 	{
 		id: "sk",
 		label: "Riwayat SK",
-		buildUrl: (id, _, p) => `/api/proxy/kepegawaian/riwayat/sk/pegawai/${id}?${new URLSearchParams(p)}`,
+		buildUrl: (_, __, p) => `/api/proxy/kepegawaian/riwayat/sk/self?${new URLSearchParams(p)}`,
 		columns: [
 			{ id: "nomorSk", header: "No. SK", primary: true },
 			{ id: "jenisSk", header: "Jenis", cell: (r) => jenisSk(r.jenisSk) },
@@ -104,7 +104,7 @@ export const SECTIONS: SectionConf[] = [
 	{
 		id: "kontrak",
 		label: "Riwayat Kontrak",
-		buildUrl: (id, _, p) => `/api/proxy/kepegawaian/riwayat/kontrak/pegawai/${id}?${new URLSearchParams(p)}`,
+		buildUrl: (_, __, p) => `/api/proxy/kepegawaian/riwayat/kontrak/self?${new URLSearchParams(p)}`,
 		columns: [
 			{ id: "nomorKontrak", header: "No. Kontrak", primary: true },
 			{ id: "tanggalMulai", header: "Tgl Mulai", cell: (r) => formatDate(r.tanggalMulai) },
@@ -134,7 +134,7 @@ export const SECTIONS: SectionConf[] = [
 	{
 		id: "sp",
 		label: "Riwayat Disiplin / SP",
-		buildUrl: (id, _, p) => `/api/proxy/kepegawaian/riwayat/sp/pegawai/${id}?${new URLSearchParams(p)}`,
+		buildUrl: (_, __, p) => `/api/proxy/kepegawaian/riwayat/sp/self?${new URLSearchParams(p)}`,
 		columns: [
 			{ id: "nomorSp", header: "No. SP", primary: true },
 			{

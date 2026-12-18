@@ -556,6 +556,63 @@
 				}
 			}
 		},
+		"/pegawai/me": {
+			"get": {
+				"tags": ["Data Pegawai — Pegawai"],
+				"summary": "Detail data milik sendiri",
+				"operationId": "findMe",
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultPegawaiResponseDetail"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/pegawai/me/session": {
+			"get": {
+				"tags": ["Data Pegawai — Pegawai"],
+				"summary": "Session milik sendiri",
+				"operationId": "findSessionMe",
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultPegawaiResponseSession"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/pegawai/me/ringkasan": {
+			"get": {
+				"tags": ["Data Pegawai — Pegawai"],
+				"summary": "Ringkasan milik sendiri",
+				"operationId": "findRingkasanMe",
+				"responses": {
+					"200": {
+						"description": "OK",
+						"content": {
+							"*/*": {
+								"schema": {
+									"$ref": "#/components/schemas/SingleResultPegawaiResponseRingkasan"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
 		"/pegawai/list": {
 			"get": {
 				"tags": ["Data Pegawai — Pegawai"],

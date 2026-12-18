@@ -9,10 +9,10 @@ Core stack: Next.js 16 (App Router), React 19, strict TypeScript, TanStack Query
 
 ## 1. Orchestration & Project Escalation Triggers
 
-Follow the global **Hydrogen-Only Orchestrator Protocol** (`~/.gemini/GEMINI.md`):
-- Use only `@fast-worker` (`model: flash` -> Hydrogen `tiered-high`) and `@deep-thinker` (`model: pro` -> Hydrogen `tiered-xhigh`), reusing `idle` instances via `send_message` for warm cache hits. Never reference legacy or non-Hydrogen roles (`deep_reasoner`, `flash_lite`, `worker`) and never request manual root model-picker switches.
+Follow the global **Google AI Pro Multi-Model Orchestrator Protocol** (`~/.gemini/GEMINI.md`):
+- Reuse `idle` `@fast-worker` (`model: flash`) and `@deep-thinker` (`model: pro`) instances via `send_message` for warm cache hits (and `flash_lite` for high-fan-out `run_workflow` checks). Never reference deprecated custom agent names (`deep_reasoner`, `worker`) or ask for manual root model-picker switches.
 
-In addition to global escalation rules, set `Risk: HIGH` (escalating directly to `@deep-thinker` on `Hydrogen Low`/`Medium` root, or performing deep architectural verification on `Hydrogen High`/`XHigh` root) before modifying code whenever ANY of these project triggers apply:
+In addition to global escalation rules, set `Risk: HIGH` (planning thoroughly in Native `Orchestrator` / Frontier root, or escalating to `@deep-thinker` from Lightweight root) before modifying code whenever ANY of these project triggers apply:
 1. **Auth & Session:** Changes to `proxy.ts`, `verifySession()`, Appwrite cookies, or 401/403/409 route protection.
 2. **Shared Contracts:** Changes to `src/hooks/`, `src/lib/api/`, or `src/types/`.
 3. **New Modules / Multi-Layer UI:** New routes/pages/modules under `src/app/(app)/`, form/cache state flows, or cross-module refactoring.

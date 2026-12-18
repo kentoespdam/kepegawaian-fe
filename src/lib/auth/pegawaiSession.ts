@@ -7,11 +7,22 @@ import { verifySession } from "./verifySession";
 
 const BACKEND_URL = process.env.BACKEND_URL ?? "";
 
+export type PegawaiSessionReason = "OK" | "NOT_FOUND" | "FORBIDDEN" | "UNAUTHORIZED" | "NO_JWT" | "ERROR";
+
 export interface PegawaiSession {
 	user: AppwriteUser;
 	pegawai: PegawaiResponseDetail | null;
 	nipam: string | null;
 	nik: string | null;
+	reason: PegawaiSessionReason;
+	httpStatus: number | null;
+}
+
+function mapHttpReason(status: number): PegawaiSessionReason {
+	if (status === 404) return "NOT_FOUND";
+	if (status === 403) return "FORBIDDEN";
+	if (status === 401) return "UNAUTHORIZED";
+	return "ERROR";
 }
 
 export const getPegawaiSession = cache(async (): Promise<PegawaiSession> => {
@@ -24,14 +35,15 @@ export const getPegawaiSession = cache(async (): Promise<PegawaiSession> => {
 		// almost immediately after render; mintCache TTL 5s dedups bursts.
 		const jwt = await resolveToken((name) => cookieStore.get(name)?.value, session);
 		if (!jwt) {
-			return { user, pegawai: null, nipam: null, nik: null };
+			return { user, pegawai: null, nipam: null, nik: null, reason: "NO_JWT", httpStatus: null };
 		}
 
-		const res = await fetch(`${BACKEND_URL}/pegawai/${user.$id}`, {
+		// Self-service (BE ADR-0063): identitas dari principal; 404 = akun tidak terhubung ke pegawai.
+		const res = await fetch(`${BACKEND_URL}/pegawai/me`, {
 			headers: { Authorization: `Bearer ${jwt}` },
 		});
-		if (res.status === 404 || !res.ok) {
-			return { user, pegawai: null, nipam: null, nik: null };
+		if (!res.ok) {
+			return { user, pegawai: null, nipam: null, nik: null, reason: mapHttpReason(res.status), httpStatus: res.status };
 		}
 		const body = (await res.json()) as { data: PegawaiResponseDetail };
 		const pegawai = body.data;
@@ -40,8 +52,10 @@ export const getPegawaiSession = cache(async (): Promise<PegawaiSession> => {
 			pegawai,
 			nipam: pegawai?.nipam ?? null,
 			nik: pegawai?.biodata?.nik ?? null,
+			reason: "OK",
+			httpStatus: res.status,
 		};
 	} catch {
-		return { user, pegawai: null, nipam: null, nik: null };
+		return { user, pegawai: null, nipam: null, nik: null, reason: "ERROR", httpStatus: null };
 	}
 });
