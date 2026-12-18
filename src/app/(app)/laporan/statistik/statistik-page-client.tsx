@@ -77,11 +77,11 @@ export function StatistikPageClient() {
 	}
 
 	return (
-		<div className="flex flex-col gap-5 p-4 md:p-6">
+		<div className="flex flex-col gap-5">
 			<header className="flex flex-col justify-between gap-4 border-b pb-4 lg:flex-row lg:items-center">
 				<h1 className="text-xl font-semibold tracking-tight text-foreground">Laporan Statistik Pegawai</h1>
 
-				<div className="flex flex-wrap items-center gap-2.5 text-sm">
+				<div className="flex w-full flex-col gap-2 text-sm sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
 					<label htmlFor="jenis-laporan" className="text-xs font-medium text-muted-foreground">
 						Jenis Laporan:
 					</label>
@@ -89,7 +89,7 @@ export function StatistikPageClient() {
 						id="jenis-laporan"
 						value={option}
 						onChange={(e) => updateParams({ option: e.target.value as StatistikOption })}
-						className="h-9 rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs focus:outline-none focus:ring-2 focus:ring-ring"
+						className="h-11 w-full rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs focus:outline-none focus:ring-2 focus:ring-ring sm:w-auto"
 					>
 						{STATISTIK_OPTIONS.map((opt) => (
 							<option key={opt.value} value={opt.value}>
@@ -104,7 +104,7 @@ export function StatistikPageClient() {
 								aria-label="Bulan"
 								value={bulan}
 								onChange={(e) => updateParams({ bulan: Number(e.target.value) })}
-								className="h-9 rounded-md border border-input bg-card px-2.5 text-sm text-foreground shadow-xs focus:outline-none focus:ring-2 focus:ring-ring"
+								className="h-11 w-full rounded-md border border-input bg-card px-2.5 text-sm text-foreground shadow-xs focus:outline-none focus:ring-2 focus:ring-ring sm:w-auto"
 							>
 								{BULAN_NAMES.map((name, idx) => (
 									<option key={name} value={idx + 1}>
@@ -125,7 +125,7 @@ export function StatistikPageClient() {
 										updateParams({ tahun: val });
 									}
 								}}
-								className="h-9 w-24 rounded-md border border-input bg-card px-2.5 text-sm text-foreground shadow-xs focus:outline-none focus:ring-2 focus:ring-ring"
+								className="h-11 w-full rounded-md border border-input bg-card px-2.5 text-sm text-foreground shadow-xs focus:outline-none focus:ring-2 focus:ring-ring sm:w-24"
 							/>
 						</>
 					) : null}

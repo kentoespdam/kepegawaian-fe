@@ -128,35 +128,37 @@ export function DaftarPensiunPageClient() {
 	}
 
 	return (
-		<div className="min-w-0 space-y-5 p-4 md:p-6">
-			<header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+		<div className="min-w-0 space-y-5">
+			<header className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
 				<h1 className="text-2xl font-semibold text-foreground">Daftar Pensiun</h1>
 
-				<div className="flex items-center gap-2">
-					<label htmlFor="periode-pensiun" className="text-sm font-medium whitespace-nowrap text-foreground">
-						Periode:
-					</label>
-					<select
-						id="periode-pensiun"
-						value={filter}
-						onChange={(event) => changeFilter(event.target.value as DaftarPensiunFilter)}
-						className="h-11 min-w-40 rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-					>
-						{FILTERS.map((item) => (
-							<option key={item.value} value={item.value}>
-								{item.label}
-							</option>
-						))}
-					</select>
-				</div>
+				<div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:w-auto">
+					<div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+						<label htmlFor="periode-pensiun" className="text-sm font-medium whitespace-nowrap text-foreground">
+							Periode:
+						</label>
+						<select
+							id="periode-pensiun"
+							value={filter}
+							onChange={(event) => changeFilter(event.target.value as DaftarPensiunFilter)}
+							className="h-11 w-full rounded-md border border-input bg-card px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-auto sm:min-w-40"
+						>
+							{FILTERS.map((item) => (
+								<option key={item.value} value={item.value}>
+									{item.label}
+								</option>
+							))}
+						</select>
+					</div>
 
-				<a
-					href={`/api/proxy/laporan/kepegawaian/daftar_pensiun/excel?${excelParams}`}
-					className={buttonVariants({ variant: "default", className: "h-11 gap-2 self-start sm:self-auto" })}
-				>
-					<FileDown aria-hidden="true" className="size-4" />
-					Simpan Ke Excel
-				</a>
+					<a
+						href={`/api/proxy/laporan/kepegawaian/daftar_pensiun/excel?${excelParams}`}
+						className={buttonVariants({ variant: "default", className: "h-11 w-full gap-2 sm:w-auto" })}
+					>
+						<FileDown aria-hidden="true" className="size-4" />
+						Simpan Ke Excel
+					</a>
+				</div>
 			</header>
 
 			<section

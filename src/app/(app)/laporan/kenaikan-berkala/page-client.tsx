@@ -137,7 +137,7 @@ export function KenaikanBerkalaPageClient() {
 	}
 
 	return (
-		<div className="min-w-0 space-y-5 p-4 md:p-6">
+		<div className="min-w-0 space-y-5">
 			<header className="space-y-1">
 				<h1 className="text-2xl font-semibold text-foreground">Daftar Kenaikan Gaji/Pangkat Berkala</h1>
 				<p className="text-sm text-muted-foreground">
@@ -157,8 +157,11 @@ export function KenaikanBerkalaPageClient() {
 						<p className="text-sm font-medium text-muted-foreground">{formatPeriodSubtitle(filter)}</p>
 					</div>
 
-					<div className="flex flex-wrap items-end gap-3">
-						<label htmlFor="periode-kenaikan-berkala" className="flex min-w-44 flex-col gap-1 text-sm font-medium">
+					<div className="flex w-full flex-wrap items-end gap-3 lg:w-auto">
+						<label
+							htmlFor="periode-kenaikan-berkala"
+							className="flex w-full flex-col gap-1 text-sm font-medium sm:w-auto sm:min-w-44"
+						>
 							Periode
 							<select
 								id="periode-kenaikan-berkala"
@@ -174,7 +177,10 @@ export function KenaikanBerkalaPageClient() {
 							</select>
 						</label>
 
-						<label htmlFor="jenis-sk-kenaikan-berkala" className="flex min-w-52 flex-col gap-1 text-sm font-medium">
+						<label
+							htmlFor="jenis-sk-kenaikan-berkala"
+							className="flex w-full flex-col gap-1 text-sm font-medium sm:w-auto sm:min-w-52"
+						>
 							Jenis SK
 							<select
 								id="jenis-sk-kenaikan-berkala"
@@ -192,7 +198,10 @@ export function KenaikanBerkalaPageClient() {
 
 						<a
 							href={`/api/proxy/laporan/kepegawaian/kenaikan_berkala/excel?${excelParams}`}
-							className={buttonVariants({ variant: "default", className: "h-11 gap-2" })}
+							className={buttonVariants({
+								variant: "default",
+								className: "h-11 w-full justify-center gap-2 sm:w-auto",
+							})}
 						>
 							<FileDown aria-hidden="true" className="size-4" />
 							Simpan Ke Excel

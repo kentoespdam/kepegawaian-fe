@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
-import { fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { useLaporanLta } from "@/hooks/laporan/useLaporanLta";
 import { LepasTanggunganAnakPageClient } from "./page-client";
 
@@ -37,6 +37,10 @@ function mockQuery(overrides: Partial<ReturnType<typeof useLaporanLta>> = {}) {
 		...overrides,
 	} as unknown as ReturnType<typeof useLaporanLta>);
 }
+
+afterEach(() => {
+	cleanup();
+});
 
 describe("LepasTanggunganAnakPageClient", () => {
 	it("shows the report, exports the active period, and applies period changes to the URL", () => {
@@ -78,7 +82,7 @@ describe("LepasTanggunganAnakPageClient", () => {
 	it("renders an empty result from the API as an empty report row", () => {
 		mockQuery({ data: [] });
 		render(<LepasTanggunganAnakPageClient />);
-		expect(screen.getByText("Tidak ada data")).toBeInTheDocument();
+		expect(screen.getByText("Tidak ada anak yang akan lepas tanggungan pada periode ini.")).toBeInTheDocument();
 	});
 
 	it("shows retry when the report request fails", () => {

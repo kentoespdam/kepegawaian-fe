@@ -136,9 +136,9 @@ export function MutasiPageClient() {
 
 			<form
 				onSubmit={submit}
-				className="flex flex-col gap-3 rounded-lg border-2 border-border bg-secondary/70 p-4 shadow-sm sm:flex-row sm:flex-wrap sm:items-end"
+				className="grid grid-cols-1 gap-3 rounded-lg border-2 border-border bg-secondary/70 p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end"
 			>
-				<div className="flex min-w-48 flex-1 flex-col gap-1.5">
+				<div className="flex min-w-0 flex-col gap-1.5">
 					<label htmlFor="jenis-mutasi" className="text-sm font-semibold text-foreground">
 						Jenis Mutasi
 					</label>
@@ -146,7 +146,7 @@ export function MutasiPageClient() {
 						id="jenis-mutasi"
 						value={draftJenis}
 						onChange={(event) => setDraftJenis(event.target.value)}
-						className="h-11 rounded-md border-2 border-input bg-card px-3 text-sm text-foreground shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+						className="h-11 w-full rounded-md border-2 border-input bg-card px-3 text-sm text-foreground shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 					>
 						<option value="">Semua jenis mutasi</option>
 						{MUTASI_TYPES.map((type) => (
@@ -156,7 +156,7 @@ export function MutasiPageClient() {
 						))}
 					</select>
 				</div>
-				<div className="flex flex-1 flex-col gap-1.5">
+				<div className="flex min-w-0 flex-col gap-1.5">
 					<label htmlFor="from-date" className="text-sm font-semibold text-foreground">
 						Tanggal Efektif — Dari
 					</label>
@@ -176,7 +176,7 @@ export function MutasiPageClient() {
 						/>
 					</div>
 				</div>
-				<div className="flex flex-1 flex-col gap-1.5">
+				<div className="flex min-w-0 flex-col gap-1.5">
 					<label htmlFor="to-date" className="text-sm font-semibold text-foreground">
 						Sampai
 					</label>
@@ -196,7 +196,11 @@ export function MutasiPageClient() {
 						/>
 					</div>
 				</div>
-				<Button type="submit" disabled={query.isFetching || draftFrom > draftTo} className="h-11 gap-2 px-5">
+				<Button
+					type="submit"
+					disabled={query.isFetching || draftFrom > draftTo}
+					className="h-11 w-full gap-2 px-5 sm:w-auto"
+				>
 					<Search aria-hidden="true" className="size-4" /> Cari
 				</Button>
 			</form>

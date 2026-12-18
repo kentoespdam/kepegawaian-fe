@@ -77,7 +77,7 @@ export function LepasTanggunganAnakPageClient() {
 	}
 
 	return (
-		<div className="min-w-0 space-y-5 p-4 md:p-6">
+		<div className="min-w-0 space-y-5">
 			<header className="space-y-1">
 				<h1 className="text-2xl font-semibold text-foreground">Daftar Anak Lepas Tanggungan</h1>
 				<p className="text-sm text-muted-foreground">Pantau data anak pegawai berdasarkan periode.</p>
@@ -87,13 +87,16 @@ export function LepasTanggunganAnakPageClient() {
 				aria-label="Daftar anak yang akan lepas tanggungan"
 				className="min-w-0 overflow-hidden rounded-md border border-border bg-card"
 			>
-				<div className="flex flex-col justify-between gap-4 border-b border-border bg-muted/50 px-4 py-4 sm:flex-row sm:items-center">
+				<div className="flex flex-col justify-between gap-4 border-b border-border bg-muted/50 px-4 py-4 lg:flex-row lg:items-center">
 					<div className="space-y-1">
 						<h2 className="text-lg font-semibold">Anak yang Akan Lepas Tanggungan</h2>
 						<p className="text-sm text-muted-foreground">Periode laporan: {reportMonth(activePeriod.monthOffset)}</p>
 					</div>
-					<div className="flex flex-wrap items-end gap-3">
-						<label htmlFor="periode-lta" className="flex min-w-40 flex-col gap-1 text-sm font-medium">
+					<div className="flex w-full flex-wrap items-end gap-3 lg:w-auto">
+						<label
+							htmlFor="periode-lta"
+							className="flex w-full flex-col gap-1 text-sm font-medium sm:w-auto sm:min-w-40"
+						>
 							Periode
 							<select
 								id="periode-lta"
@@ -110,7 +113,10 @@ export function LepasTanggunganAnakPageClient() {
 						</label>
 						<a
 							href={`/api/proxy/laporan/kepegawaian/lepas_tanggungan_anak/excel?${excelParams}`}
-							className={buttonVariants({ variant: "default", className: "h-11 gap-2" })}
+							className={buttonVariants({
+								variant: "default",
+								className: "h-11 w-full justify-center gap-2 sm:w-auto",
+							})}
 						>
 							<FileDown aria-hidden="true" className="size-4" />
 							Simpan ke Excel

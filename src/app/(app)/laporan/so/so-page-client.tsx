@@ -21,7 +21,7 @@ export function SoPageClient() {
 	});
 
 	return (
-		<div className="min-w-0 space-y-6 p-4 md:p-6">
+		<div className="min-w-0 space-y-6">
 			<div className="flex flex-col justify-between gap-6 xl:flex-row xl:items-end">
 				<div className="space-y-2">
 					<h1 className="text-2xl font-semibold text-foreground">Struktur organisasi</h1>

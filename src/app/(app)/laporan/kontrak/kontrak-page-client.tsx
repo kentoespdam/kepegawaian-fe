@@ -34,7 +34,7 @@ function remainingTerm(row: KontrakResponse) {
 function ContractRows({ rows }: { rows: KontrakResponse[] }) {
 	return (
 		<div className="max-h-[min(68vh,48rem)] overflow-auto">
-			<table className="w-full min-w-[62rem] border-collapse text-sm">
+			<table className="w-full min-w-248 border-collapse text-sm">
 				<thead className="sticky top-0 z-10 bg-muted text-left text-foreground shadow-[0_1px_0_var(--border)]">
 					<tr>
 						{[
@@ -104,7 +104,7 @@ export function KontrakPageClient() {
 					<h2 className="mb-2 px-2 text-sm font-semibold">Masa berlaku kontrak</h2>
 					<fieldset
 						aria-label="Filter kontrak"
-						className="flex min-w-0 gap-1 overflow-x-auto lg:flex-col lg:overflow-visible"
+						className="grid min-w-0 grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1"
 					>
 						{FILTERS.map((item) => (
 							<button
@@ -112,7 +112,7 @@ export function KontrakPageClient() {
 								type="button"
 								aria-pressed={filter === item.value}
 								onClick={() => setFilter(item.value)}
-								className={`min-h-11 shrink-0 rounded-md px-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:w-full ${
+								className={`min-h-11 w-full rounded-md px-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
 									filter === item.value
 										? "bg-accent font-semibold text-accent-foreground"
 										: "text-muted-foreground hover:bg-muted hover:text-foreground"
