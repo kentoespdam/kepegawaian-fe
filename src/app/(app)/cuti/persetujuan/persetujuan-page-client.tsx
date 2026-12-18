@@ -172,44 +172,50 @@ export function PersetujuanPageClient({ pegawaiId, jabatanId }: PersetujuanPageC
 		<div className="space-y-4">
 			<DataTable<CutiApprovalChainResponse>
 				toolbar={
-					<DataTableToolbar hasActive={hasActive} onReset={onReset}>
-						<Select value={String(tahun)} onValueChange={(v) => onYearChange(Number(v))}>
-							<SelectTrigger className="h-11 w-36" aria-label="Tahun">
-								<SelectValue placeholder="Pilih Tahun" />
-							</SelectTrigger>
-							<SelectContent>
-								{YEAR_OPTIONS.map((y) => (
-									<SelectItem key={y} value={String(y)}>
-										{y}
-									</SelectItem>
-								))}
-							</SelectContent>
-						</Select>
-						<Select value={statusParam} onValueChange={(v) => onStatusChange(v ?? "PENDING")}>
-							<SelectTrigger className="h-11 w-40" aria-label="Status Approval">
-								<SelectValue>{statusLabel}</SelectValue>
-							</SelectTrigger>
-							<SelectContent>
-								{STATUS_OPTIONS.map((s) => (
-									<SelectItem key={s.value} value={s.value}>
-										{s.label}
-									</SelectItem>
-								))}
-							</SelectContent>
-						</Select>
-						<Select value={readWriteStatus ?? ""} onValueChange={(v) => onRwChange(v ?? "")}>
-							<SelectTrigger className="h-11 w-44" aria-label="Status Proses">
-								<SelectValue>{rwLabel ?? "Semua"}</SelectValue>
-							</SelectTrigger>
-							<SelectContent>
-								{RW_OPTIONS.map((s) => (
-									<SelectItem key={s.value} value={s.value}>
-										{s.label}
-									</SelectItem>
-								))}
-							</SelectContent>
-						</Select>
-					</DataTableToolbar>
+					<DataTableToolbar
+						hasActive={hasActive}
+						onReset={onReset}
+						filters={
+							<>
+								<Select value={String(tahun)} onValueChange={(v) => onYearChange(Number(v))}>
+									<SelectTrigger className="h-11 w-full" aria-label="Tahun">
+										<SelectValue placeholder="Pilih Tahun" />
+									</SelectTrigger>
+									<SelectContent>
+										{YEAR_OPTIONS.map((y) => (
+											<SelectItem key={y} value={String(y)}>
+												{y}
+											</SelectItem>
+										))}
+									</SelectContent>
+								</Select>
+								<Select value={statusParam} onValueChange={(v) => onStatusChange(v ?? "PENDING")}>
+									<SelectTrigger className="h-11 w-full" aria-label="Status Approval">
+										<SelectValue>{statusLabel}</SelectValue>
+									</SelectTrigger>
+									<SelectContent>
+										{STATUS_OPTIONS.map((s) => (
+											<SelectItem key={s.value} value={s.value}>
+												{s.label}
+											</SelectItem>
+										))}
+									</SelectContent>
+								</Select>
+								<Select value={readWriteStatus ?? ""} onValueChange={(v) => onRwChange(v ?? "")}>
+									<SelectTrigger className="h-11 w-full" aria-label="Status Proses">
+										<SelectValue>{rwLabel ?? "Semua"}</SelectValue>
+									</SelectTrigger>
+									<SelectContent>
+										{RW_OPTIONS.map((s) => (
+											<SelectItem key={s.value} value={s.value}>
+												{s.label}
+											</SelectItem>
+										))}
+									</SelectContent>
+								</Select>
+							</>
+						}
+					/>
 				}
 				columns={columnsWithNo}
 				data={pageView.rows ?? []}

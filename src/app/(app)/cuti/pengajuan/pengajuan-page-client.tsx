@@ -335,29 +335,36 @@ export function PengajuanPageClient({ pegawaiId, nama, nipam, jabatan }: Pengaju
 
 			<DataTable<CutiPengajuanResponse>
 				toolbar={
-					<DataTableToolbar hasActive={hasActive || jenisPengajuanParam !== "ALL"} onReset={onReset}>
-						<Select value={String(tahun)} onValueChange={(v) => onYearChange(Number(v))}>
-							<SelectTrigger className="h-11 w-36" aria-label="Tahun">
-								<SelectValue placeholder="Pilih Tahun" />
-							</SelectTrigger>
-							<SelectContent>
-								{YEAR_OPTIONS.map((y) => (
-									<SelectItem key={y} value={String(y)}>
-										{y}
-									</SelectItem>
-								))}
-							</SelectContent>
-						</Select>
-						<Select value={jenisPengajuanParam} onValueChange={onJenisChange}>
-							<SelectTrigger className="h-11 w-36" aria-label="Jenis Pengajuan">
-								<SelectValue placeholder="Semua" />
-							</SelectTrigger>
-							<SelectContent>
-								<SelectItem value="ALL">Semua</SelectItem>
-								<SelectItem value="PENGAJUAN_CUTI">Pengajuan</SelectItem>
-								<SelectItem value="KLAIM_CUTI">Klaim</SelectItem>
-							</SelectContent>
-						</Select>
+					<DataTableToolbar
+						hasActive={hasActive || jenisPengajuanParam !== "ALL"}
+						onReset={onReset}
+						filters={
+							<>
+								<Select value={String(tahun)} onValueChange={(v) => onYearChange(Number(v))}>
+									<SelectTrigger className="h-11 w-full" aria-label="Tahun">
+										<SelectValue placeholder="Pilih Tahun" />
+									</SelectTrigger>
+									<SelectContent>
+										{YEAR_OPTIONS.map((y) => (
+											<SelectItem key={y} value={String(y)}>
+												{y}
+											</SelectItem>
+										))}
+									</SelectContent>
+								</Select>
+								<Select value={jenisPengajuanParam} onValueChange={onJenisChange}>
+									<SelectTrigger className="h-11 w-full" aria-label="Jenis Pengajuan">
+										<SelectValue placeholder="Semua" />
+									</SelectTrigger>
+									<SelectContent>
+										<SelectItem value="ALL">Semua</SelectItem>
+										<SelectItem value="PENGAJUAN_CUTI">Pengajuan</SelectItem>
+										<SelectItem value="KLAIM_CUTI">Klaim</SelectItem>
+									</SelectContent>
+								</Select>
+							</>
+						}
+					>
 						<Button
 							size="sm"
 							className="gap-1.5"

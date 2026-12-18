@@ -154,19 +154,21 @@ export function KuotaPageClient() {
 						onFilterChange={onFilterChange}
 						hasActive={hasActive}
 						onReset={onReset}
+						filters={
+							<Select value={String(tahun)} onValueChange={(v) => onYearChange(Number(v))}>
+								<SelectTrigger className="h-11 w-full" aria-label="Tahun">
+									<SelectValue placeholder="Pilih Tahun" />
+								</SelectTrigger>
+								<SelectContent>
+									{YEAR_OPTIONS.map((y) => (
+										<SelectItem key={y} value={String(y)}>
+											{y}
+										</SelectItem>
+									))}
+								</SelectContent>
+							</Select>
+						}
 					>
-						<Select value={String(tahun)} onValueChange={(v) => onYearChange(Number(v))}>
-							<SelectTrigger className="h-11 w-36" aria-label="Tahun">
-								<SelectValue placeholder="Pilih Tahun" />
-							</SelectTrigger>
-							<SelectContent>
-								{YEAR_OPTIONS.map((y) => (
-									<SelectItem key={y} value={String(y)}>
-										{y}
-									</SelectItem>
-								))}
-							</SelectContent>
-						</Select>
 						<Button size="sm" variant="outline" className="gap-1.5" onClick={() => setImportOpen(true)}>
 							<FileSpreadsheet className="size-4" />
 							Import
