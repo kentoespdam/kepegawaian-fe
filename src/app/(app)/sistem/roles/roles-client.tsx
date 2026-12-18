@@ -151,14 +151,14 @@ export function RolesClient() {
 				</div>
 
 				{/* Search & Statistics Filter Bar */}
-				<div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-					<div className="relative w-full max-w-sm">
+				<div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+					<div className="relative w-full min-w-0 max-w-sm">
 						<Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
 						<Input
 							placeholder="Cari ID role atau deskripsi..."
 							value={tableSearch}
 							onChange={(e) => setTableSearch(e.target.value)}
-							className="h-9 pl-9 pr-8 text-xs sm:text-sm"
+							className="h-11 pl-9 pr-8 text-xs sm:text-sm"
 						/>
 						{tableSearch && (
 							<button
@@ -172,7 +172,7 @@ export function RolesClient() {
 						)}
 					</div>
 
-					<div className="flex items-center gap-2 text-xs text-muted-foreground">
+					<div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
 						<span>
 							Total: <strong className="text-foreground">{roles.length}</strong> Role
 						</span>
