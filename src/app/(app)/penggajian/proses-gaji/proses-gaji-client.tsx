@@ -355,15 +355,15 @@ export function ProsesGajiClient({ userName }: ProsesGajiClientProps) {
 						Inisiasi, pantau, dan kelola proses batch payroll bulanan Perumdam Tirta Satria
 					</p>
 				</div>
-				<Button size="sm" onClick={() => setCreateOpen(true)} className="gap-1.5 h-9 shadow-sm">
+				<Button size="sm" onClick={() => setCreateOpen(true)} className="h-11 gap-1.5 shadow-sm">
 					<Plus className="size-4" />
 					Buat Proses Gaji Baru
 				</Button>
 			</div>
 
 			{/* Top Action & Filter Toolbar */}
-			<div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-card p-3 rounded-lg border shadow-xs">
-				<div className="flex flex-wrap items-center gap-2.5">
+			<div className="flex flex-col gap-3 rounded-lg border bg-card p-3 shadow-xs md:flex-row md:items-stretch md:justify-between md:p-4">
+				<div className="flex min-w-0 flex-1 flex-wrap items-center gap-2.5 max-sm:w-full">
 					<span className="text-xs font-semibold text-foreground mr-1 hidden sm:inline">
 						Filter &amp; Pencarian Batch:
 					</span>
@@ -379,9 +379,10 @@ export function ProsesGajiClient({ userName }: ProsesGajiClientProps) {
 						onYearChange={(y) => handlePeriodeChange(y, filterMonth === "ALL" ? "" : filterMonth)}
 						allowAll
 						size="sm"
+						className="w-full sm:w-auto"
 					/>
 
-					<div className="flex items-center gap-1.5">
+					<div className="flex w-full flex-col gap-1.5 sm:w-auto sm:flex-row sm:items-center">
 						<span className="text-xs font-semibold text-foreground mr-1">Status Payroll:</span>
 						<span className="sr-only">Status Payroll</span>
 						<Select
@@ -390,7 +391,7 @@ export function ProsesGajiClient({ userName }: ProsesGajiClientProps) {
 						>
 							<SelectTrigger
 								className={cn(
-									"w-56 h-9 text-xs bg-background transition-colors",
+									"h-11 w-full text-xs bg-background transition-colors sm:w-56",
 									currentStatus !== "ALL" && currentStatus
 										? "border-primary/50 text-foreground font-medium bg-primary/5 ring-1 ring-primary/20"
 										: "border-input text-foreground hover:border-border",
@@ -445,7 +446,7 @@ export function ProsesGajiClient({ userName }: ProsesGajiClientProps) {
 						size="sm"
 						onClick={() => list.refetch()}
 						disabled={list.isPending}
-						className="h-9 text-xs font-semibold gap-1.5"
+						className="h-11 text-xs font-semibold gap-1.5 max-sm:w-full"
 						title="Segarkan Data"
 					>
 						<RefreshCw className={`size-3.5 ${list.isPending ? "animate-spin" : ""}`} />
@@ -457,7 +458,7 @@ export function ProsesGajiClient({ userName }: ProsesGajiClientProps) {
 							variant="ghost"
 							size="sm"
 							onClick={resetAll}
-							className="h-9 text-xs text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors gap-1 px-2"
+							className="h-11 text-xs text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors gap-1 px-2"
 							title="Reset Filter"
 						>
 							<RotateCcw className="size-3" />
@@ -466,7 +467,7 @@ export function ProsesGajiClient({ userName }: ProsesGajiClientProps) {
 					)}
 				</div>
 
-				<div className="flex items-center gap-2">
+				<div className="flex flex-wrap items-center gap-2 max-sm:w-full sm:justify-end">
 					<span className="text-xs text-muted-foreground font-mono bg-muted/60 px-2.5 py-1 rounded border border-border/50">
 						{pageView.total} Batch
 					</span>

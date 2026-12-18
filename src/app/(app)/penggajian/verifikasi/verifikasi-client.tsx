@@ -81,8 +81,8 @@ export function VerifikasiClient({ userName, jabatanName }: VerifikasiClientProp
 			</div>
 
 			{/* Top Action & Filter Toolbar */}
-			<div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-card p-3 rounded-lg border shadow-xs">
-				<div className="flex flex-wrap items-center gap-2">
+			<div className="flex flex-col gap-3 rounded-lg border bg-card p-3 shadow-xs md:flex-row md:items-center md:justify-between md:p-4">
+				<div className="flex min-w-0 flex-wrap items-center gap-2 max-sm:w-full">
 					<PeriodeSelect
 						label="Periode Gaji"
 						required
@@ -91,6 +91,7 @@ export function VerifikasiClient({ userName, jabatanName }: VerifikasiClientProp
 						onMonthChange={setMonth}
 						onYearChange={setYear}
 						size="sm"
+						className="w-full sm:w-auto"
 					/>
 
 					<Button
@@ -98,7 +99,7 @@ export function VerifikasiClient({ userName, jabatanName }: VerifikasiClientProp
 						size="sm"
 						onClick={handleRefresh}
 						disabled={isBatchPending || isMasterPending}
-						className="h-8 text-xs font-semibold gap-1.5"
+						className="h-11 text-xs font-semibold gap-1.5 max-sm:w-full"
 						title="Segarkan Data"
 					>
 						<RefreshCw className={`size-3.5 ${isBatchPending || isMasterPending ? "animate-spin" : ""}`} />
@@ -107,7 +108,7 @@ export function VerifikasiClient({ userName, jabatanName }: VerifikasiClientProp
 				</div>
 
 				{/* Batch Status & Actions */}
-				<div className="flex flex-wrap items-center gap-2">
+				<div className="flex flex-wrap items-center gap-2 max-sm:w-full sm:justify-end">
 					{batch && (
 						<div className="flex items-center gap-2 mr-2">
 							<span
@@ -132,7 +133,7 @@ export function VerifikasiClient({ userName, jabatanName }: VerifikasiClientProp
 								window.open(`/api/proxy/penggajian/batch/master/download/table-gaji/${batchId}`, "_blank");
 							}
 						}}
-						className="h-8 text-xs font-semibold gap-1.5"
+						className="h-11 text-xs font-semibold gap-1.5"
 					>
 						<Download className="size-3.5" />
 						Download
@@ -152,7 +153,7 @@ export function VerifikasiClient({ userName, jabatanName }: VerifikasiClientProp
 									? Tindakan ini akan mengembalikan status batch ke tahap sebelumnya untuk pemrosesan ulang.
 								</>
 							}
-							className="h-8 text-xs font-semibold gap-1.5 text-destructive border-destructive/30 hover:bg-destructive/10"
+							className="h-11 text-xs font-semibold gap-1.5 text-destructive border-destructive/30 hover:bg-destructive/10"
 						/>
 					)}
 

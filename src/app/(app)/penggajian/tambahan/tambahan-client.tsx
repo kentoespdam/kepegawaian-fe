@@ -107,8 +107,8 @@ export function TambahanClient({ userName, jabatanName }: TambahanClientProps) {
 			</div>
 
 			{/* Top Action & Filter Toolbar */}
-			<div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-card p-3 rounded-lg border shadow-xs">
-				<div className="flex flex-wrap items-center gap-2">
+			<div className="flex flex-col gap-3 rounded-lg border bg-card p-3 shadow-xs md:flex-row md:items-center md:justify-between md:p-4">
+				<div className="flex min-w-0 flex-wrap items-center gap-2 max-sm:w-full">
 					<PeriodeSelect
 						label="Periode Gaji"
 						required
@@ -117,6 +117,7 @@ export function TambahanClient({ userName, jabatanName }: TambahanClientProps) {
 						onMonthChange={setMonth}
 						onYearChange={setYear}
 						size="sm"
+						className="w-full sm:w-auto"
 					/>
 
 					<Button
@@ -124,7 +125,7 @@ export function TambahanClient({ userName, jabatanName }: TambahanClientProps) {
 						size="sm"
 						onClick={handleRefresh}
 						disabled={isBatchPending || isMasterPending}
-						className="h-8 text-xs font-semibold gap-1.5"
+						className="h-11 text-xs font-semibold gap-1.5 max-sm:w-full"
 						title="Segarkan Data"
 					>
 						<RefreshCw className={`size-3.5 ${isBatchPending || isMasterPending ? "animate-spin" : ""}`} />
@@ -133,7 +134,7 @@ export function TambahanClient({ userName, jabatanName }: TambahanClientProps) {
 				</div>
 
 				{/* Batch Action Buttons */}
-				<div className="flex flex-wrap items-center gap-2">
+				<div className="flex flex-wrap items-center gap-2 max-sm:w-full sm:justify-end">
 					{batch && (
 						<div className="flex items-center gap-2 mr-2">
 							<span
@@ -153,7 +154,7 @@ export function TambahanClient({ userName, jabatanName }: TambahanClientProps) {
 					<DropdownMenu>
 						<DropdownMenuTrigger
 							disabled={!canEdit}
-							className="inline-flex items-center justify-center gap-1.5 rounded-md px-3 h-8 text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white transition-colors cursor-pointer disabled:pointer-events-none disabled:opacity-50"
+							className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md px-3 text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white transition-colors cursor-pointer disabled:pointer-events-none disabled:opacity-50"
 						>
 							<FileSpreadsheet className="size-3.5" />
 							Komponen Gaji
@@ -182,7 +183,7 @@ export function TambahanClient({ userName, jabatanName }: TambahanClientProps) {
 							size="sm"
 							onClick={() => setRollbackDialogOpen(true)}
 							disabled={rollbackMutation.isPending}
-							className="h-8 text-xs font-semibold gap-1.5 text-rose-600 border-rose-300/60 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+							className="h-11 text-xs font-semibold gap-1.5 text-rose-600 border-rose-300/60 hover:bg-rose-50 dark:hover:bg-rose-950/30"
 							title="Batalkan semua perubahan potongan dan tambahan"
 						>
 							<RotateCcw className="size-3.5" />

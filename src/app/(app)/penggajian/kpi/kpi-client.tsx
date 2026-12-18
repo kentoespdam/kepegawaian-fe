@@ -80,19 +80,26 @@ export function KpiClient() {
 			</div>
 
 			{/* Filter and Action Toolbar */}
-			<div className="flex flex-col gap-3 rounded-lg border bg-card p-3.5 sm:flex-row sm:items-center sm:justify-between">
-				<div className="flex flex-wrap items-center gap-2.5">
-					<PeriodeSelect year={year} month={month} onYearChange={setYear} onMonthChange={setMonth} size="sm" />
-					<div className="relative w-44">
+			<div className="flex flex-col gap-3 rounded-lg border bg-card p-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+				<div className="flex min-w-0 flex-1 flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+					<PeriodeSelect
+						year={year}
+						month={month}
+						onYearChange={setYear}
+						onMonthChange={setMonth}
+						size="sm"
+						className="w-full sm:w-auto"
+					/>
+					<div className="relative w-full sm:w-44">
 						<Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
 						<Input
 							placeholder="Cari nama/NIPAM…"
 							value={search}
 							onChange={(e) => nav({ search: e.target.value || undefined, page: "1" })}
-							className="h-9 pl-8 text-xs"
+							className="h-11 w-full pl-8 text-xs"
 						/>
 					</div>
-					<div className="w-52">
+					<div className="w-full sm:w-52">
 						<FKCombobox
 							options={organisasiOpts}
 							value={organisasiId}
@@ -102,13 +109,13 @@ export function KpiClient() {
 					</div>
 				</div>
 
-				<div className="flex flex-wrap items-center gap-2">
+				<div className="flex flex-wrap items-center gap-2 max-sm:w-full max-sm:*:flex-1">
 					<Button
 						type="button"
 						variant="outline"
 						size="sm"
 						onClick={() => penggajianApi.downloadKpiTemplate()}
-						className="gap-1.5 h-9 text-xs"
+						className="h-11 gap-1.5 text-xs"
 					>
 						<FileDown className="size-3.5" />
 						Unduh Template
@@ -120,12 +127,12 @@ export function KpiClient() {
 								variant="outline"
 								size="sm"
 								onClick={() => setUploadOpen(true)}
-								className="gap-1.5 h-9 text-xs"
+								className="h-11 gap-1.5 text-xs"
 							>
 								<Upload className="size-3.5" />
 								Upload Excel
 							</Button>
-							<Button type="button" size="sm" onClick={handleOpenCreate} className="gap-1.5 h-9 text-xs">
+							<Button type="button" size="sm" onClick={handleOpenCreate} className="h-11 gap-1.5 text-xs">
 								<Plus className="size-3.5" />
 								Tambah Data
 							</Button>
