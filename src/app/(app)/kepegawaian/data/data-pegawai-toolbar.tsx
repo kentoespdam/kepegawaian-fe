@@ -1,13 +1,12 @@
 "use client";
 
-import { FilterX, Plus, Search, X } from "lucide-react";
+import { ChevronDown, FilterX, Plus, Search, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
 import { FKComboboxFilter } from "@/components/fk-combobox-filter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useFkOptions } from "@/hooks/useFkOptions";
 import { useStatusKerjaOptions, useStatusPegawaiOptions } from "@/hooks/usePegawaiMasterOptions";
@@ -23,7 +22,7 @@ interface FilterDef {
 	options?: { value: string; label: string }[];
 }
 
-const POPOVER_FILTERS: FilterDef[] = [
+const EXTRA_FILTERS: FilterDef[] = [
 	{ key: "organisasiId", label: "Organisasi", type: "fk", entity: "organisasi" },
 	{ key: "jabatanId", label: "Jabatan", type: "fk", entity: "jabatan" },
 	{ key: "profesiId", label: "Profesi", type: "fk", entity: "profesi" },
@@ -68,14 +67,12 @@ function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
 	);
 }
 
-function PopoverFilterContent({
+function FilterPanel({
 	values,
 	onFilterChange,
-	onClosePopover,
 }: {
 	values: Record<string, string>;
 	onFilterChange: (key: string, val: string | undefined) => void;
-	onClosePopover: () => void;
 }) {
 	const fkOpts: Record<string, { value: string; label: string }[]> = {
 		organisasiId: useFkOptions("organisasi"),
@@ -87,31 +84,25 @@ function PopoverFilterContent({
 	const statusKerjaOpts = useStatusKerjaOptions();
 
 	return (
-		<div className="space-y-4">
-			{POPOVER_FILTERS.map((f) => {
+		<>
+			{EXTRA_FILTERS.map((f) => {
 				const selectOptions = f.key === "statusKerja" ? statusKerjaOpts : (f.options ?? []);
 				return (
-					<div key={f.key} className="space-y-1.5">
+					<div key={f.key} className="min-w-0 space-y-1.5">
 						<Label className="text-sm font-medium">{f.label}</Label>
 						{f.type === "fk" ? (
 							<FKComboboxFilter
 								label={f.label}
 								options={fkOpts[f.key] ?? []}
 								value={values[f.key]}
-								onChange={(val) => {
-									onFilterChange(f.key, val ?? undefined);
-									onClosePopover();
-								}}
+								onChange={(val) => onFilterChange(f.key, val ?? undefined)}
 							/>
 						) : (
 							<Select
 								value={values[f.key] ?? ""}
-								onValueChange={(val) => {
-									onFilterChange(f.key, val === "__all__" ? undefined : (val ?? undefined));
-									onClosePopover();
-								}}
+								onValueChange={(val) => onFilterChange(f.key, val === "__all__" ? undefined : (val ?? undefined))}
 							>
-								<SelectTrigger className="h-11 w-full">
+								<SelectTrigger className="h-11 w-full" aria-label={f.label}>
 									<SelectValue placeholder={`Pilih ${f.label.toLowerCase()}`} />
 								</SelectTrigger>
 								<SelectContent>
@@ -127,7 +118,7 @@ function PopoverFilterContent({
 					</div>
 				);
 			})}
-		</div>
+		</>
 	);
 }
 
@@ -169,12 +160,14 @@ export function DataPegawaiToolbar({
 
 	const [searchLocal, setSearchLocal] = useState(values.search ?? "");
 	const debouncedSearch = useDebouncedCallback((v: string) => onFilterChange("search", v || undefined), 400);
-	const [popoverOpen, setPopoverOpen] = useState(false);
+	const [filterOpen, setFilterOpen] = useState(false);
 
 	// Sync search input when URL changes (e.g. on reset)
 	useEffect(() => {
 		setSearchLocal(values.search ?? "");
 	}, [values.search]);
+
+	const activeFilterCount = Object.entries(values).filter(([, v]) => v).length;
 
 	const activeChips = Object.entries(values)
 		.filter(([k, v]) => v && k !== "search")
@@ -192,13 +185,14 @@ export function DataPegawaiToolbar({
 		});
 
 	return (
-		<div className="mb-3 space-y-2">
+		<div className="mb-4 space-y-2">
 			<div className="rounded-lg border bg-card shadow-sm">
-				<div className="flex items-center justify-between gap-4 px-4 py-3 max-sm:flex-col max-sm:items-stretch">
-					<div className="flex flex-1 flex-wrap items-center gap-2 max-sm:flex-col">
-						<div className="relative w-64 max-sm:w-full">
+				<div className="flex flex-col gap-3 p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+					<div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+						<div className="relative min-w-0 w-full sm:min-w-60 sm:flex-1">
 							<Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground pointer-events-none" />
 							<Input
+								aria-label="Cari nama, NIPAM, NIK"
 								placeholder="Cari nama, NIPAM, NIK..."
 								value={searchLocal}
 								onChange={(e) => {
@@ -215,7 +209,7 @@ export function DataPegawaiToolbar({
 								onFilterChange("statusPegawai", val === "__all__" ? undefined : (val ?? undefined))
 							}
 						>
-							<SelectTrigger className="h-11 w-44">
+							<SelectTrigger className="h-11 w-full sm:w-44" aria-label="Status Pegawai">
 								<SelectValue placeholder="Semua Status" />
 							</SelectTrigger>
 							<SelectContent>
@@ -227,26 +221,26 @@ export function DataPegawaiToolbar({
 								))}
 							</SelectContent>
 						</Select>
-						<Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
-							<PopoverTrigger className="h-11 inline-flex items-center justify-center gap-2 rounded-md border border-input bg-background px-4 text-sm font-medium text-foreground hover:bg-accent hover:text-accent-foreground transition-colors">
-								<FilterX className="size-4" />
-								Filter
-								{hasActive && (
-									<span className="ml-0.5 flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-medium text-primary-foreground">
-										{Object.entries(values).filter(([, v]) => v).length}
-									</span>
-								)}
-							</PopoverTrigger>
-							<PopoverContent align="start">
-								<PopoverFilterContent
-									values={values}
-									onFilterChange={onFilterChange}
-									onClosePopover={() => setPopoverOpen(false)}
-								/>
-							</PopoverContent>
-						</Popover>
+						<Button
+							type="button"
+							variant="outline"
+							aria-expanded={filterOpen}
+							aria-controls="data-pegawai-filter-panel"
+							aria-label={hasActive ? `Filter (${activeFilterCount})` : "Filter"}
+							className="h-11 w-full gap-2 bg-background px-4 sm:w-auto"
+							onClick={() => setFilterOpen((v) => !v)}
+						>
+							<FilterX className="size-4" />
+							Filter
+							{hasActive && (
+								<span className="ml-0.5 flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-medium text-primary-foreground">
+									{activeFilterCount}
+								</span>
+							)}
+							<ChevronDown className={`size-4 opacity-60 transition-transform ${filterOpen ? "rotate-180" : ""}`} />
+						</Button>
 					</div>
-					<div className="flex items-center gap-2 max-sm:justify-end">
+					<div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center max-sm:*:w-full">
 						{hasActive && (
 							<Button variant="outline" className="h-11 px-4" onClick={onReset}>
 								<FilterX className="mr-1.5 size-3.5" />
@@ -261,6 +255,13 @@ export function DataPegawaiToolbar({
 						)}
 					</div>
 				</div>
+				{filterOpen && (
+					<div id="data-pegawai-filter-panel" className="border-t px-4 py-4">
+						<div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+							<FilterPanel values={values} onFilterChange={onFilterChange} />
+						</div>
+					</div>
+				)}
 			</div>
 			{activeChips.length > 0 && (
 				<div className="flex flex-wrap items-center gap-1.5 px-1">
