@@ -19,7 +19,7 @@ import { KuotaImportDialog } from "./kuota-import-dialog";
 
 const CURRENT_YEAR = new Date().getFullYear();
 // ponytail: rentang 5 tahun (tahun berjalan − 4 .. tahun berjalan) — CU-3
-const YEAR_OPTIONS = Array.from({ length: 5 }, (_, i) => CURRENT_YEAR - i);
+const YEAR_OPTIONS = Array.from({ length: 5 }, (_, i) => CURRENT_YEAR + 1 - i);
 
 export function KuotaPageClient() {
 	const sp = useSearchParams();
