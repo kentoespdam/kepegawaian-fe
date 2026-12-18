@@ -95,6 +95,27 @@ export function formatDateCustom(date: unknown): string {
 	return `${dayStr}/${monthStr}/${yearStr}`;
 }
 
+export function formatDateLong(date: unknown): string {
+	const formatted = formatDate(date);
+	return formatted === "-" ? "—" : formatted;
+}
+
+export function formatDateDottedFull(date: unknown): string {
+	if (typeof date !== "string" || !date) return "—";
+
+	const dateOnly = date.split("T")[0];
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(dateOnly)) return "—";
+
+	const [y, m, d] = dateOnly.split("-").map(Number);
+	if (!Number.isFinite(y) || !Number.isFinite(m) || !Number.isFinite(d)) return "—";
+	if (y < 1 || m < 1 || m > 12 || d < 1 || d > 31) return "—";
+
+	const parsed = new Date(y, m - 1, d);
+	if (parsed.getFullYear() !== y || parsed.getMonth() !== m - 1 || parsed.getDate() !== d) return "—";
+
+	return `${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.${String(y).padStart(4, "0")}`;
+}
+
 export function formatDateDotted(date: unknown): string {
 	if (typeof date !== "string") return "-";
 	if (!date) return "-";

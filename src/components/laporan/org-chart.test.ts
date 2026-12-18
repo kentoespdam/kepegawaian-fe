@@ -85,6 +85,8 @@ describe("renderNodeContent", () => {
 		expect(html).toContain("Direktur Utama");
 		expect(html).toContain("Budi Santoso");
 		expect(html).toContain("NIPAM 12345");
+		expect(html).toContain("font-size: 12px");
+		expect(html).toContain("var(--card");
 		expect(html).not.toContain("Jabatan lowong");
 	});
 

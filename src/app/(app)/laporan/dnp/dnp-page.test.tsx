@@ -39,16 +39,17 @@ describe("formatDnpDate", () => {
 		expect(formatDnpDate("1997-11-01T00:00:00")).toBe("01.11.1997");
 	});
 
-	it("mengembalikan string apa adanya jika sudah bertitik atau format lain", () => {
-		expect(formatDnpDate("01.04.2019")).toBe("01.04.2019");
+	it("mengembalikan '—' untuk format lain atau tanggal tidak valid", () => {
+		expect(formatDnpDate("01.04.2019")).toBe("—");
+		expect(formatDnpDate("2026-02-30")).toBe("—");
 	});
 
-	it("mengembalikan '-' untuk falsy, null, undefined, atau invalid date", () => {
-		expect(formatDnpDate(null)).toBe("-");
-		expect(formatDnpDate(undefined)).toBe("-");
-		expect(formatDnpDate("")).toBe("-");
-		expect(formatDnpDate("-")).toBe("-");
-		expect(formatDnpDate("0000-00-00")).toBe("-");
+	it("mengembalikan '—' untuk falsy, null, undefined, atau invalid date", () => {
+		expect(formatDnpDate(null)).toBe("—");
+		expect(formatDnpDate(undefined)).toBe("—");
+		expect(formatDnpDate("")).toBe("—");
+		expect(formatDnpDate("-")).toBe("—");
+		expect(formatDnpDate("0000-00-00")).toBe("—");
 	});
 });
 

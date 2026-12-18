@@ -103,7 +103,7 @@ describe("DaftarPensiunPageClient", () => {
 			"771100531",
 			"Kepala Sub Bagian",
 			"1 Maret 2022",
-			"-",
+			"—",
 			"III/c",
 			"1 April 2023",
 			"0",
@@ -116,12 +116,12 @@ describe("DaftarPensiunPageClient", () => {
 			"1 Desember 2026",
 		]);
 
-		expect(screen.getByRole("link", { name: "Simpan Ke Excel" })).toHaveAttribute(
+		expect(screen.getByRole("link", { name: "Simpan ke Excel" })).toHaveAttribute(
 			"href",
 			"/api/proxy/laporan/kepegawaian/daftar_pensiun/excel?filter=BULAN_INI",
 		);
 
-		fireEvent.change(screen.getByLabelText("Periode:"), { target: { value: "GTE_1" } });
+		fireEvent.change(screen.getByLabelText("Periode"), { target: { value: "GTE_1" } });
 		expect(replace).toHaveBeenCalledWith("/laporan/daftar-pensiun?filter=GTE_1", { scroll: false });
 	});
 
@@ -138,7 +138,7 @@ describe("DaftarPensiunPageClient", () => {
 		render(<DaftarPensiunPageClient />);
 		expect(useLaporanDaftarPensiun).toHaveBeenLastCalledWith("GTE_2");
 		expect(screen.getByText("BULAN: FEBRUARI 2027")).toBeInTheDocument();
-		expect(screen.getByRole("link", { name: "Simpan Ke Excel" })).toHaveAttribute(
+		expect(screen.getByRole("link", { name: "Simpan ke Excel" })).toHaveAttribute(
 			"href",
 			"/api/proxy/laporan/kepegawaian/daftar_pensiun/excel?filter=GTE_2",
 		);

@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { LaporanFilterField, LaporanPageHeader, LaporanTableState } from "@/components/laporan/laporan-ui";
 import { StatistikBarChart } from "@/components/laporan/statistik/statistik-bar-chart";
 import { StatistikPendidikan2View } from "@/components/laporan/statistik/statistik-pendidikan2-view";
 import { StatistikPieChart } from "@/components/laporan/statistik/statistik-pie-chart";
@@ -52,7 +53,7 @@ export function StatistikPageClient() {
 	const rawBulan = Number(searchParams.get("bulan"));
 	const bulan = Number.isInteger(rawBulan) && rawBulan >= 1 && rawBulan <= 12 ? rawBulan : defaultBulan;
 
-	const { data, isLoading, isError, error } = useLaporanStatistik(
+	const { data, isLoading, isError, error, refetch } = useLaporanStatistik(
 		option,
 		option === "pendidikan2" ? { tahun, bulan } : undefined,
 	);
@@ -77,75 +78,71 @@ export function StatistikPageClient() {
 	}
 
 	return (
-		<div className="flex flex-col gap-5">
-			<header className="flex flex-col justify-between gap-4 border-b pb-4 lg:flex-row lg:items-center">
-				<h1 className="text-xl font-semibold tracking-tight text-foreground">Laporan Statistik Pegawai</h1>
+		<div className="min-w-0 space-y-5">
+			<LaporanPageHeader
+				title="Laporan Statistik Pegawai"
+				actions={
+					<>
+						<LaporanFilterField
+							id="jenis-laporan"
+							label="Jenis Laporan"
+							value={option}
+							onChange={(value) => updateParams({ option: value as StatistikOption })}
+							options={STATISTIK_OPTIONS}
+							controlClassName="sm:min-w-56"
+						/>
+						{option === "pendidikan2" ? (
+							<>
+								<LaporanFilterField
+									id="bulan-laporan"
+									label="Bulan"
+									value={bulan}
+									onChange={(value) => updateParams({ bulan: Number(value) })}
+									options={BULAN_NAMES.map((name, idx) => ({ value: String(idx + 1), label: name }))}
+									controlClassName="sm:min-w-36"
+								/>
+								<div className="flex min-w-0 flex-col gap-1.5">
+									<label htmlFor="tahun-laporan" className="text-sm font-medium text-foreground">
+										Tahun
+									</label>
+									<input
+										id="tahun-laporan"
+										type="number"
+										min={2000}
+										max={2100}
+										defaultValue={tahun}
+										key={tahun}
+										onChange={(e) => {
+											const val = Number(e.target.value);
+											if (Number.isInteger(val) && val >= 2000 && val <= 2100) {
+												updateParams({ tahun: val });
+											}
+										}}
+										className="h-11 w-full rounded-md border border-input bg-card px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:w-28"
+									/>
+								</div>
+							</>
+						) : null}
+					</>
+				}
+			/>
 
-				<div className="flex w-full flex-col gap-2 text-sm sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
-					<label htmlFor="jenis-laporan" className="text-xs font-medium text-muted-foreground">
-						Jenis Laporan:
-					</label>
-					<select
-						id="jenis-laporan"
-						value={option}
-						onChange={(e) => updateParams({ option: e.target.value as StatistikOption })}
-						className="h-11 w-full rounded-md border border-input bg-card px-3 text-sm text-foreground shadow-xs focus:outline-none focus:ring-2 focus:ring-ring sm:w-auto"
-					>
-						{STATISTIK_OPTIONS.map((opt) => (
-							<option key={opt.value} value={opt.value}>
-								{opt.label}
-							</option>
-						))}
-					</select>
-
-					{option === "pendidikan2" ? (
-						<>
-							<select
-								aria-label="Bulan"
-								value={bulan}
-								onChange={(e) => updateParams({ bulan: Number(e.target.value) })}
-								className="h-11 w-full rounded-md border border-input bg-card px-2.5 text-sm text-foreground shadow-xs focus:outline-none focus:ring-2 focus:ring-ring sm:w-auto"
-							>
-								{BULAN_NAMES.map((name, idx) => (
-									<option key={name} value={idx + 1}>
-										{name}
-									</option>
-								))}
-							</select>
-							<input
-								type="number"
-								aria-label="Tahun"
-								min={2000}
-								max={2100}
-								defaultValue={tahun}
-								key={tahun}
-								onChange={(e) => {
-									const val = Number(e.target.value);
-									if (Number.isInteger(val) && val >= 2000 && val <= 2100) {
-										updateParams({ tahun: val });
-									}
-								}}
-								className="h-11 w-full rounded-md border border-input bg-card px-2.5 text-sm text-foreground shadow-xs focus:outline-none focus:ring-2 focus:ring-ring sm:w-24"
-							/>
-						</>
-					) : null}
-				</div>
-			</header>
-
-			<div className="text-center">
-				<h2 className="text-sm font-bold tracking-wide text-foreground md:text-base">{activeMeta.reportTitle}</h2>
+			<div className="min-w-0 space-y-1 text-left">
+				<h2 className="text-base font-semibold tracking-wide text-foreground">{activeMeta.reportTitle}</h2>
 				<p className="text-xs font-medium text-muted-foreground">BULAN: {periodeLabel}</p>
 			</div>
 
 			{isLoading ? (
-				<div className="flex h-72 items-center justify-center rounded-xl border bg-card text-sm text-muted-foreground">
-					Memuat data statistik pegawai...
-				</div>
+				<LaporanTableState variant="loading" message="Memuat data statistik pegawai..." />
 			) : isError ? (
-				<div className="rounded-xl border border-destructive/40 bg-destructive/5 p-6 text-center text-sm text-destructive">
-					Gagal memuat data statistik: {error instanceof Error ? error.message : "Terjadi kesalahan"}
-				</div>
-			) : !data ? null : option === "umur" ? (
+				<LaporanTableState
+					variant="error"
+					message={`Gagal memuat data statistik: ${error instanceof Error ? error.message : "Terjadi kesalahan"}`}
+					onRetry={() => refetch()}
+				/>
+			) : !data ? (
+				<LaporanTableState variant="empty" message="Data statistik pegawai tidak tersedia untuk pilihan ini." />
+			) : option === "umur" ? (
 				<StatistikUmurView data={data as StatistikUmurCombinedResponse} />
 			) : option === "pendidikan2" ? (
 				<StatistikPendidikan2View data={data as StatistikPendidikan2Response[]} tahun={tahun} bulan={bulan} />
@@ -174,12 +171,12 @@ function StandardStatistikSection({
 	};
 
 	return (
-		<div className="flex flex-col gap-6 rounded-xl border bg-card p-5">
-			<div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-				<div className="lg:col-span-7">
+		<div className="flex min-w-0 flex-col gap-4 rounded-lg border border-border bg-card p-4 sm:gap-5 sm:p-5">
+			<div className="grid min-w-0 grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 xl:grid-cols-12">
+				<div className="min-w-0 xl:col-span-7">
 					<StatistikBarChart items={items} />
 				</div>
-				<div className="lg:col-span-5">
+				<div className="min-w-0 xl:col-span-5">
 					<StatistikTable
 						items={items}
 						categoryHeader={categoryHeaderMap[option]}
@@ -188,7 +185,7 @@ function StandardStatistikSection({
 				</div>
 			</div>
 
-			<div className="border-t pt-5">
+			<div className="border-t border-border pt-4 sm:pt-5">
 				<StatistikPieChart items={items} title={`Komposisi Pegawai Berdasarkan ${categoryHeaderMap[option]}`} />
 			</div>
 		</div>

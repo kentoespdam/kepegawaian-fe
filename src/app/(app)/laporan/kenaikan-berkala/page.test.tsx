@@ -69,7 +69,7 @@ describe("KenaikanBerkalaPageClient", () => {
 		expect(screen.getByText("771100531")).toBeInTheDocument();
 		expect(screen.getByText("Banyumas, 10 Mei 1990")).toBeInTheDocument();
 		expect(screen.getByText("0")).toBeInTheDocument();
-		expect(screen.getByRole("link", { name: "Simpan Ke Excel" })).toHaveAttribute(
+		expect(screen.getByRole("link", { name: "Simpan ke Excel" })).toHaveAttribute(
 			"href",
 			"/api/proxy/laporan/kepegawaian/kenaikan_berkala/excel?filter=BULAN_INI&jenisSk=SK_KENAIKAN_GAJI_BERKALA",
 		);
@@ -102,7 +102,7 @@ describe("KenaikanBerkalaPageClient", () => {
 			jenisSk: "SK_KENAIKAN_PANGKAT_GOLONGAN",
 		});
 		expect(screen.getByText("TAHUN: 2026")).toBeInTheDocument();
-		expect(screen.getByRole("link", { name: "Simpan Ke Excel" })).toHaveAttribute(
+		expect(screen.getByRole("link", { name: "Simpan ke Excel" })).toHaveAttribute(
 			"href",
 			"/api/proxy/laporan/kepegawaian/kenaikan_berkala/excel?filter=TAHUN_INI&jenisSk=SK_KENAIKAN_PANGKAT_GOLONGAN",
 		);

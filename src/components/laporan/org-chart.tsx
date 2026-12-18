@@ -71,12 +71,12 @@ export function OrgChartView({ data, onRefresh, isLoading }: OrgChartProps) {
 
 		chart
 			.container(containerRef.current)
-			.svgHeight(640)
+			.svgHeight(containerRef.current.clientHeight || 640)
 			.data(validData)
 			.nodeId((d) => String(d.id ?? ""))
 			.parentNodeId((d) => (d.parentId !== null && d.parentId !== undefined ? String(d.parentId) : null))
 			.nodeWidth(() => 304)
-			.nodeHeight(() => 176)
+			.nodeHeight(() => 184)
 			.childrenMargin(() => 64)
 			.compactMarginBetween(() => 32)
 			.compactMarginPair(() => 64)
@@ -149,9 +149,12 @@ export function OrgChartView({ data, onRefresh, isLoading }: OrgChartProps) {
 	};
 
 	return (
-		<section aria-label="Bagan struktur organisasi" className="min-w-0 overflow-hidden rounded-xl border bg-card">
-			<div className="flex flex-col justify-between gap-4 border-b bg-muted/30 p-4 2xl:flex-row 2xl:items-end">
-				<form onSubmit={handleSearch} className="w-full space-y-2 2xl:max-w-md">
+		<section
+			aria-label="Bagan struktur organisasi"
+			className="min-w-0 overflow-hidden rounded-lg border border-border bg-card"
+		>
+			<div className="flex flex-col gap-4 border-b border-border bg-muted/30 p-4 lg:flex-row lg:items-end lg:justify-between">
+				<form onSubmit={handleSearch} className="w-full min-w-0 space-y-2 lg:max-w-md">
 					<label htmlFor="so-search" className="block text-sm font-medium">
 						Cari dalam bagan
 					</label>
@@ -172,13 +175,10 @@ export function OrgChartView({ data, onRefresh, isLoading }: OrgChartProps) {
 									setSearchTerm(e.target.value);
 									if (searchError) setSearchError(null);
 								}}
-								className="h-11 w-full border-2 border-input bg-card pl-10 pr-3 text-sm focus-visible:border-primary"
+								className="h-11 w-full border border-input bg-card pl-10 pr-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
 							/>
 						</div>
-						<Button
-							type="submit"
-							className="h-11 bg-primary px-4 text-primary-foreground transition-colors hover:bg-primary/90"
-						>
+						<Button type="submit" className="h-11 gap-2 px-4">
 							Cari
 						</Button>
 					</div>
@@ -189,76 +189,76 @@ export function OrgChartView({ data, onRefresh, isLoading }: OrgChartProps) {
 						type="button"
 						variant="outline"
 						size="icon"
-						className="size-11 border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+						className="size-11 border-input bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
 						onClick={() => chartRef.current?.zoomIn()}
 						title="Perbesar bagan"
 						aria-label="Perbesar bagan"
 					>
-						<ZoomIn className="size-5" />
+						<ZoomIn aria-hidden="true" className="size-5" />
 					</Button>
 					<Button
 						type="button"
 						variant="outline"
 						size="icon"
-						className="size-11 border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+						className="size-11 border-input bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
 						onClick={() => chartRef.current?.zoomOut()}
 						title="Perkecil bagan"
 						aria-label="Perkecil bagan"
 					>
-						<ZoomOut className="size-5" />
+						<ZoomOut aria-hidden="true" className="size-5" />
 					</Button>
 					<Button
 						type="button"
 						variant="outline"
-						className="h-11 gap-2 border-border bg-background px-3 text-foreground transition-colors hover:bg-muted"
+						className="h-11 gap-2 border-input bg-card px-3 text-foreground hover:bg-muted"
 						onClick={() => chartRef.current?.fit()}
 						title="Tampilkan seluruh bagan"
 					>
-						<Maximize2 className="size-5" />
+						<Maximize2 aria-hidden="true" className="size-5" />
 						<span>Pas di layar</span>
 					</Button>
 
 					<DropdownMenu>
 						<DropdownMenuTrigger
 							disabled={isExporting}
-							className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50"
+							className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md border border-input bg-card px-3 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50"
 							title="Ekspor bagan"
 						>
 							{isExporting ? (
-								<Loader2 className="size-5 animate-spin motion-reduce:animate-none" />
+								<Loader2 aria-hidden="true" className="size-5 animate-spin motion-reduce:animate-none" />
 							) : (
-								<FileDown className="size-5" />
+								<FileDown aria-hidden="true" className="size-5" />
 							)}
 							<span>Ekspor</span>
-							<ChevronDown className="size-4 text-muted-foreground" />
+							<ChevronDown aria-hidden="true" className="size-4 text-muted-foreground" />
 						</DropdownMenuTrigger>
 						<DropdownMenuContent align="end" className="w-60">
 							<DropdownMenuItem
 								onClick={() => handleExport("pdf", "Dokumen PDF")}
 								className="min-h-11 cursor-pointer gap-2 text-sm"
 							>
-								<FileDown className="size-5" />
+								<FileDown aria-hidden="true" className="size-5" />
 								<span>Dokumen PDF (.pdf)</span>
 							</DropdownMenuItem>
 							<DropdownMenuItem
 								onClick={() => handleExport("jpeg", "Gambar JPG")}
 								className="min-h-11 cursor-pointer gap-2 text-sm"
 							>
-								<FileImage className="size-5" />
+								<FileImage aria-hidden="true" className="size-5" />
 								<span>Gambar JPG (.jpg)</span>
 							</DropdownMenuItem>
 							<DropdownMenuItem
 								onClick={() => handleExport("png", "Gambar PNG")}
 								className="min-h-11 cursor-pointer gap-2 text-sm"
 							>
-								<FileImage className="size-5" />
+								<FileImage aria-hidden="true" className="size-5" />
 								<span>Gambar PNG (.png)</span>
 							</DropdownMenuItem>
 							<DropdownMenuItem
 								onClick={() => handleExport("svg", "Vektor SVG")}
 								className="min-h-11 cursor-pointer gap-2 text-sm"
 							>
-								<FileType className="size-5" />
+								<FileType aria-hidden="true" className="size-5" />
 								<span>Vektor SVG (.svg)</span>
 							</DropdownMenuItem>
 						</DropdownMenuContent>
@@ -275,7 +275,10 @@ export function OrgChartView({ data, onRefresh, isLoading }: OrgChartProps) {
 							title="Muat ulang data"
 							aria-label="Muat ulang data"
 						>
-							<RefreshCw className={`size-5 ${isLoading ? "animate-spin motion-reduce:animate-none" : ""}`} />
+							<RefreshCw
+								aria-hidden="true"
+								className={`size-5 ${isLoading ? "animate-spin motion-reduce:animate-none" : ""}`}
+							/>
 						</Button>
 					)}
 				</div>
@@ -315,7 +318,7 @@ export function OrgChartView({ data, onRefresh, isLoading }: OrgChartProps) {
 			</div>
 			<div
 				ref={containerRef}
-				className="h-160 w-full cursor-grab overflow-hidden bg-background active:cursor-grabbing"
+				className="h-[min(70vh,40rem)] min-h-[26rem] w-full cursor-grab overflow-hidden bg-background active:cursor-grabbing"
 			/>
 		</section>
 	);

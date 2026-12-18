@@ -37,6 +37,9 @@ describe("DukPageClient", () => {
 					nipam: "900800456",
 					golongan: "III/a",
 					pangkat: "Penata Muda",
+					tmtGolongan: "2019-04-01",
+					tmtJabatan: "2025-05-07",
+					tmtKerja: "1997-11-01",
 					usia: 30,
 				},
 				{
@@ -60,11 +63,29 @@ describe("DukPageClient", () => {
 			expect(screen.getByText("Pegawai B")).toBeInTheDocument();
 		});
 
+		expect(screen.getByText("01.04.2019")).toBeInTheDocument();
+		expect(screen.getByText("07.05.2025")).toBeInTheDocument();
+		expect(screen.getByText("01.11.1997")).toBeInTheDocument();
+		expect(screen.getAllByText("—").length).toBeGreaterThan(0);
+
 		const duplicateKeyCalls = consoleErrorSpy.mock.calls.filter((call) =>
 			String(call[0]).includes("Encountered two children with the same key"),
 		);
 		expect(duplicateKeyCalls.length).toBe(0);
 
 		consoleErrorSpy.mockRestore();
+	});
+
+	it("menampilkan state kosong saat data DUK tidak ada", async () => {
+		vi.mocked(useLaporanDuk).mockReturnValue({
+			data: [],
+			isLoading: false,
+			isError: false,
+			error: null,
+			refetch: vi.fn(),
+		} as unknown as ReturnType<typeof useLaporanDuk>);
+
+		render(<DukPageClient />, { wrapper: createWrapper() });
+		expect(screen.getByText("Tidak ada data laporan DUK.")).toBeInTheDocument();
 	});
 });

@@ -1,9 +1,11 @@
 "use client";
 
 import { RefreshCw } from "lucide-react";
-import { useState } from "react";
+import { LaporanFilterField, LaporanPageHeader, LaporanTableState } from "@/components/laporan/laporan-ui";
 import { Button } from "@/components/ui/button";
+import { useKontrakFilterUrl } from "@/hooks/laporan/useKontrakFilterUrl";
 import { type KontrakFilter, useLaporanKontrak } from "@/hooks/laporan/useLaporanKontrak";
+import { formatDateLong } from "@/lib/date";
 import type { KontrakResponse } from "@/types/laporan/kepegawaian";
 
 const FILTERS: { value: KontrakFilter; label: string }[] = [
@@ -14,14 +16,8 @@ const FILTERS: { value: KontrakFilter; label: string }[] = [
 	{ value: "GTE_3_MONTH", label: "Berakhir 3 bulan lagi" },
 	{ value: "ENDED", label: "Kontrak telah berakhir" },
 ];
-const SKELETON_ROWS = ["skeleton-a", "skeleton-b", "skeleton-c", "skeleton-d", "skeleton-e", "skeleton-f"];
-
 export function formatKontrakDate(value?: string) {
-	if (!value) return "—";
-	const date = new Date(`${value.slice(0, 10)}T00:00:00`);
-	return Number.isNaN(date.getTime())
-		? value
-		: new Intl.DateTimeFormat("id-ID", { day: "2-digit", month: "short", year: "numeric" }).format(date);
+	return formatDateLong(value);
 }
 
 function remainingTerm(row: KontrakResponse) {
@@ -33,7 +29,7 @@ function remainingTerm(row: KontrakResponse) {
 
 function ContractRows({ rows }: { rows: KontrakResponse[] }) {
 	return (
-		<div className="max-h-[min(68vh,48rem)] overflow-auto">
+		<div className="min-w-0 max-h-[min(68vh,48rem)] overflow-auto">
 			<table className="w-full min-w-248 border-collapse text-sm">
 				<thead className="sticky top-0 z-10 bg-muted text-left text-foreground shadow-[0_1px_0_var(--border)]">
 					<tr>
@@ -50,7 +46,7 @@ function ContractRows({ rows }: { rows: KontrakResponse[] }) {
 							<th
 								key={heading}
 								scope="col"
-								className="border-b border-border px-3 py-3 font-semibold whitespace-nowrap"
+								className="border-b border-border px-3 py-3 text-xs font-semibold whitespace-nowrap"
 							>
 								{heading}
 							</th>
@@ -86,89 +82,72 @@ function ContractRows({ rows }: { rows: KontrakResponse[] }) {
 }
 
 export function KontrakPageClient() {
-	const [filter, setFilter] = useState<KontrakFilter>("AKTIF");
+	const { filter, setFilter } = useKontrakFilterUrl();
 	const query = useLaporanKontrak(filter);
 	const activeFilter = FILTERS.find((item) => item.value === filter);
 
 	return (
-		<div className="min-w-0 space-y-5 p-4 md:p-6">
-			<header>
-				<h1 className="text-2xl font-semibold text-foreground">Monitoring kontrak</h1>
-				<p className="mt-1 text-sm text-muted-foreground">
-					Pantau masa berlaku kontrak pegawai dan tanggal berakhirnya.
-				</p>
-			</header>
+		<div className="min-w-0 space-y-5">
+			<LaporanPageHeader
+				title="Monitoring kontrak"
+				description="Pantau masa berlaku kontrak pegawai dan tanggal berakhirnya."
+				actions={
+					<LaporanFilterField
+						id="filter-kontrak"
+						label="Masa berlaku kontrak"
+						value={filter}
+						onChange={(value) => setFilter(value as KontrakFilter)}
+						options={FILTERS}
+						controlClassName="sm:min-w-60"
+					/>
+				}
+			/>
 
-			<div className="grid min-w-0 gap-4 lg:grid-cols-[15rem_minmax(0,1fr)]">
-				<aside aria-label="Filter masa berlaku kontrak" className="rounded-lg border border-border bg-card p-3">
-					<h2 className="mb-2 px-2 text-sm font-semibold">Masa berlaku kontrak</h2>
-					<fieldset
-						aria-label="Filter kontrak"
-						className="grid min-w-0 grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-1"
-					>
-						{FILTERS.map((item) => (
-							<button
-								key={item.value}
-								type="button"
-								aria-pressed={filter === item.value}
-								onClick={() => setFilter(item.value)}
-								className={`min-h-11 w-full rounded-md px-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-									filter === item.value
-										? "bg-accent font-semibold text-accent-foreground"
-										: "text-muted-foreground hover:bg-muted hover:text-foreground"
-								}`}
-							>
-								{item.label}
-							</button>
-						))}
-					</fieldset>
-				</aside>
-
-				<section
-					aria-label="Hasil monitoring kontrak"
-					className="min-w-0 overflow-hidden rounded-lg border border-border bg-card"
-				>
-					<div className="flex min-h-14 flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
-						<div>
-							<h2 className="text-sm font-semibold">{activeFilter?.label}</h2>
-							{query.data ? <p className="mt-0.5 text-sm text-muted-foreground">{query.data.length} kontrak</p> : null}
-						</div>
-						<Button
-							type="button"
-							variant="outline"
-							onClick={() => query.refetch()}
-							disabled={query.isFetching}
-							className="h-11 gap-2"
-						>
-							<RefreshCw aria-hidden="true" className={`size-4 ${query.isFetching ? "animate-spin" : ""}`} />
-							Muat ulang
-						</Button>
+			<section
+				aria-label="Hasil monitoring kontrak"
+				className="min-w-0 overflow-hidden rounded-lg border border-border bg-card"
+			>
+				<div className="flex min-h-14 flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+					<div>
+						<h2 className="text-sm font-semibold">{activeFilter?.label}</h2>
+						{query.data ? <p className="mt-0.5 text-sm text-muted-foreground">{query.data.length} kontrak</p> : null}
 					</div>
+					<Button
+						type="button"
+						variant="outline"
+						onClick={() => query.refetch()}
+						disabled={query.isFetching}
+						className="h-11 gap-2"
+					>
+						<RefreshCw aria-hidden="true" className={`size-4 ${query.isFetching ? "animate-spin" : ""}`} />
+						Muat ulang
+					</Button>
+				</div>
 
-					{query.isPending ? (
-						<output className="block space-y-3 p-4" aria-label="Memuat data kontrak">
-							{SKELETON_ROWS.map((key) => (
-								<div key={key} className="h-11 animate-pulse rounded bg-muted" />
-							))}
-						</output>
-					) : query.isError ? (
-						<div className="px-4 py-12 text-center" role="alert">
-							<p className="text-sm text-destructive">Laporan kontrak gagal dimuat.</p>
-							<Button type="button" variant="outline" onClick={() => query.refetch()} className="mt-3 h-11">
-								Coba lagi
-							</Button>
-						</div>
-					) : query.data?.length ? (
-						<div className={query.isPlaceholderData ? "opacity-60" : ""} aria-busy={query.isPlaceholderData}>
-							<ContractRows rows={query.data} />
-						</div>
-					) : (
-						<p className="px-4 py-12 text-center text-sm text-muted-foreground">
-							Tidak ada data kontrak untuk filter ini.
-						</p>
-					)}
-				</section>
-			</div>
+				{query.isPending ? (
+					<LaporanTableState variant="loading" message="Memuat laporan kontrak..." className="rounded-none border-0" />
+				) : query.isError ? (
+					<LaporanTableState
+						variant="error"
+						message="Laporan kontrak gagal dimuat."
+						onRetry={() => query.refetch()}
+						className="rounded-none border-0"
+					/>
+				) : !query.data?.length ? (
+					<LaporanTableState
+						variant="empty"
+						message="Tidak ada data kontrak untuk filter ini."
+						className="rounded-none border-0"
+					/>
+				) : (
+					<div
+						className={query.isPlaceholderData ? "min-w-0 opacity-60" : "min-w-0"}
+						aria-busy={query.isPlaceholderData}
+					>
+						<ContractRows rows={query.data} />
+					</div>
+				)}
+			</section>
 		</div>
 	);
 }
