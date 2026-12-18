@@ -20,7 +20,10 @@ export interface FKSource {
 }
 
 interface DataTableToolbarProps {
+	/** Aksi halaman: Reset/Tambah/dll. Filter khusus halaman pakai prop `filters`. */
 	children?: React.ReactNode;
+	/** Filter khusus halaman (Select, FK, tanggal) — ditempatkan di grid filter. */
+	filters?: React.ReactNode;
 	searchFields?: FilterField[];
 	fkSources?: FKSource[];
 	/** Options for FK selects — keyed by field name */
@@ -37,6 +40,7 @@ interface DataTableToolbarProps {
 
 export function DataTableToolbar({
 	children,
+	filters,
 	searchFields,
 	fkSources,
 	fkOptions,
@@ -45,38 +49,47 @@ export function DataTableToolbar({
 	hasActive,
 	onReset,
 }: DataTableToolbarProps) {
+	const hasFilters = Boolean(searchFields?.length || fkSources?.length || filters);
+	const hasActions = Boolean(children || (hasActive && onReset));
+
 	return (
-		<div className="rounded-lg border bg-card shadow-sm mb-3">
-			<div className="flex items-center justify-between gap-4 px-4 py-3 max-sm:flex-col max-sm:items-stretch">
-				<div className="flex flex-1 flex-wrap items-center gap-2 max-sm:flex-col">
-					{searchFields?.map((f) => (
-						<DebouncedInput
-							key={f.name}
-							label={f.label}
-							type={f.type ?? "text"}
-							value={values[f.name] ?? ""}
-							onChange={(v) => onFilterChange?.(f.name, v || undefined)}
-						/>
-					))}
-					{fkSources?.map((fk) => (
-						<FKComboboxFilter
-							key={fk.field}
-							label={fk.label}
-							options={fkOptions?.[fk.field] ?? []}
-							value={values[fk.field]}
-							onChange={(v) => onFilterChange?.(fk.field, v)}
-						/>
-					))}
-				</div>
-				<div className="flex items-center gap-2 max-sm:justify-end max-sm:w-full max-sm:*:w-full">
-					{hasActive && onReset && (
-						<Button variant="outline" className="h-11 px-4 rounded-xl" onClick={onReset}>
-							<RotateCcw className="mr-1.5 size-3.5" />
-							Reset
-						</Button>
-					)}
-					{children}
-				</div>
+		<div className="mb-4 rounded-lg border bg-card shadow-sm">
+			<div className="flex flex-col gap-3 p-4">
+				{hasFilters && (
+					<div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+						{searchFields?.map((f) => (
+							<DebouncedInput
+								key={f.name}
+								label={f.label}
+								type={f.type ?? "text"}
+								value={values[f.name] ?? ""}
+								onChange={(v) => onFilterChange?.(f.name, v || undefined)}
+							/>
+						))}
+						{fkSources?.map((fk) => (
+							<FKComboboxFilter
+								key={fk.field}
+								label={fk.label}
+								options={fkOptions?.[fk.field] ?? []}
+								value={values[fk.field]}
+								onChange={(v) => onFilterChange?.(fk.field, v)}
+							/>
+						))}
+						{filters}
+					</div>
+				)}
+
+				{hasActions && (
+					<div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end max-sm:*:w-full">
+						{hasActive && onReset && (
+							<Button variant="outline" className="h-11 rounded-xl px-4" onClick={onReset}>
+								<RotateCcw className="mr-1.5 size-3.5" />
+								Reset
+							</Button>
+						)}
+						{children}
+					</div>
+				)}
 			</div>
 		</div>
 	);
@@ -104,6 +117,7 @@ function DebouncedInput({
 
 	return (
 		<Input
+			aria-label={`Cari ${label}`}
 			placeholder={`Cari ${label.toLowerCase()}...`}
 			value={local}
 			onChange={(e) => {
@@ -112,7 +126,7 @@ function DebouncedInput({
 				debouncedOnChange(v);
 			}}
 			type={type}
-			className="h-11 w-48 max-w-50"
+			className="h-11 w-full min-w-0"
 		/>
 	);
 }

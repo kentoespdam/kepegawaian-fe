@@ -69,7 +69,10 @@ export function PeriodeSelect({
 			)}
 
 			<Select value={month} onValueChange={(v) => v && onMonthChange(v)}>
-				<SelectTrigger className={cn(isSm ? "w-40 h-9 text-xs" : "w-48 h-10 text-sm")} aria-label="Pilih Bulan">
+				<SelectTrigger
+					className={cn(isSm ? "h-11 w-full text-xs sm:w-40" : "h-11 w-full text-sm sm:w-48")}
+					aria-label="Pilih Bulan"
+				>
 					<SelectValue placeholder={allowAll ? "Semua Bulan" : "Pilih Bulan"}>
 						{month ? selectedMonthLabel : undefined}
 					</SelectValue>
@@ -90,7 +93,13 @@ export function PeriodeSelect({
 
 			<Select value={year} onValueChange={(v) => v && onYearChange(v)}>
 				<SelectTrigger
-					className={cn(isSm ? (allowAll ? "w-36 h-9 text-xs" : "w-32 h-9 text-xs") : "w-40 h-10 text-sm")}
+					className={cn(
+						isSm
+							? allowAll
+								? "h-11 w-full text-xs sm:w-36"
+								: "h-11 w-full text-xs sm:w-32"
+							: "h-11 w-full text-sm sm:w-40",
+					)}
 					aria-label="Pilih Tahun"
 				>
 					<SelectValue placeholder={allowAll ? "Semua Tahun" : "Pilih Tahun"}>
@@ -154,7 +163,7 @@ export function PeriodeFilter({
 						value={searchQuery}
 						onChange={(e) => onSearchChange(e.target.value)}
 						placeholder={searchPlaceholder}
-						className={cn(size === "sm" ? "pl-9 h-9 text-xs" : "pl-9 h-10")}
+						className={cn("h-11 pl-9", size === "sm" && "text-xs")}
 					/>
 				</div>
 			)}

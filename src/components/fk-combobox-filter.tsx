@@ -44,8 +44,9 @@ export function FKComboboxFilter({ label, options, value, onChange }: FKCombobox
 			<Button
 				variant="outline"
 				role="combobox"
+				aria-label={`Filter ${label}`}
 				aria-expanded={open}
-				className="h-11 w-48 max-w-50 justify-between font-normal bg-card"
+				className="h-11 w-full min-w-0 justify-between font-normal bg-card"
 				onClick={() => setOpen(true)}
 			>
 				<span className="truncate">{selectedLabel ?? `Semua ${label}`}</span>
